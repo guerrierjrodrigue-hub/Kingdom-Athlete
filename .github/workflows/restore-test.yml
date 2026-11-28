@@ -1,0 +1,204 @@
+name: Restore test
+
+# Proves the weekly encrypted backup can actually be restored. It downloads the
+# latest successful "Database backup" artifact, decrypts it, restores it into a
+# throwaway Postgres service container, and reports the shape of the restored
+# database in the run summary. It NEVER touches production: there is no
+# SUPABASE_DB_URL here, only the dump and a local container.
+#
+# Secrets used: BACKUP_PASSPHRASE (already a repository secret). The passphrase
+# and the decrypted dump are never printed; the decrypted file is deleted at the
+# end regardless of outcome.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "37 6 1 * *" # 1st of each month, 06:37 UTC
+
+concurrency:
+  group: db-restore-test
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: read # to download the backup workflow's artifact
+
+jobs:
+  restore-test:
+    name: Restore into a throwaway Postgres
+    runs-on: ubuntu-latest
+
+    # Same major version as Supabase production (Postgres 17).
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: restore_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      # Minimum public tables expected in a healthy backup (production has 44).
+      MIN_PUBLIC_TABLES: "40"
+      TARGET_DB_URL: "postgresql://postgres:postgres@localhost:5432/restore_test"
+
+    steps:
+      - name: Install PostgreSQL client 17
+        run: |
+          set -euo pipefail
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo curl -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc --fail \
+            https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" \
+            | sudo tee /etc/apt/sources.list.d/pgdg.list
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client-17
+
+      - name: Download the latest successful backup artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          RUN_ID=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow backup.yml \
+            --status success --limit 1 --json databaseId --jq '.[0].databaseId')
+          if [ -z "${RUN_ID:-}" ]; then
+            echo "::error::No successful 'Database backup' run found to restore from."
+            exit 1
+          fi
+          echo "Restoring from backup run $RUN_ID"
+          echo "BACKUP_RUN_ID=$RUN_ID" >> "$GITHUB_ENV"
+          mkdir -p backup
+          gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" --dir backup
+
+      - name: Decrypt the dump
+        env:
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          # No `set -x` here: the passphrase must never reach the logs.
+          set -euo pipefail
+          if [ -z "${BACKUP_PASSPHRASE:-}" ]; then
+            echo "::error::BACKUP_PASSPHRASE secret is not set."
+            exit 1
+          fi
+          FILE=$(find backup -name '*.dump.gpg' | head -n1)
+          if [ -z "${FILE:-}" ]; then
+            echo "::error::No .dump.gpg found in the downloaded artifact."
+            exit 1
+          fi
+          echo "Decrypting $(basename "$FILE")"
+          gpg --batch --yes --quiet --pinentry-mode loopback \
+            --passphrase "$BACKUP_PASSPHRASE" -o backup.dump -d "$FILE"
+          echo "Decrypted dump size: $(du -h backup.dump | cut -f1)"
+
+      - name: Restore into the throwaway database
+        run: |
+          set -euo pipefail
+          # Benign errors are expected: Supabase-managed roles and some
+          # extensions do not exist in a stock Postgres container. --no-owner
+          # and --no-privileges already skip ownership/ACL noise. We never fail
+          # the job on pg_restore's exit code; the gate is the table count.
+          pg_restore --no-owner --no-privileges --dbname "$TARGET_DB_URL" \
+            backup.dump 2> restore.err || true
+          echo "pg_restore finished (errors, if any, captured for the summary)."
+
+      - name: Verify and summarize
+        run: |
+          set -euo pipefail
+          psql() { command psql "$TARGET_DB_URL" -v ON_ERROR_STOP=0 -tAq "$@"; }
+
+          TABLES=$(psql -c "select count(*) from information_schema.tables where table_schema='public' and table_type='BASE TABLE';")
+          POLICIES=$(psql -c "select count(*) from pg_policies where schemaname='public';")
+          FUNCTIONS=$(psql -c "select count(*) from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public';")
+          TRIGGERS=$(psql -c "select count(*) from pg_trigger t join pg_class c on c.oid=t.tgrelid join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and not t.tgisinternal;")
+          AUTH_PRESENT=$(psql -c "select to_regclass('auth.users') is not null;")
+          if [ "$AUTH_PRESENT" = "t" ]; then
+            AUTH_USERS=$(psql -c "select count(*) from auth.users;")
+          else
+            AUTH_USERS="N/A"
+          fi
+
+          TABLES=${TABLES:-0}
+
+          {
+            echo "# Restore test"
+            echo ""
+            echo "Restored the backup from run \`${BACKUP_RUN_ID:-unknown}\` into a throwaway Postgres 17 container. Production was not touched."
+            echo ""
+            echo "## Database shape (restored)"
+            echo ""
+            echo "| Metric | Value |"
+            echo "| --- | --- |"
+            echo "| Public base tables | ${TABLES} |"
+            echo "| RLS policies (public) | ${POLICIES} |"
+            echo "| Functions (public) | ${FUNCTIONS} |"
+            echo "| User triggers (public) | ${TRIGGERS} |"
+            if [ "$AUTH_PRESENT" = "t" ]; then
+              echo "| auth.users | ${AUTH_USERS} |"
+            else
+              echo "| auth.users | absent from backup (auth schema not dumped) |"
+            fi
+            echo ""
+            if [ "$AUTH_PRESENT" != "t" ]; then
+              echo "> Note: the \`auth\` schema is NOT in this backup. Supabase Auth data"
+              echo "> (users, identities, sessions) is managed by Supabase and is not"
+              echo "> captured by this \`pg_dump\`. Restoring it requires Supabase's own"
+              echo "> auth backup/restore, or a dump taken as a role with access to \`auth\`."
+              echo ""
+            fi
+            echo "## Row counts per public table"
+            echo ""
+            echo "| Table | Rows |"
+            echo "| --- | --- |"
+            psql -F '|' -c "select table_name, (xpath('/row/c/text()', query_to_xml(format('select count(*) as c from %I.%I', table_schema, table_name), false, true, '')))[1]::text::bigint from information_schema.tables where table_schema='public' and table_type='BASE TABLE' order by table_name;" \
+              | awk -F'|' 'NF>=2 {printf "| %s | %s |\n", $1, $2}'
+            echo ""
+            echo "## pg_restore diagnostics"
+            echo ""
+            ERR_TOTAL=$(grep -c . restore.err 2>/dev/null || true)
+            # Benign: missing Supabase roles/extensions and the privilege noise
+            # that implies, plus anything scoped to the auth/storage schemas.
+            BENIGN_RE='role ".*" does not exist|is not available|could not (open|find) extension|permission denied|must be (owner|superuser)|schema "(auth|storage|graphql|graphql_public|realtime|vault|extensions|pgsodium|supabase_functions)"|extension "'
+            BENIGN=$(grep -E "$BENIGN_RE" restore.err 2>/dev/null | grep -c . 2>/dev/null || true)
+            OTHER=$(grep -vE "$BENIGN_RE" restore.err 2>/dev/null | grep -Ec 'error:' 2>/dev/null || true)
+            ERR_TOTAL=${ERR_TOTAL:-0}; BENIGN=${BENIGN:-0}; OTHER=${OTHER:-0}
+            echo "- Total stderr lines: ${ERR_TOTAL}"
+            echo "- Benign errors (missing Supabase roles / extensions / managed schemas): ${BENIGN}"
+            echo "- Other \`error:\` lines: ${OTHER}"
+            if [ "${ERR_TOTAL}" -gt 0 ]; then
+              echo ""
+              echo "<details><summary>First 40 stderr lines</summary>"
+              echo ""
+              echo '```'
+              head -n 40 restore.err
+              echo '```'
+              echo ""
+              echo "</details>"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          # Also emit the per-table counts to the log (the Step Summary markdown
+          # is not retrievable via the API, the job log is).
+          echo "=== Restored public tables (name|rows) ==="
+          psql -F '|' -c "select table_name, (xpath('/row/c/text()', query_to_xml(format('select count(*) as c from %I.%I', table_schema, table_name), false, true, '')))[1]::text::bigint from information_schema.tables where table_schema='public' and table_type='BASE TABLE' order by table_name;"
+
+          # Gate: a healthy restore must produce the full public schema.
+          FAIL=0
+          if [ "${TABLES}" -eq 0 ]; then
+            echo "::error::Restore produced no tables in the public schema."
+            FAIL=1
+          elif [ "${TABLES}" -lt "${MIN_PUBLIC_TABLES}" ]; then
+            echo "::error::Only ${TABLES} public tables restored (expected >= ${MIN_PUBLIC_TABLES})."
+            FAIL=1
+          fi
+          echo "Public tables: ${TABLES} (min ${MIN_PUBLIC_TABLES}), policies: ${POLICIES}, functions: ${FUNCTIONS}, triggers: ${TRIGGERS}, auth.users: ${AUTH_USERS}"
+          exit $FAIL
+
+      - name: Remove the decrypted dump
+        if: always()
+        run: rm -f backup.dump
