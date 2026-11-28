@@ -54,6 +54,7 @@ export interface ProfileRow {
   onboarded_at: Timestamptz | null;
   joined_at: Timestamptz;
   updated_at: Timestamptz;
+  welcome_email_sent_at: Timestamptz | null;
   timezone: string;
   /** Runner mode: "strength" | "running" | "both" (null until onboarded). */
   primary_activity: "strength" | "running" | "both" | null;

@@ -19,6 +19,7 @@ const PROTECTED_COLUMNS = [
   "subscription_price_id",
   "subscription_status",
   "current_period_end",
+  "welcome_email_sent_at",
 ] as const;
 
 const MIGRATIONS_DIR = join(process.cwd(), "supabase", "migrations");
