@@ -446,6 +446,16 @@ const en = {
   "course.timer.finished": "Session complete. Well done.",
   "course.timer.next": "Next",
   "course.timer.segmentOf": "Segment {n} of {total}",
+  "course.timer.voiceLabel": "Coach voice",
+  "course.timer.soundLabel": "Sounds",
+  // Spoken coach cues. Variants are separated by a pipe; one is chosen at random
+  // (never twice in a row). Calm, encouraging tone, no em-dash, no emoji.
+  "course.voice.warmup": "Let's start easy.|Warm up gently.",
+  "course.voice.run": "Here we go, keep your pace.|Let's go, breathe well.",
+  "course.voice.walk": "You can walk now, recover.|Catch your breath.",
+  "course.voice.cooldown": "Well done, we slow down.|Easy now, you worked hard.",
+  "course.voice.finished": "Session done, well done.|Nicely done, that's it.",
+  "course.voice.halfway": "You're halfway, you've got this.",
   "course.tools.title": "Running tools",
   "course.tools.subtitle": "Work out your pace and predict a race time.",
   "course.tools.paceCalc": "Pace calculator",

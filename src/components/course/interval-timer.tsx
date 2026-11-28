@@ -7,6 +7,7 @@ import { Card } from "@/components/ui/card";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { cleanSegments, formatDuration } from "@/lib/running";
+import { pickVoice, pickVariantIndex, parseVariants } from "./timer-voice";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import type { LocaleCode } from "@/i18n/locales";
 import type { RunSegment } from "@/types";
@@ -21,6 +22,56 @@ interface Persisted {
 }
 
 const IDLE: Persisted = { startedAt: 0, pausedAccum: 0, pausedAt: null, status: "idle" };
+
+// A segment at least this long gets a calm "halfway" cue once, mid-segment.
+const LONG_SEGMENT_SECONDS = 90;
+
+/** Read a boolean user preference from localStorage, defaulting when unset. */
+function readPref(key: string, fallback: boolean): boolean {
+  try {
+    const v = localStorage.getItem(key);
+    return v === null ? fallback : v === "1";
+  } catch {
+    return fallback;
+  }
+}
+
+/** Persist a boolean user preference; ignore storage failures (private mode). */
+function writePref(key: string, value: boolean): void {
+  try {
+    localStorage.setItem(key, value ? "1" : "0");
+  } catch {
+    // ignore
+  }
+}
+
+/** Small pill switch for a timer preference. Label text comes from the dict. */
+function CoachToggle({
+  checked,
+  onChange,
+  label,
+}: {
+  checked: boolean;
+  onChange: (next: boolean) => void;
+  label: string;
+}) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={checked}
+      aria-label={label}
+      onClick={() => onChange(!checked)}
+      className={cn(
+        "inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs transition-colors",
+        checked ? "border-accent/40 bg-accent/10 text-accent" : "border-border text-muted",
+      )}
+    >
+      <span className={cn("size-2 rounded-full", checked ? "bg-accent" : "bg-muted")} />
+      {label}
+    </button>
+  );
+}
 
 const kindColor: Record<RunSegment["kind"], string> = {
   warmup: "text-accent-bright",
@@ -88,6 +139,23 @@ export function IntervalTimer({
   const wakeRef = useRef<WakeLockSentinel | null>(null);
   const audioRef = useRef<AudioContext | null>(null);
   const announcedRef = useRef<number>(-1);
+  // Chosen speech voice (set once voices load), last phrase index per dict key
+  // (so a phrase is not repeated twice in a row), and the segment index whose
+  // halfway cue has already been spoken.
+  const voiceRef = useRef<SpeechSynthesisVoice | null>(null);
+  const lastVariantRef = useRef<Record<string, number>>({});
+  const halfwayRef = useRef<number>(-1);
+
+  // Coach voice and sounds are on by default, remembered per browser.
+  const [coachVoice, setCoachVoice] = useState<boolean>(() => readPref("ka_timer_voice", true));
+  const [sound, setSound] = useState<boolean>(() => readPref("ka_timer_sound", true));
+  const coachVoiceRef = useRef(coachVoice);
+  const soundRef = useRef(sound);
+  // Keep the refs (read inside stable beep/speak callbacks) in sync with state.
+  useEffect(() => {
+    coachVoiceRef.current = coachVoice;
+    soundRef.current = sound;
+  }, [coachVoice, sound]);
 
   const persist = useCallback(() => {
     try {
@@ -126,18 +194,22 @@ export function IntervalTimer({
   }, []);
 
   const beep = useCallback((freq: number, ms: number) => {
+    if (!soundRef.current) return;
     try {
       const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
       if (!Ctx) return;
       const ctx = (audioRef.current ??= new Ctx());
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
+      // A soft sine, not the default harsher square-ish tone.
+      osc.type = "sine";
       osc.frequency.value = freq;
       osc.connect(gain);
       gain.connect(ctx.destination);
       const t = ctx.currentTime;
+      // Gentle attack (30 ms) to a low peak (0.15), then fade out.
       gain.gain.setValueAtTime(0.0001, t);
-      gain.gain.exponentialRampToValueAtTime(0.3, t + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.15, t + 0.03);
       gain.gain.exponentialRampToValueAtTime(0.0001, t + ms / 1000);
       osc.start(t);
       osc.stop(t + ms / 1000);
@@ -146,12 +218,42 @@ export function IntervalTimer({
     }
   }, []);
 
+  // Load the voice list (it often arrives asynchronously) and pick the calmest,
+  // most natural French/English voice available. Falls back to the browser
+  // default (voiceRef stays null) when no matching voice exists.
+  useEffect(() => {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    const synth = window.speechSynthesis;
+    const load = () => {
+      try {
+        const voices = synth.getVoices();
+        if (voices && voices.length) voiceRef.current = pickVoice(voices, locale);
+      } catch {
+        // ignore
+      }
+    };
+    load();
+    synth.addEventListener?.("voiceschanged", load);
+    return () => synth.removeEventListener?.("voiceschanged", load);
+  }, [locale]);
+
   const speak = useCallback(
     (text: string) => {
+      if (!coachVoiceRef.current || !text) return;
       try {
         if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
         const u = new SpeechSynthesisUtterance(text);
-        u.lang = locale === "fr" ? "fr-FR" : "en-US";
+        const voice = voiceRef.current;
+        if (voice) {
+          u.voice = voice;
+          u.lang = voice.lang;
+        } else {
+          u.lang = locale === "fr" ? "fr-FR" : "en-US";
+        }
+        // Calm coach delivery: a touch slower, natural pitch, never shouted.
+        u.rate = 0.95;
+        u.pitch = 1.0;
+        u.volume = 0.9;
         window.speechSynthesis.cancel();
         window.speechSynthesis.speak(u);
       } catch {
@@ -161,17 +263,32 @@ export function IntervalTimer({
     [locale],
   );
 
+  // Speak one phrase chosen from the dict key's pipe-separated variants, never
+  // repeating the previous one for that key.
+  const speakVariant = useCallback(
+    (key: keyof Dictionary) => {
+      const variants = parseVariants(dict[key] as string);
+      if (variants.length === 0) return;
+      const last = lastVariantRef.current[key as string] ?? -1;
+      const idx = pickVariantIndex(variants.length, last);
+      lastVariantRef.current[key as string] = idx;
+      speak(variants[idx]);
+    },
+    [dict, speak],
+  );
+
   const announceSegment = useCallback(
     (kind: RunSegment["kind"]) => {
-      beep(kind === "run" ? 880 : 440, 220);
+      // Softer cues: run 660 Hz, everything else (walk/warmup/cooldown) 520 Hz.
+      beep(kind === "run" ? 660 : 520, 220);
       try {
         navigator.vibrate?.(200);
       } catch {
         // ignore
       }
-      speak(dict[`course.segment.${kind}` as keyof Dictionary] as string);
+      speakVariant(`course.voice.${kind}` as keyof Dictionary);
     },
-    [beep, speak, dict],
+    [beep, speakVariant],
   );
 
   const currentIndex = useMemo(() => {
@@ -196,15 +313,16 @@ export function IntervalTimer({
         stateRef.current = { ...s, status: "finished" };
         persist();
         releaseWake();
-        beep(660, 200);
-        setTimeout(() => beep(880, 300), 240);
-        speak(dict["course.timer.finished"]);
+        // Two gentle rising tones, then the spoken close.
+        beep(523, 200);
+        setTimeout(() => beep(659, 300), 240);
+        speakVariant("course.voice.finished");
         return;
       }
       setElapsed(e);
     }, 250);
     return () => clearInterval(id);
-  }, [status, total, persist, releaseWake, beep, speak, dict]);
+  }, [status, total, persist, releaseWake, beep, speakVariant]);
 
   // Announce a new segment whenever the current index advances while running.
   useEffect(() => {
@@ -214,6 +332,18 @@ export function IntervalTimer({
       announceSegment(current.seg.kind);
     }
   }, [currentIndex, current, status, announceSegment]);
+
+  // Once, mid-way through a long segment, offer a calm "halfway" cue.
+  useEffect(() => {
+    if (status !== "running" || !current) return;
+    const seg = current.seg;
+    if (seg.seconds < LONG_SEGMENT_SECONDS) return;
+    const mid = current.start + Math.floor(seg.seconds / 2);
+    if (elapsed >= mid && halfwayRef.current !== currentIndex) {
+      halfwayRef.current = currentIndex;
+      speakVariant("course.voice.halfway");
+    }
+  }, [elapsed, current, currentIndex, status, speakVariant]);
 
   // Acquire the wake lock when running (including a resumed session on mount),
   // re-acquire it on returning to the tab, and release it on unmount.
@@ -264,6 +394,7 @@ export function IntervalTimer({
   function reset() {
     stateRef.current = { ...IDLE };
     announcedRef.current = -1;
+    halfwayRef.current = -1;
     setElapsed(0);
     setStatus("idle");
     clearPersisted();
@@ -339,6 +470,25 @@ export function IntervalTimer({
           </div>
         </>
       )}
+
+      <div className="mt-5 flex items-center justify-center gap-2 border-t border-border pt-4">
+        <CoachToggle
+          checked={coachVoice}
+          onChange={(v) => {
+            setCoachVoice(v);
+            writePref("ka_timer_voice", v);
+          }}
+          label={dict["course.timer.voiceLabel"]}
+        />
+        <CoachToggle
+          checked={sound}
+          onChange={(v) => {
+            setSound(v);
+            writePref("ka_timer_sound", v);
+          }}
+          label={dict["course.timer.soundLabel"]}
+        />
+      </div>
     </Card>
   );
 }
