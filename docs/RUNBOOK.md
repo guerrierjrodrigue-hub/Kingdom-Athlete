@@ -65,11 +65,19 @@ Operational guide for running the production app. Pair with `DEPLOYMENT.md`
   `db-backup-<stamp>`. Secrets: `SUPABASE_DB_URL` (direct connection) and
   `BACKUP_PASSPHRASE` (AES-256). Keep `BACKUP_PASSPHRASE` somewhere safe and
   separate: without it the backup cannot be restored.
-- **Not covered by this backup:** the Supabase-managed `auth` schema (users,
-  identities, sessions) and **Supabase Storage** objects (uploaded files). The
-  `pg_dump` runs as the project `postgres` role, which does not export `auth`,
-  so a restore rebuilds the `public` application schema only. Treat Auth and
-  Storage as separately recoverable via Supabase (project backups / PITR).
+- **What is covered:** the `public` application schema and the Supabase `auth`
+  schema, with data. The monthly restore test confirms `auth.users` restores
+  (3 users at last run), so the core account records are in the dump.
+- **Not fully covered / caveats** (seen in the restore test):
+  - **Supabase Storage files** are NOT in a `pg_dump`: only database rows are,
+    not the objects in storage buckets. Recover files separately.
+  - **RLS policies bound to Supabase roles** (`authenticated`, `anon`) do not
+    recreate on a bare Postgres that lacks those roles: the test restores 128
+    of 135 `public` policies for that reason. On a real Supabase target the
+    roles exist, so all policies apply. The same goes for the `supabase_vault`
+    extension and other managed extensions, which a stock container lacks.
+  - For a full project rebuild, prefer Supabase's own project backups / PITR;
+    this `pg_dump` is the application-data safety net.
 
 ## Restore (restauration)
 
