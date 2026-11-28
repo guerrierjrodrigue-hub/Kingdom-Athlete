@@ -59,9 +59,69 @@ Operational guide for running the production app. Pair with `DEPLOYMENT.md`
 
 ## Backups
 
-- A weekly GitHub Actions job takes an encrypted `pg_dump` and stores it as a
-  30-day artifact. To restore, download the artifact, decrypt, and `psql` it
-  into a fresh database (see INCIDENT.md for the recovery path).
+- `.github/workflows/backup.yml` runs weekly (Mondays 05:17 UTC, plus on
+  demand). It takes an encrypted custom-format `pg_dump`
+  (`--no-owner --no-privileges -Fc`) and stores it as a 30-day artifact named
+  `db-backup-<stamp>`. Secrets: `SUPABASE_DB_URL` (direct connection) and
+  `BACKUP_PASSPHRASE` (AES-256). Keep `BACKUP_PASSPHRASE` somewhere safe and
+  separate: without it the backup cannot be restored.
+- **Not covered by this backup:** the Supabase-managed `auth` schema (users,
+  identities, sessions) and **Supabase Storage** objects (uploaded files). The
+  `pg_dump` runs as the project `postgres` role, which does not export `auth`,
+  so a restore rebuilds the `public` application schema only. Treat Auth and
+  Storage as separately recoverable via Supabase (project backups / PITR).
+
+## Restore (restauration)
+
+### Automated monthly test
+
+- `.github/workflows/restore-test.yml` proves the backup is restorable. It runs
+  on the 1st of each month (06:37 UTC) and on demand (`workflow_dispatch`).
+- It downloads the latest successful backup artifact, decrypts it with the
+  `BACKUP_PASSPHRASE` secret, restores it into a **throwaway Postgres 17 service
+  container**, and writes the restored database's shape to the run summary:
+  per-table row counts for `public`, `auth.users` (or a clear note that `auth`
+  is absent), and the counts of RLS policies, functions and triggers. It
+  **fails** if `public` has fewer than 40 tables or no tables, and deletes the
+  decrypted dump at the end. It never reads `SUPABASE_DB_URL`, so it cannot
+  touch production.
+- Run it on demand: Actions tab → "Restore test" → **Run workflow**, or
+  `gh workflow run restore-test.yml`. Read the result in the run's **Summary**.
+- The passphrase and the decrypted dump are never printed (no `set -x`, no echo
+  of secrets).
+
+### Manual emergency restore
+
+Restore into a **disposable local database**, never into production. From a
+machine with `gh` (repo access), `gpg`, `docker` and the Postgres 17 client:
+
+```bash
+# 1. Latest successful backup artifact
+RUN_ID=$(gh run list --workflow backup.yml --status success --limit 1 \
+  --json databaseId --jq '.[0].databaseId')
+gh run download "$RUN_ID" --dir ./backup
+
+# 2. Decrypt (enter BACKUP_PASSPHRASE at the prompt; do not paste it inline)
+gpg --pinentry-mode loopback -o backup.dump -d ./backup/*/*.dump.gpg
+
+# 3. Throwaway Postgres 17 (matches Supabase's major version)
+docker run -d --name restore-test \
+  -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=restore -p 5432:5432 postgres:17
+
+# 4. Restore (benign errors about missing supabase_* roles / extensions and the
+#    auth schema are expected; --no-owner --no-privileges skips ACL noise)
+pg_restore --no-owner --no-privileges \
+  --dbname "postgresql://postgres:postgres@localhost:5432/restore" backup.dump
+
+# 5. Inspect, then clean up
+psql "postgresql://postgres:postgres@localhost:5432/restore" \
+  -c "select count(*) from information_schema.tables where table_schema='public';"
+rm -f backup.dump && docker rm -f restore-test
+```
+
+To rebuild a real Supabase project, restore the `public` schema this way, then
+recover Auth and Storage through Supabase's own backup/PITR (the `pg_dump` does
+not include them).
 
 ## Routine checks
 
