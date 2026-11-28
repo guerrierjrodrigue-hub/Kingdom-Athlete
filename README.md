@@ -3,13 +3,12 @@
 **Fortifie ton corps. Grandis dans la foi.**
 
 A production Progressive Web App that unites fitness, nutrition, and faith into
-one daily rhythm — guided training, Scripture, prayer, and **Barnabas**, an AI
-faith & fitness coach. Bilingual (English / French, with a warm _tutoiement_
-voice in French).
+one daily rhythm — guided training, Scripture, and prayer. Bilingual (English /
+French, with a warm _tutoiement_ voice in French).
 
 It runs on a real backend — **Supabase Auth + Postgres (with row-level
-security)**, **Stripe** subscriptions, and the **Anthropic** API for Barnabas —
-and still boots with **zero configuration**: with no environment variables it
+security)** and **Stripe** subscriptions — and still boots with **zero
+configuration**: with no environment variables it
 falls back to a typed mock-data "demo mode" so you can run and explore every
 screen locally without any keys.
 
@@ -31,11 +30,6 @@ screen locally without any keys.
   bookmarks & highlights, "memorize this verse", verse share images), reading
   plans with real day-by-day passages ("Lire aujourd'hui" → mark as read),
   devotionals, verse memorization, and a prayer journal.
-- **Barnabas AI coach** — `/api/coach`, real Anthropic responses when a key is
-  set and a warm in-voice offline fallback otherwise. Server-built user context,
-  per-user conversation memory, a persistent daily message limit, and a crisis
-  safety protocol (self-harm / eating disorder / medical → stops coaching and
-  points to help; Canada 988 / 911).
 - **Community & gamification** — feed (testimonies / progress / prayer), likes,
   groups, XP curve, levels, badges, streaks, leaderboard, and **cohort
   challenges** with a common start date, an invite link (`/join/<code>`) with a
@@ -60,7 +54,7 @@ screen locally without any keys.
 - **Next.js 16** (App Router, React Server Components) + **TypeScript** (strict)
 - **Tailwind CSS v4** (CSS-first `@theme` tokens)
 - **Supabase** (`@supabase/ssr`) — Auth + Postgres + RLS
-- **Stripe** — subscriptions · **Anthropic** — Barnabas · **Resend** — email
+- **Stripe** — subscriptions · **Resend** — email
 - **PostHog** — analytics · **Sentry** — monitoring · **web-push** — reminders
 - **Vitest** (unit) + **Playwright** (E2E)
 
@@ -89,11 +83,11 @@ Scripts: `npm run dev` · `npm run build` · `npm run start` · `npm run lint` �
 
 ### Testing
 - **Unit** — Vitest (`npm test`): pure helpers (XP/level math, nutrition targets,
-  week plan & rest-day streaks, quests, coach safety, cohort dates, reading-plan
-  passages, i18n guards, …).
-- **E2E** — Playwright (`npm run e2e`): marketing, auth, dashboard, the Barnabas
-  coach, a protected-route → `/login` redirect, the `/pricing` free banner, the
-  EN/FR toggle, and the 7-day plan. Runs two servers from one build (a demo
+  week plan & rest-day streaks, quests, data limits, reminders, cohort dates,
+  reading-plan passages, i18n guards, …).
+- **E2E** — Playwright (`npm run e2e`): marketing, auth, dashboard, feedback,
+  the medical disclaimer, a protected-route → `/login` redirect, the `/pricing`
+  free banner, the EN/FR toggle, and the 7-day plan. Runs two servers from one build (a demo
   server and a "Supabase-configured-but-unreachable" server for the auth guard);
   specs set an explicit `ka_locale=en` cookie.
 
@@ -114,8 +108,9 @@ supabase db reset            # runs supabase/migrations/* then supabase/seed.sql
 ```
 
 Migrations live in `supabase/migrations/` (initial schema + RLS through the
-latest additive migrations: coach messages, training profile, Bible
-bookmarks/highlights, cohorts, local recipes). All user-data tables use
+latest additive migrations: training profile, Bible bookmarks/highlights,
+cohorts, local recipes, running mode, privilege lockdowns, beta feedback, and
+fair-play data limits). All user-data tables use
 owner-only RLS and FK `ON DELETE CASCADE`, which is what makes account deletion
 clean. Regenerate types after schema changes:
 `supabase gen types typescript --local > src/types/database.ts`.
@@ -143,11 +138,11 @@ src/
 ├─ app/
 │  ├─ (auth)/              # login, signup, password reset
 │  ├─ (app)/               # authenticated shell: dashboard, fitness, nutrition,
-│  │                       # spiritual (+ bible), coach, community, challenges,
-│  │                       # habits, journal, focus, profile
-│  ├─ (admin)/admin/       # is_admin-gated console
-│  ├─ api/                 # coach, stripe/*, account/export, csp-report,
-│  │                       # verse-image, share-image
+│  │                       # spiritual (+ bible), community, challenges,
+│  │                       # habits, journal, focus, feedback, profile
+│  ├─ (admin)/admin/       # is_admin-gated console (+ feedback)
+│  ├─ api/                 # stripe/*, account/export, csp-report,
+│  │                       # cron/send-reminders, verse-image, share-image
 │  ├─ join/[code]/         # cohort invite landing
 │  ├─ blog/  pricing/  privacy/  terms/  …   # marketing + legal
 │  └─ layout.tsx  globals.css

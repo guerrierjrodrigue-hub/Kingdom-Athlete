@@ -8,14 +8,12 @@ import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { sendWelcomeEmail } from "@/lib/email";
 import { rateLimit } from "@/lib/rate-limit";
 import { verifyTurnstile } from "@/lib/turnstile";
+import { isPasswordLongEnough } from "@/lib/password";
 
 export interface AuthState {
   error?: string;
   confirmationSent?: boolean;
 }
-
-/** Minimum password length for new passwords (sign-up and reset). */
-const MIN_PASSWORD_LENGTH = 10;
 
 /** Best-effort client IP from the proxy headers. */
 async function clientIp(): Promise<string> {
@@ -90,7 +88,7 @@ export async function emailAuthAction(
   }
 
   // A new password must meet the minimum length (clear message to the user).
-  if (mode === "signup" && password.length < MIN_PASSWORD_LENGTH) {
+  if (mode === "signup" && !isPasswordLongEnough(password)) {
     return { error: "auth.error.passwordTooShort" };
   }
 
@@ -162,7 +160,7 @@ export async function resetPassword(
   const password = String(formData.get("password") ?? "");
   const confirmPassword = String(formData.get("confirmPassword") ?? "");
 
-  if (password.length < MIN_PASSWORD_LENGTH) {
+  if (!isPasswordLongEnough(password)) {
     return { error: "auth.error.passwordTooShort" };
   }
   if (password !== confirmPassword) {
