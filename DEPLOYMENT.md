@@ -85,15 +85,7 @@ stripe listen --forward-to localhost:3000/api/stripe/webhook
 
 ---
 
-## 3. Anthropic — Barnabas coach
-
-Create an API key at [console.anthropic.com](https://console.anthropic.com) →
-`ANTHROPIC_API_KEY`. Without it, `/api/coach` falls back to warm offline
-replies — the coach still works, just scripted.
-
----
-
-## 4. Resend — welcome email
+## 3. Resend — welcome email
 
 Create an API key at [resend.com](https://resend.com) → `RESEND_API_KEY`.
 Without it, signup just skips the email — nothing breaks.
@@ -111,7 +103,7 @@ domain pointed at the app:
 
 ---
 
-## 5. Vercel — deploy
+## 4. Vercel — deploy
 
 1. **Import** the GitHub repo into Vercel. Framework autodetects as Next.js
    (see `vercel.json`).
@@ -123,7 +115,6 @@ domain pointed at the app:
    | `NEXT_PUBLIC_SUPABASE_URL` | Supabase → API |
    | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase → API |
    | `SUPABASE_SERVICE_ROLE_KEY` | Supabase → API (secret) |
-   | `ANTHROPIC_API_KEY` | Anthropic |
    | `STRIPE_SECRET_KEY` | Stripe |
    | `STRIPE_WEBHOOK_SECRET` | Stripe webhook |
    | `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` | Stripe |
@@ -132,7 +123,7 @@ domain pointed at the app:
    | `NEXT_PUBLIC_POSTHOG_KEY` | optional (analytics) |
    | `NEXT_PUBLIC_POSTHOG_HOST` | optional, e.g. `https://us.i.posthog.com` |
    | `NEXT_PUBLIC_SENTRY_DSN` | optional (monitoring) |
-   | `RESEND_API_KEY` | optional (welcome email — needs a verified domain, see §4) |
+   | `RESEND_API_KEY` | optional (welcome email — needs a verified domain, see §3) |
    | `EMAIL_FROM` | optional, e.g. `Kingdom Athlete <hello@yourdomain.com>` |
 
 3. **Deploy.** Then update:
@@ -141,7 +132,7 @@ domain pointed at the app:
 
 ---
 
-## 6. Post-deploy smoke test
+## 5. Post-deploy smoke test
 
 - [ ] Sign up with email, confirm a profile row appears in `profiles`.
 - [ ] Google/Apple sign-in round-trips through `/auth/callback`.
@@ -150,9 +141,8 @@ domain pointed at the app:
       `is_premium = true` → premium program unlocks.
 - [ ] Billing portal opens from the profile.
 - [ ] `/admin` is reachable for your admin user, redirects others.
-- [ ] Barnabas returns live responses.
 - [ ] Welcome email arrives after signup (only once a domain is verified with
-      Resend — see §4).
+      Resend — see §3).
 
 ---
 
