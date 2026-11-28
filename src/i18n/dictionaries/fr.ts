@@ -434,6 +434,16 @@ const fr: Dictionary = {
   "course.timer.finished": "Séance terminée. Bravo.",
   "course.timer.next": "Suivant",
   "course.timer.segmentOf": "Segment {n} sur {total}",
+  "course.timer.voiceLabel": "Voix du coach",
+  "course.timer.soundLabel": "Sons",
+  // Messages vocaux du coach. Les variantes sont séparées par une barre; une est
+  // tirée au hasard (jamais deux fois de suite). Ton calme, aucun tiret long.
+  "course.voice.warmup": "On commence doucement.|Échauffe-toi tranquillement.",
+  "course.voice.run": "C'est parti, garde ton rythme.|On y va, respire bien.",
+  "course.voice.walk": "Tu peux marcher, récupère.|Reprends ton souffle.",
+  "course.voice.cooldown": "Bravo, on ralentit.|Doucement, tu as bien travaillé.",
+  "course.voice.finished": "Séance terminée, bien joué.|Bravo, c'est fait.",
+  "course.voice.halfway": "Tu es à mi-chemin, tu gères.",
   "course.tools.title": "Outils de course",
   "course.tools.subtitle": "Calcule ton allure et prédis un temps de course.",
   "course.tools.paceCalc": "Calculateur d'allure",
