@@ -1,0 +1,2497 @@
+{
+  "note": "Valeurs nutritives **approximatives**. Le fichier CNF joint à la conversation est la *mise à jour* 2015 (fichiers ADD/CHANGE/DELETE, 608 aliments ajoutés surtout des aliments pour bébés); il ne contient pas les aliments de base (poulet, thon, yogourt, œufs, etc.), donc aucun code CNF officiel n'a pu être attribué. Les macros sont calculées à partir de valeurs de référence standard par 100 g (CNF 2015 / USDA) et restent à confirmer contre le **fichier complet** du CNF. Rien n'est écrit en base. Les allergènes de chaque recette sont **à vérifier par un humain**.",
+  "tolerance": {
+    "calories_pct": 10,
+    "macro_pct": 15
+  },
+  "recipes": [
+    {
+      "id": "f1bbf86d-e821-4bfb-b51e-2de5ee770368",
+      "name_fr": "Avoine protéinée (préparée la veille)",
+      "name": "Overnight Protein Oats",
+      "category": "breakfast",
+      "minutes": 8,
+      "servings": 1,
+      "allergens": [
+        "dairy"
+      ],
+      "allergens_status": "a_verifier_par_humain",
+      "nutrition_basis": "valeurs_approximatives_reference_CNF2015_USDA",
+      "ingredients_fr": [
+        "Flocons d'avoine secs, 50 g",
+        "Lait écrémé, 80 ml",
+        "Poudre de protéine (whey), 25 g",
+        "Bleuets, 24 g",
+        "Graines de chia, 9 g"
+      ],
+      "ingredients": [
+        "Dry rolled oats, 50 g",
+        "Skim milk, 80 ml",
+        "Whey protein powder, 25 g",
+        "Blueberries, 24 g",
+        "Chia seeds, 9 g"
+      ],
+      "steps_fr": [
+        "Mélange les flocons, le lait, la poudre de protéine et le chia dans un pot.",
+        "Couvre et place au froid toute la nuit.",
+        "Le matin, brasse et ajoute les bleuets."
+      ],
+      "steps": [
+        "Mix the oats, milk, protein powder and chia in a jar.",
+        "Cover and refrigerate overnight.",
+        "In the morning, stir and add the blueberries."
+      ],
+      "base": {
+        "calories": 380,
+        "protein_g": 32,
+        "carbs_g": 45,
+        "fat_g": 8
+      },
+      "computed": {
+        "calories": 372.9,
+        "protein_g": 32.4,
+        "carbs_g": 46.7,
+        "fat_g": 8.0
+      },
+      "delta_pct": {
+        "calories": -1.9,
+        "protein_g": 1.2,
+        "carbs_g": 3.7,
+        "fat_g": -0.3
+      },
+      "within_tolerance": true,
+      "safety_fr": "Aucune cuisson. Garde au froid jusqu'au matin.",
+      "ingredient_sources": [
+        {
+          "item": "Flocons d'avoine secs",
+          "per_100g_source": "Flocons d'avoine, secs",
+          "grams": 50
+        },
+        {
+          "item": "Lait écrémé",
+          "per_100g_source": "Lait écrémé (par 100 ml)",
+          "grams": 80
+        },
+        {
+          "item": "Poudre de protéine (whey)",
+          "per_100g_source": "Poudre de protéine de lactosérum (whey)",
+          "grams": 25
+        },
+        {
+          "item": "Bleuets",
+          "per_100g_source": "Bleuets crus",
+          "grams": 24
+        },
+        {
+          "item": "Graines de chia",
+          "per_100g_source": "Graines de chia",
+          "grams": 9
+        }
+      ]
+    },
+    {
+      "id": "0d0dc05b-7422-4316-bc8d-19b8eeb9cb40",
+      "name_fr": "Bagel au saumon fumé",
+      "name": "Smoked Salmon Bagel",
+      "category": "breakfast",
+      "minutes": 10,
+      "servings": 1,
+      "allergens": [
+        "gluten",
+        "fish",
+        "dairy"
+      ],
+      "allergens_status": "a_verifier_par_humain",
+      "nutrition_basis": "valeurs_approximatives_reference_CNF2015_USDA",
+      "ingredients_fr": [
+        "Bagel nature, 80 g",
+        "Fromage à la crème léger, 60 g",
+        "Saumon fumé, 80 g",
+        "Oignon rouge émincé, 10 g"
+      ],
+      "ingredients": [
+        "Plain bagel, 80 g",
+        "Light cream cheese, 60 g",
+        "Smoked salmon, 80 g",
+        "Sliced red onion, 10 g"
+      ],
+      "steps_fr": [
+        "Coupe le bagel en deux et fais-le griller.",
+        "Tartine de fromage à la crème.",
+        "Garnis de saumon fumé et d'oignon.",
+        "Poivre et referme."
+      ],
+      "steps": [
+        "Halve the bagel and toast it.",
+        "Spread with cream cheese.",
+        "Top with smoked salmon and onion.",
+        "Pepper and close."
+      ],
+      "base": {
+        "calories": 420,
+        "protein_g": 26,
+        "carbs_g": 44,
+        "fat_g": 16
+      },
+      "computed": {
+        "calories": 418.2,
+        "protein_g": 27.1,
+        "carbs_g": 44.9,
+        "fat_g": 14.2
+      },
+      "delta_pct": {
+        "calories": -0.4,
+        "protein_g": 4.2,
+        "carbs_g": 2.1,
+        "fat_g": -10.9
+      },
+      "within_tolerance": true,
+      "safety_fr": "Aucune cuisson. Garde le saumon fumé au froid; à éviter cru pour les personnes à risque.",
+      "ingredient_sources": [
+        {
+          "item": "Bagel nature",
+          "per_100g_source": "Bagel nature (1 = 90 g)",
+          "grams": 80
+        },
+        {
+          "item": "Fromage à la crème léger",
+          "per_100g_source": "Fromage à la crème léger",
+          "grams": 60
+        },
+        {
+          "item": "Saumon fumé",
+          "per_100g_source": "Saumon fumé",
+          "grams": 80
+        },
+        {
+          "item": "Oignon rouge émincé",
+          "per_100g_source": "Oignon cru",
+          "grams": 10
+        }
+      ]
+    },
+    {
+      "id": "fbde3e79-a3e2-4a34-beaa-85b4d2ee0f4f",
+      "name_fr": "Bol de quinoa du matin aux fruits",
+      "name": "Breakfast Quinoa Bowl with Fruit",
+      "category": "breakfast",
+      "minutes": 15,
+      "servings": 1,
+      "allergens": [
+        "dairy"
+      ],
+      "allergens_status": "a_verifier_par_humain",
+      "nutrition_basis": "valeurs_approximatives_reference_CNF2015_USDA",
+      "ingredients_fr": [
+        "Quinoa cuit, 95 g",
+        "Lait 2 %, 290 ml",
+        "Banane, 45 g",
+        "Bleuets, 45 g",
+        "Sirop d'érable, 12 ml"
+      ],
+      "ingredients": [
+        "Cooked quinoa, 95 g",
+        "2% milk, 290 ml",
+        "Banana, 45 g",
+        "Blueberries, 45 g",
+        "Maple syrup, 12 ml"
+      ],
+      "steps_fr": [
+        "Réchauffe le quinoa avec le lait 2 à 3 minutes.",
+        "Verse dans un bol.",
+        "Ajoute la banane et les bleuets.",
+        "Arrose de sirop d'érable."
+      ],
+      "steps": [
+        "Warm the quinoa with the milk 2 to 3 minutes.",
+        "Pour into a bowl.",
+        "Add the banana and blueberries.",
+        "Drizzle with maple syrup."
+      ],
+      "base": {
+        "calories": 360,
+        "protein_g": 14,
+        "carbs_g": 58,
+        "fat_g": 8
+      },
+      "computed": {
+        "calories": 355.9,
+        "protein_g": 14.6,
+        "carbs_g": 59.0,
+        "fat_g": 7.9
+      },
+      "delta_pct": {
+        "calories": -1.1,
+        "protein_g": 4.0,
+        "carbs_g": 1.7,
+        "fat_g": -1.4
+      },
+      "within_tolerance": true,
+      "safety_fr": "Aucune cuisson crue. Sers chaud ou tiède.",
+      "ingredient_sources": [
+        {
+          "item": "Quinoa cuit",
+          "per_100g_source": "Quinoa, cuit",
+          "grams": 95
+        },
+        {
+          "item": "Lait 2 %",
+          "per_100g_source": "Lait 2 % (par 100 ml)",
+          "grams": 290
+        },
+        {
+          "item": "Banane",
+          "per_100g_source": "Banane crue",
+          "grams": 45
+        },
+        {
+          "item": "Bleuets",
+          "per_100g_source": "Bleuets crus",
+          "grams": 45
+        },
+        {
+          "item": "Sirop d'érable",
+          "per_100g_source": "Sirop d'érable",
+          "grams": 12
+        }
+      ]
+    },
+    {
+      "id": "321a2401-9435-4db9-966c-f2b65236567e",
+      "name_fr": "Bol smoothie protéiné",
+      "name": "Protein Smoothie Bowl",
+      "category": "breakfast",
+      "minutes": 8,
+      "servings": 1,
+      "allergens": [
+        "dairy",
+        "gluten",
+        "tree_nuts"
+      ],
+      "allergens_status": "a_verifier_par_humain",
+      "nutrition_basis": "valeurs_approximatives_reference_CNF2015_USDA",
+      "ingredients_fr": [
+        "Yogourt grec nature 2 %, 85 g",
+        "Poudre de protéine (whey), 20 g",
+        "Fruits rouges surgelés, 90 g",
+        "Banane, 45 g",
+        "Granola, 15 g",
+        "Graines de chia, 10 g"
+      ],
+      "ingredients": [
+        "2% plain Greek yogurt, 85 g",
+        "Whey protein powder, 20 g",
+        "Frozen mixed berries, 90 g",
+        "Banana, 45 g",
+        "Granola, 15 g",
+        "Chia seeds, 10 g"
+      ],
+      "steps_fr": [
+        "Mixe le yogourt, la poudre de protéine, les fruits et la banane jusqu'à consistance épaisse.",
+        "Verse dans un bol.",
+        "Garnis de granola."
+      ],
+      "steps": [
+        "Blend the yogurt, protein powder, berries and banana until thick.",
+        "Pour into a bowl.",
+        "Top with granola."
+      ],
+      "base": {
+        "calories": 350,
+        "protein_g": 28,
+        "carbs_g": 40,
+        "fat_g": 8
+      },
+      "computed": {
+        "calories": 338.2,
+        "protein_g": 27.8,
+        "carbs_g": 40.6,
+        "fat_g": 8.3
+      },
+      "delta_pct": {
+        "calories": -3.4,
+        "protein_g": -0.6,
+        "carbs_g": 1.4,
+        "fat_g": 3.4
+      },
+      "within_tolerance": true,
+      "safety_fr": "Aucune cuisson. Sers tout de suite.",
+      "ingredient_sources": [
+        {
+          "item": "Yogourt grec nature 2 %",
+          "per_100g_source": "Yogourt grec nature 2 %",
+          "grams": 85
+        },
+        {
+          "item": "Poudre de protéine (whey)",
+          "per_100g_source": "Poudre de protéine de lactosérum (whey)",
+          "grams": 20
+        },
+        {
+          "item": "Fruits rouges surgelés",
+          "per_100g_source": "Fruits rouges mélangés, surgelés",
+          "grams": 90
+        },
+        {
+          "item": "Banane",
+          "per_100g_source": "Banane crue",
+          "grams": 45
+        },
+        {
+          "item": "Granola",
+          "per_100g_source": "Granola (valeur moyenne)",
+          "grams": 15
+        },
+        {
+          "item": "Graines de chia",
+          "per_100g_source": "Graines de chia",
+          "grams": 10
+        }
+      ]
+    },
+    {
+      "id": "308b0cab-f318-4458-adea-5ad88643214a",
+      "name_fr": "Burrito du matin aux haricots noirs",
+      "name": "Breakfast Burrito with Black Beans",
+      "category": "breakfast",
+      "minutes": 15,
+      "servings": 1,
+      "allergens": [
+        "gluten",
+        "eggs",
+        "dairy"
+      ],
+      "allergens_status": "a_verifier_par_humain",
+      "nutrition_basis": "valeurs_approximatives_reference_CNF2015_USDA",
+      "ingredients_fr": [
+        "Tortilla de blé, 34 g",
+        "Œufs, 70 g",
+        "Haricots noirs en conserve, 125 g",
+        "Fromage cheddar râpé, 25 g",
+        "Salsa, 55 g"
+      ],
+      "ingredients": [
+        "Flour tortilla, 34 g",
+        "Eggs, 70 g",
+        "Canned black beans, 125 g",
+        "Shredded cheddar, 25 g",
+        "Salsa, 55 g"
+      ],
+      "steps_fr": [
+        "Fais cuire les œufs brouillés à la poêle.",
+        "Réchauffe les haricots et la tortilla.",
+        "Garnis la tortilla d'œufs, de haricots, de fromage et de salsa.",
+        "Roule serré."
+      ],
+      "steps": [
+        "Scramble the eggs in a pan.",
+        "Warm the beans and tortilla.",
+        "Fill the tortilla with eggs, beans, cheese and salsa.",
+        "Roll tightly."
+      ],
+      "base": {
+        "calories": 440,
+        "protein_g": 26,
+        "carbs_g": 42,
+        "fat_g": 18
+      },
+      "computed": {
+        "calories": 439.8,
+        "protein_g": 25.6,
+        "carbs_g": 42.2,
+        "fat_g": 18.1
+      },
+      "delta_pct": {
+        "calories": -0.0,
+        "protein_g": -1.5,
+        "carbs_g": 0.5,
+        "fat_g": 0.6
+      },
+      "within_tolerance": true,
+      "safety_fr": "Cuis les œufs jusqu'à ce qu'ils soient fermes.",
+      "ingredient_sources": [
+        {
+          "item": "Tortilla de blé",
+          "per_100g_source": "Tortilla de blé (1 grande = 62 g)",
+          "grams": 34
+        },
+        {
+          "item": "Œufs",
+          "per_100g_source": "Œuf entier, cru (1 gros = 50 g)",
+          "grams": 70
+        },
+        {
+          "item": "Haricots noirs en conserve",
+          "per_100g_source": "Haricots noirs en conserve, égouttés",
+          "grams": 125
+        },
+        {
+          "item": "Fromage cheddar râpé",
+          "per_100g_source": "Fromage cheddar",
+          "grams": 25
+        },
+        {
+          "item": "Salsa",
+          "per_100g_source": "Salsa",
+          "grams": 55
+        }
+      ]
+    },
+    {
+      "id": "3c5ef9f8-ff34-4403-b749-caab31853c80",
+      "name_fr": "Flocons d'avoine coupés aux pommes et cannelle",
+      "name": "Steel-Cut Oats with Apples & Cinnamon",
+      "category": "breakfast",
+      "minutes": 20,
+      "servings": 1,
+      "allergens": [
+        "dairy"
+      ],
+      "allergens_status": "a_verifier_par_humain",
+      "nutrition_basis": "valeurs_approximatives_reference_CNF2015_USDA",
+      "ingredients_fr": [
+        "Flocons d'avoine, 35 g",
+        "Lait 2 %, 220 ml",
+        "Pomme en dés, 70 g",
+        "Sirop d'érable, 22 ml",
+        "Cannelle moulue, 1/2 c. à thé"
+      ],
+      "ingredients": [
+        "Oats, 35 g",
+        "2% milk, 220 ml",
+        "Diced apple, 70 g",
+        "Maple syrup, 22 ml",
+        "Ground cinnamon, 1/2 tsp"
+      ],
+      "steps_fr": [
+        "Fais mijoter les flocons dans le lait 12 à 15 minutes.",
+        "Ajoute la pomme et la cannelle à mi-cuisson.",
+        "Arrose de sirop d'érable et sers."
+      ],
+      "steps": [
+        "Simmer the oats in the milk 12 to 15 minutes.",
+        "Add the apple and cinnamon halfway through.",
+        "Drizzle with maple syrup and serve."
+      ],
+      "base": {
+        "calories": 340,
+        "protein_g": 12,
+        "carbs_g": 58,
+        "fat_g": 8
+      },
+      "computed": {
+        "calories": 339.7,
+        "protein_g": 13.4,
+        "carbs_g": 58.3,
+        "fat_g": 7.0
+      },
+      "delta_pct": {
+        "calories": -0.1,
+        "protein_g": 11.5,
+        "carbs_g": 0.5,
+        "fat_g": -12.8
+      },
+      "within_tolerance": true,
+      "safety_fr": "Sers chaud. Aucune viande ici.",
+      "ingredient_sources": [
+        {
+          "item": "Flocons d'avoine",
+          "per_100g_source": "Flocons d'avoine, secs",
+          "grams": 35
+        },
+        {
+          "item": "Lait 2 %",
+          "per_100g_source": "Lait 2 % (par 100 ml)",
+          "grams": 220
+        },
+        {
+          "item": "Pomme en dés",
+          "per_100g_source": "Pomme crue",
+          "grams": 70
+        },
+        {
+          "item": "Sirop d'érable",
+          "per_100g_source": "Sirop d'érable",
+          "grams": 22
+        }
+      ]
+    },
+    {
+      "id": "f8118238-44af-40ad-a00e-fabfe6035d6a",
+      "name_fr": "Gruau à l'érable et aux noix",
+      "name": "Oatmeal with Québec Maple & Walnuts",
+      "category": "breakfast",
+      "minutes": 10,
+      "servings": 1,
+      "allergens": [
+        "tree_nuts",
+        "dairy"
+      ],
+      "allergens_status": "a_verifier_par_humain",
+      "nutrition_basis": "valeurs_approximatives_reference_CNF2015_USDA",
+      "ingredients_fr": [
+        "Flocons d'avoine, 55 g",
+        "Lait 2 %, 90 ml",
+        "Noix de Grenoble, 10 g",
+        "Sirop d'érable, 14 ml"
+      ],
+      "ingredients": [
+        "Oats, 55 g",
+        "2% milk, 90 ml",
+        "Walnuts, 10 g",
+        "Maple syrup, 14 ml"
+      ],
+      "steps_fr": [
+        "Mélange les flocons et le lait dans une casserole.",
+        "Chauffe à feu moyen 5 minutes en brassant.",
+        "Ajoute les noix et le sirop d'érable."
+      ],
+      "steps": [
+        "Mix the oats and milk in a pot.",
+        "Heat over medium 5 minutes, stirring.",
+        "Add the walnuts and maple syrup."
+      ],
+      "base": {
+        "calories": 360,
+        "protein_g": 14,
+        "carbs_g": 52,
+        "fat_g": 12
+      },
+      "computed": {
+        "calories": 360.8,
+        "protein_g": 13.8,
+        "carbs_g": 51.6,
+        "fat_g": 12.1
+      },
+      "delta_pct": {
+        "calories": 0.2,
+        "protein_g": -1.7,
+        "carbs_g": -0.8,
+        "fat_g": 0.9
+      },
+      "within_tolerance": true,
+      "safety_fr": "Sers chaud.",
+      "ingredient_sources": [
+        {
+          "item": "Flocons d'avoine",
+          "per_100g_source": "Flocons d'avoine, secs",
+          "grams": 55
+        },
+        {
+          "item": "Lait 2 %",
+          "per_100g_source": "Lait 2 % (par 100 ml)",
+          "grams": 90
+        },
+        {
+          "item": "Noix de Grenoble",
+          "per_100g_source": "Noix de Grenoble",
+          "grams": 10
+        },
+        {
+          "item": "Sirop d'érable",
+          "per_100g_source": "Sirop d'érable",
+          "grams": 14
+        }
+      ]
+    },
+    {
+      "id": "809f96ec-ef32-47cd-84a0-3282f99e5766",
+      "name_fr": "Muffins aux œufs, épinards et feta",
+      "name": "Spinach & Feta Egg Muffins",
+      "category": "breakfast",
+      "minutes": 25,
+      "servings": 1,
+      "allergens": [
+        "eggs",
+        "dairy"
+      ],
+      "allergens_status": "a_verifier_par_humain",
+      "nutrition_basis": "valeurs_approximatives_reference_CNF2015_USDA",
+      "ingredients_fr": [
+        "Œufs, 140 g",
+        "Feta émiettée, 29 g",
+        "Épinards hachés, 20 g",
+        "Poivron en dés, 70 g",
+        "Lait 2 %, 20 ml"
+      ],
+      "ingredients": [
+        "Eggs, 140 g",
+        "Crumbled feta, 29 g",
+        "Chopped spinach, 20 g",
+        "Diced bell pepper, 70 g",
+        "2% milk, 20 ml"
+      ],
+      "steps_fr": [
+        "Chauffe le four à 190 °C. Bats les œufs avec le lait.",
+        "Ajoute les épinards, le poivron et la feta.",
+        "Verse dans des moules à muffins.",
+        "Cuis 18 à 20 minutes, jusqu'à ce que le centre soit ferme."
+      ],
+      "steps": [
+        "Heat the oven to 190 °C. Beat the eggs with the milk.",
+        "Add the spinach, pepper and feta.",
+        "Pour into muffin cups.",
+        "Bake 18 to 20 minutes, until set in the center."
+      ],
+      "base": {
+        "calories": 320,
+        "protein_g": 24,
+        "carbs_g": 8,
+        "fat_g": 20
+      },
+      "computed": {
+        "calories": 313.1,
+        "protein_g": 23.6,
+        "carbs_g": 8.0,
+        "fat_g": 20.1
+      },
+      "delta_pct": {
+        "calories": -2.2,
+        "protein_g": -1.5,
+        "carbs_g": 0.2,
+        "fat_g": 0.4
+      },
+      "within_tolerance": true,
+      "safety_fr": "Cuis jusqu'à ce que les œufs soient fermes au centre. Portion = 2 muffins.",
+      "ingredient_sources": [
+        {
+          "item": "Œufs",
+          "per_100g_source": "Œuf entier, cru (1 gros = 50 g)",
+          "grams": 140
+        },
+        {
+          "item": "Feta émiettée",
+          "per_100g_source": "Feta",
+          "grams": 29
+        },
+        {
+          "item": "Épinards hachés",
+          "per_100g_source": "Épinards crus",
+          "grams": 20
+        },
+        {
+          "item": "Poivron en dés",
+          "per_100g_source": "Poivron, cru",
+          "grams": 70
+        },
+        {
+          "item": "Lait 2 %",
+          "per_100g_source": "Lait 2 % (par 100 ml)",
+          "grams": 20
+        }
+      ]
+    },
+    {
+      "id": "dfec37a3-7119-45b9-9d66-a3501e0f3bd6",
+      "name_fr": "Muffins protéinés aux bleuets",
+      "name": "Blueberry Protein Muffins",
+      "category": "breakfast",
+      "minutes": 20,
+      "servings": 1,
+      "allergens": [
+        "gluten",
+        "dairy",
+        "eggs"
+      ],
+      "allergens_status": "a_verifier_par_humain",
+      "nutrition_basis": "valeurs_approximatives_reference_CNF2015_USDA",
+      "ingredients_fr": [
+        "Farine de blé entier, 30 g",
+        "Poudre de protéine (whey), 5 g",
+        "Œuf, 80 g",
+        "Yogourt grec 2 %, 24 g",
+        "Bleuets, 25 g",
+        "Sirop d'érable, 13 ml"
+      ],
+      "ingredients": [
+        "Whole wheat flour, 30 g",
+        "Whey protein powder, 5 g",
+        "Egg, 80 g",
+        "2% Greek yogurt, 24 g",
+        "Blueberries, 25 g",
+        "Maple syrup, 13 ml"
+      ],
+      "steps_fr": [
+        "Chauffe le four à 180 °C.",
+        "Mélange la farine et la poudre de protéine.",
+        "Ajoute l'œuf, le yogourt et le sirop, puis les bleuets.",
+        "Répartis dans des moules et cuis 15 à 18 minutes."
+      ],
+      "steps": [
+        "Heat the oven to 180 °C.",
+        "Mix the flour and protein powder.",
+        "Add the egg, yogurt and syrup, then the blueberries.",
+        "Divide into cups and bake 15 to 18 minutes."
+      ],
+      "base": {
+        "calories": 300,
+        "protein_g": 18,
+        "carbs_g": 36,
+        "fat_g": 10
+      },
+      "computed": {
+        "calories": 300.7,
+        "protein_g": 20.2,
+        "carbs_g": 35.9,
+        "fat_g": 9.2
+      },
+      "delta_pct": {
+        "calories": 0.2,
+        "protein_g": 12.3,
+        "carbs_g": -0.3,
+        "fat_g": -8.1
+      },
+      "within_tolerance": true,
+      "safety_fr": "Vérifie la cuisson avec un cure-dent. Portion = 2 muffins.",
+      "ingredient_sources": [
+        {
+          "item": "Farine de blé entier",
+          "per_100g_source": "Farine de blé entier",
+          "grams": 30
+        },
+        {
+          "item": "Poudre de protéine (whey)",
+          "per_100g_source": "Poudre de protéine de lactosérum (whey)",
+          "grams": 5
+        },
+        {
+          "item": "Œuf",
+          "per_100g_source": "Œuf entier, cru (1 gros = 50 g)",
+          "grams": 80
+        },
+        {
+          "item": "Yogourt grec 2 %",
+          "per_100g_source": "Yogourt grec nature 2 %",
+          "grams": 24
+        },
+        {
+          "item": "Bleuets",
+          "per_100g_source": "Bleuets crus",
+          "grams": 25
+        },
+        {
+          "item": "Sirop d'érable",
+          "per_100g_source": "Sirop d'érable",
+          "grams": 13
+        }
+      ]
+    },
+    {
+      "id": "732888b8-4a96-4e2e-b45e-638f84e2cbff",
+      "name_fr": "Œuf et avoine du lever",
+      "name": "Sunrise Egg & Oats",
+      "category": "breakfast",
+      "minutes": 12,
+      "servings": 1,
+      "allergens": [
+        "dairy",
+        "eggs"
+      ],
+      "allergens_status": "a_verifier_par_humain",
+      "nutrition_basis": "valeurs_approximatives_reference_CNF2015_USDA",
+      "ingredients_fr": [
+        "Flocons d'avoine, 55 g",
+        "Lait 2 %, 150 ml",
+        "Œufs, 65 g",
+        "Fromage cheddar, 6 g"
+      ],
+      "ingredients": [
+        "Oats, 55 g",
+        "2% milk, 150 ml",
+        "Eggs, 65 g",
+        "Cheddar cheese, 6 g"
+      ],
+      "steps_fr": [
+        "Fais cuire les flocons dans le lait 5 minutes.",
+        "Fais cuire les œufs à la poêle au goût.",
+        "Dépose les œufs sur le gruau et ajoute le fromage."
+      ],
+      "steps": [
+        "Cook the oats in the milk 5 minutes.",
+        "Cook the eggs in a pan.",
+        "Top the oats with the eggs and cheese."
+      ],
+      "base": {
+        "calories": 420,
+        "protein_g": 28,
+        "carbs_g": 44,
+        "fat_g": 14
+      },
+      "computed": {
+        "calories": 406.1,
+        "protein_g": 23.8,
+        "carbs_g": 44.3,
+        "fat_g": 14.9
+      },
+      "delta_pct": {
+        "calories": -3.3,
+        "protein_g": -14.9,
+        "carbs_g": 0.7,
+        "fat_g": 6.8
+      },
+      "within_tolerance": true,
+      "safety_fr": "Cuis les œufs jusqu'à ce que le blanc soit ferme.",
+      "ingredient_sources": [
+        {
+          "item": "Flocons d'avoine",
+          "per_100g_source": "Flocons d'avoine, secs",
+          "grams": 55
+        },
+        {
+          "item": "Lait 2 %",
+          "per_100g_source": "Lait 2 % (par 100 ml)",
+          "grams": 150
+        },
+        {
+          "item": "Œufs",
+          "per_100g_source": "Œuf entier, cru (1 gros = 50 g)",
+          "grams": 65
+        },
+        {
+          "item": "Fromage cheddar",
+          "per_100g_source": "Fromage cheddar",
+          "grams": 6
+        }
+      ]
+    },
+    {
+      "id": "b6047534-e06a-4aae-ab78-58f3924111f5",
+      "name_fr": "Omelette aux légumes et fromage",
+      "name": "Veggie & Cheese Omelet",
+      "category": "breakfast",
+      "minutes": 15,
+      "servings": 1,
+      "allergens": [
+        "eggs",
+        "dairy"
+      ],
+      "allergens_status": "a_verifier_par_humain",
+      "nutrition_basis": "valeurs_approximatives_reference_CNF2015_USDA",
+      "ingredients_fr": [
+        "Œufs, 150 g",
+        "Fromage cheddar, 24 g",
+        "Poivron en dés, 95 g",
+        "Épinards, 70 g",
+        "Beurre, 3 g",
+        "Sel et poivre"
+      ],
+      "ingredients": [
+        "Eggs, 150 g",
+        "Cheddar cheese, 24 g",
+        "Diced bell pepper, 95 g",
+        "Spinach, 70 g",
+        "Butter, 3 g",
+        "Salt and pepper"
+      ],
+      "steps_fr": [
+        "Bats les œufs avec le sel et le poivre.",
+        "Fais fondre le beurre et fais revenir le poivron et les épinards.",
+        "Verse les œufs, cuis à feu moyen.",
+        "Ajoute le fromage et replie l'omelette."
+      ],
+      "steps": [
+        "Beat the eggs with salt and pepper.",
+        "Melt the butter and soften the pepper and spinach.",
+        "Pour in the eggs, cook over medium.",
+        "Add the cheese and fold."
+      ],
+      "base": {
+        "calories": 380,
+        "protein_g": 28,
+        "carbs_g": 10,
+        "fat_g": 24
+      },
+      "computed": {
+        "calories": 378.3,
+        "protein_g": 27.4,
+        "carbs_g": 10.1,
+        "fat_g": 25.2
+      },
+      "delta_pct": {
+        "calories": -0.5,
+        "protein_g": -2.0,
+        "carbs_g": 0.9,
+        "fat_g": 4.9
+      },
+      "within_tolerance": true,
+      "safety_fr": "Cuis jusqu'à ce que les œufs soient fermes.",
+      "ingredient_sources": [
+        {
+          "item": "Œufs",
+          "per_100g_source": "Œuf entier, cru (1 gros = 50 g)",
+          "grams": 150
+        },
+        {
+          "item": "Fromage cheddar",
+          "per_100g_source": "Fromage cheddar",
+          "grams": 24
+        },
+        {
+          "item": "Poivron en dés",
+          "per_100g_source": "Poivron, cru",
+          "grams": 95
+        },
+        {
+          "item": "Épinards",
+          "per_100g_source": "Épinards crus",
+          "grams": 70
+        },
+        {
+          "item": "Beurre",
+          "per_100g_source": "Beurre",
+          "grams": 3
+        }
+      ]
+    },
+    {
+      "id": "a9ddcb57-ecd4-493a-85ab-14bb41f57f7b",
+      "name_fr": "Crêpes protéinées à la banane",
+      "name": "Banana Protein Pancakes",
+      "category": "breakfast",
+      "minutes": 15,
+      "servings": 1,
+      "allergens": [
+        "gluten",
+        "dairy",
+        "eggs"
+      ],
+      "allergens_status": "a_verifier_par_humain",
+      "nutrition_basis": "valeurs_approximatives_reference_CNF2015_USDA",
+      "ingredients_fr": [
+        "Farine de blé entier, 30 g",
+        "Poudre de protéine (whey), 9 g",
+        "Œuf, 85 g",
+        "Banane écrasée, 90 g",
+        "Lait 2 %, 130 ml"
+      ],
+      "ingredients": [
+        "Whole wheat flour, 30 g",
+        "Whey protein powder, 9 g",
+        "Egg, 85 g",
+        "Mashed banana, 90 g",
+        "2% milk, 130 ml"
+      ],
+      "steps_fr": [
+        "Mélange la farine et la poudre de protéine.",
+        "Ajoute l'œuf, la banane et le lait pour une pâte lisse.",
+        "Cuis des petites crêpes à la poêle, 2 minutes par côté."
+      ],
+      "steps": [
+        "Mix the flour and protein powder.",
+        "Add the egg, banana and milk into a smooth batter.",
+        "Cook small pancakes 2 minutes per side."
+      ],
+      "base": {
+        "calories": 420,
+        "protein_g": 26,
+        "carbs_g": 48,
+        "fat_g": 12
+      },
+      "computed": {
+        "calories": 402.4,
+        "protein_g": 26.9,
+        "carbs_g": 49.8,
+        "fat_g": 12.2
+      },
+      "delta_pct": {
+        "calories": -4.2,
+        "protein_g": 3.5,
+        "carbs_g": 3.7,
+        "fat_g": 2.0
+      },
+      "within_tolerance": true,
+      "safety_fr": "Cuis jusqu'à ce que le centre soit pris.",
+      "ingredient_sources": [
+        {
+          "item": "Farine de blé entier",
+          "per_100g_source": "Farine de blé entier",
+          "grams": 30
+        },
+        {
+          "item": "Poudre de protéine (whey)",
+          "per_100g_source": "Poudre de protéine de lactosérum (whey)",
+          "grams": 9
+        },
+        {
+          "item": "Œuf",
+          "per_100g_source": "Œuf entier, cru (1 gros = 50 g)",
+          "grams": 85
+        },
+        {
+          "item": "Banane écrasée",
+          "per_100g_source": "Banane crue",
+          "grams": 90
+        },
+        {
+          "item": "Lait 2 %",
+          "per_100g_source": "Lait 2 % (par 100 ml)",
+          "grams": 130
+        }
+      ]
+    },
+    {
+      "id": "2bd44287-d48a-4112-b3d4-20b2160468ae",
+      "name_fr": "Poêlée de saucisse de dinde et patate douce",
+      "name": "Turkey Sausage & Sweet Potato Hash",
+      "category": "breakfast",
+      "minutes": 25,
+      "servings": 1,
+      "allergens": [],
+      "allergens_status": "a_verifier_par_humain",
+      "nutrition_basis": "valeurs_approximatives_reference_CNF2015_USDA",
+      "ingredients_fr": [
+        "Saucisse de dinde, 135 g",
+        "Patate douce en dés, 125 g",
+        "Poivron, 75 g",
+        "Huile d'olive, 3 ml"
+      ],
+      "ingredients": [
+        "Turkey sausage, 135 g",
+        "Diced sweet potato, 125 g",
+        "Bell pepper, 75 g",
+        "Olive oil, 3 ml"
+      ],
+      "steps_fr": [
+        "Fais revenir la patate douce dans l'huile 8 à 10 minutes.",
+        "Ajoute la saucisse de dinde en morceaux et le poivron.",
+        "Cuis jusqu'à 74 °C pour la volaille et des légumes tendres."
+      ],
+      "steps": [
+        "Saute the sweet potato in the oil 8 to 10 minutes.",
+        "Add the turkey sausage pieces and pepper.",
+        "Cook until the poultry reaches 74 °C and the veg is tender."
+      ],
+      "base": {
+        "calories": 400,
+        "protein_g": 28,
+        "carbs_g": 34,
+        "fat_g": 18
+      },
+      "computed": {
+        "calories": 405.3,
+        "protein_g": 24.9,
+        "carbs_g": 34.4,
+        "fat_g": 19.6
+      },
+      "delta_pct": {
+        "calories": 1.3,
+        "protein_g": -11.2,
+        "carbs_g": 1.2,
+        "fat_g": 8.6
+      },
+      "within_tolerance": true,
+      "safety_fr": "Cuis la saucisse de dinde jusqu'à 74 °C à cœur.",
+      "ingredient_sources": [
+        {
+          "item": "Saucisse de dinde",
+          "per_100g_source": "Saucisse de dinde, cuite",
+          "grams": 135
+        },
+        {
+          "item": "Patate douce en dés",
+          "per_100g_source": "Patate douce, cuite",
+          "grams": 125
+        },
+        {
+          "item": "Poivron",
+          "per_100g_source": "Poivron, cru",
+          "grams": 75
+        },
+        {
+          "item": "Huile d'olive",
+          "per_100g_source": "Huile d'olive",
+          "grams": 3
+        }
+      ]
+    },
+    {
+      "id": "557a2a7c-b684-4797-8e63-e6f9742e1a49",
+      "name_fr": "Pouding de chia (préparé la veille)",
+      "name": "Overnight Chia Pudding",
+      "category": "breakfast",
+      "minutes": 5,
+      "servings": 1,
+      "allergens": [
+        "dairy"
+      ],
+      "allergens_status": "a_verifier_par_humain",
+      "nutrition_basis": "valeurs_approximatives_reference_CNF2015_USDA",
+      "ingredients_fr": [
+        "Graines de chia, 34 g",
+        "Lait 2 %, 250 ml",
+        "Sirop d'érable, 9 ml",
+        "Bleuets, 40 g"
+      ],
+      "ingredients": [
+        "Chia seeds, 34 g",
+        "2% milk, 250 ml",
+        "Maple syrup, 9 ml",
+        "Blueberries, 40 g"
+      ],
+      "steps_fr": [
+        "Mélange le chia, le lait et le sirop dans un pot.",
+        "Couvre et place au froid toute la nuit.",
+        "Le matin, brasse et ajoute les bleuets."
+      ],
+      "steps": [
+        "Mix the chia, milk and syrup in a jar.",
+        "Cover and refrigerate overnight.",
+        "In the morning, stir and add the blueberries."
+      ],
+      "base": {
+        "calories": 340,
+        "protein_g": 14,
+        "carbs_g": 38,
+        "fat_g": 16
+      },
+      "computed": {
+        "calories": 336.4,
+        "protein_g": 14.3,
+        "carbs_g": 38.1,
+        "fat_g": 15.7
+      },
+      "delta_pct": {
+        "calories": -1.0,
+        "protein_g": 2.2,
+        "carbs_g": 0.3,
+        "fat_g": -2.1
+      },
+      "within_tolerance": true,
+      "safety_fr": "Aucune cuisson. Garde au froid.",
+      "ingredient_sources": [
+        {
+          "item": "Graines de chia",
+          "per_100g_source": "Graines de chia",
+          "grams": 34
+        },
+        {
+          "item": "Lait 2 %",
+          "per_100g_source": "Lait 2 % (par 100 ml)",
+          "grams": 250
+        },
+        {
+          "item": "Sirop d'érable",
+          "per_100g_source": "Sirop d'érable",
+          "grams": 9
+        },
+        {
+          "item": "Bleuets",
+          "per_100g_source": "Bleuets crus",
+          "grams": 40
+        }
+      ]
+    },
+    {
+      "id": "57fdc638-7ad4-45d4-8890-8a44a56591f1",
+      "name_fr": "Sandwich du matin jambon et œuf",
+      "name": "Ham & Egg Breakfast Sandwich",
+      "category": "breakfast",
+      "minutes": 12,
+      "servings": 1,
+      "allergens": [
+        "gluten",
+        "eggs",
+        "dairy"
+      ],
+      "allergens_status": "a_verifier_par_humain",
+      "nutrition_basis": "valeurs_approximatives_reference_CNF2015_USDA",
+      "ingredients_fr": [
+        "Muffin anglais, 75 g",
+        "Œufs, 70 g",
+        "Jambon tranché, 40 g",
+        "Fromage cheddar, 25 g"
+      ],
+      "ingredients": [
+        "English muffin, 75 g",
+        "Eggs, 70 g",
+        "Sliced ham, 40 g",
+        "Cheddar cheese, 25 g"
+      ],
+      "steps_fr": [
+        "Fais griller le muffin anglais.",
+        "Fais cuire les œufs à la poêle.",
+        "Réchauffe le jambon.",
+        "Monte le sandwich avec le fromage."
+      ],
+      "steps": [
+        "Toast the English muffin.",
+        "Cook the eggs in a pan.",
+        "Warm the ham.",
+        "Build the sandwich with the cheese."
+      ],
+      "base": {
+        "calories": 420,
+        "protein_g": 28,
+        "carbs_g": 36,
+        "fat_g": 18
+      },
+      "computed": {
+        "calories": 417.4,
+        "protein_g": 27.7,
+        "carbs_g": 35.9,
+        "fat_g": 17.9
+      },
+      "delta_pct": {
+        "calories": -0.6,
+        "protein_g": -1.0,
+        "carbs_g": -0.3,
+        "fat_g": -0.8
+      },
+      "within_tolerance": true,
+      "safety_fr": "Cuis les œufs jusqu'à ce qu'ils soient fermes.",
+      "ingredient_sources": [
+        {
+          "item": "Muffin anglais",
+          "per_100g_source": "Muffin anglais (1 = 57 g)",
+          "grams": 75
+        },
+        {
+          "item": "Œufs",
+          "per_100g_source": "Œuf entier, cru (1 gros = 50 g)",
+          "grams": 70
+        },
+        {
+          "item": "Jambon tranché",
+          "per_100g_source": "Jambon tranché, maigre",
+          "grams": 40
+        },
+        {
+          "item": "Fromage cheddar",
+          "per_100g_source": "Fromage cheddar",
+          "grams": 25
+        }
+      ]
+    },
+    {
+      "id": "dc1390dd-f3c1-4f13-ae5a-455c0fa44861",
+      "name_fr": "Shakshuka (œufs à la sauce tomate)",
+      "name": "Shakshuka (Eggs in Tomato Sauce)",
+      "category": "breakfast",
+      "minutes": 25,
+      "servings": 1,
+      "allergens": [
+        "eggs",
+        "dairy"
+      ],
+      "allergens_status": "a_verifier_par_humain",
+      "nutrition_basis": "valeurs_approximatives_reference_CNF2015_USDA",
+      "ingredients_fr": [
+        "Œufs, 120 g",
+        "Tomates concassées, 465 g",
+        "Poivron, 80 g",
+        "Feta, 9 g",
+        "Huile d'olive, 6 ml"
+      ],
+      "ingredients": [
+        "Eggs, 120 g",
+        "Crushed tomatoes, 465 g",
+        "Bell pepper, 80 g",
+        "Feta, 9 g",
+        "Olive oil, 6 ml"
+      ],
+      "steps_fr": [
+        "Fais revenir le poivron dans l'huile.",
+        "Ajoute les tomates et laisse mijoter 8 minutes.",
+        "Creuse des puits et casse les œufs dedans.",
+        "Couvre et cuis jusqu'à ce que les blancs soient pris; ajoute la feta."
+      ],
+      "steps": [
+        "Soften the pepper in the oil.",
+        "Add the tomatoes and simmer 8 minutes.",
+        "Make wells and crack the eggs in.",
+        "Cover and cook until the whites set; add the feta."
+      ],
+      "base": {
+        "calories": 360,
+        "protein_g": 22,
+        "carbs_g": 24,
+        "fat_g": 20
+      },
+      "computed": {
+        "calories": 356.9,
+        "protein_g": 21.4,
+        "carbs_g": 24.1,
+        "fat_g": 20.5
+      },
+      "delta_pct": {
+        "calories": -0.9,
+        "protein_g": -2.9,
+        "carbs_g": 0.6,
+        "fat_g": 2.3
+      },
+      "within_tolerance": true,
+      "safety_fr": "Cuis les œufs jusqu'à ce que le blanc soit ferme.",
+      "ingredient_sources": [
+        {
+          "item": "Œufs",
+          "per_100g_source": "Œuf entier, cru (1 gros = 50 g)",
+          "grams": 120
+        },
+        {
+          "item": "Tomates concassées",
+          "per_100g_source": "Tomate crue",
+          "grams": 465
+        },
+        {
+          "item": "Poivron",
+          "per_100g_source": "Poivron, cru",
+          "grams": 80
+        },
+        {
+          "item": "Feta",
+          "per_100g_source": "Feta",
+          "grams": 9
+        },
+        {
+          "item": "Huile d'olive",
+          "per_100g_source": "Huile d'olive",
+          "grams": 6
+        }
+      ]
+    },
+    {
+      "id": "c8aa094e-2d33-42f1-b939-8f86045bdbdb",
+      "name_fr": "Tacos du matin à l'avocat",
+      "name": "Breakfast Tacos with Avocado",
+      "category": "breakfast",
+      "minutes": 15,
+      "servings": 1,
+      "allergens": [
+        "eggs",
+        "dairy"
+      ],
+      "allergens_status": "a_verifier_par_humain",
+      "nutrition_basis": "valeurs_approximatives_reference_CNF2015_USDA",
+      "ingredients_fr": [
+        "Tortillas de maïs, 45 g",
+        "Œufs, 95 g",
+        "Haricots noirs, 85 g",
+        "Avocat, 20 g",
+        "Fromage cheddar, 14 g"
+      ],
+      "ingredients": [
+        "Corn tortillas, 45 g",
+        "Eggs, 95 g",
+        "Black beans, 85 g",
+        "Avocado, 20 g",
+        "Cheddar cheese, 14 g"
+      ],
+      "steps_fr": [
+        "Fais cuire les œufs brouillés.",
+        "Réchauffe les tortillas et les haricots.",
+        "Garnis d'œufs, de haricots, d'avocat et de fromage."
+      ],
+      "steps": [
+        "Scramble the eggs.",
+        "Warm the tortillas and beans.",
+        "Fill with eggs, beans, avocado and cheese."
+      ],
+      "base": {
+        "calories": 400,
+        "protein_g": 24,
+        "carbs_g": 36,
+        "fat_g": 18
+      },
+      "computed": {
+        "calories": 399.7,
+        "protein_g": 23.3,
+        "carbs_g": 36.2,
+        "fat_g": 18.1
+      },
+      "delta_pct": {
+        "calories": -0.1,
+        "protein_g": -3.1,
+        "carbs_g": 0.7,
+        "fat_g": 0.8
+      },
+      "within_tolerance": true,
+      "safety_fr": "Cuis les œufs jusqu'à ce qu'ils soient fermes.",
+      "ingredient_sources": [
+        {
+          "item": "Tortillas de maïs",
+          "per_100g_source": "Tortilla de maïs (1 = 26 g)",
+          "grams": 45
+        },
+        {
+          "item": "Œufs",
+          "per_100g_source": "Œuf entier, cru (1 gros = 50 g)",
+          "grams": 95
+        },
+        {
+          "item": "Haricots noirs",
+          "per_100g_source": "Haricots noirs en conserve, égouttés",
+          "grams": 85
+        },
+        {
+          "item": "Avocat",
+          "per_100g_source": "Avocat cru",
+          "grams": 20
+        },
+        {
+          "item": "Fromage cheddar",
+          "per_100g_source": "Fromage cheddar",
+          "grams": 14
+        }
+      ]
+    },
+    {
+      "id": "0e668db5-88ba-460c-b9d9-40058a2cfe75",
+      "name_fr": "Tartinade de lentilles façon cretons",
+      "name": "Lentil Cretons-Style Spread on Rye",
+      "category": "breakfast",
+      "minutes": 20,
+      "servings": 1,
+      "allergens": [
+        "gluten"
+      ],
+      "allergens_status": "a_verifier_par_humain",
+      "nutrition_basis": "valeurs_approximatives_reference_CNF2015_USDA",
+      "ingredients_fr": [
+        "Lentilles cuites, 130 g",
+        "Pain de seigle, 26 g",
+        "Oignon, 12 g",
+        "Huile d'olive, 9 ml",
+        "Épices: clou de girofle et cannelle, 1 pincée"
+      ],
+      "ingredients": [
+        "Cooked lentils, 130 g",
+        "Rye bread, 26 g",
+        "Onion, 12 g",
+        "Olive oil, 9 ml",
+        "Spices: clove and cinnamon, 1 pinch"
+      ],
+      "steps_fr": [
+        "Fais revenir l'oignon dans l'huile.",
+        "Ajoute les lentilles et les épices, écrase grossièrement.",
+        "Laisse tiédir et tartine sur le pain de seigle grillé."
+      ],
+      "steps": [
+        "Soften the onion in the oil.",
+        "Add the lentils and spices, mash coarsely.",
+        "Let cool and spread on toasted rye."
+      ],
+      "base": {
+        "calories": 300,
+        "protein_g": 18,
+        "carbs_g": 34,
+        "fat_g": 10
+      },
+      "computed": {
+        "calories": 302.5,
+        "protein_g": 14.0,
+        "carbs_g": 39.6,
+        "fat_g": 10.4
+      },
+      "delta_pct": {
+        "calories": 0.8,
+        "protein_g": -22.0,
+        "carbs_g": 16.5,
+        "fat_g": 3.9
+      },
+      "within_tolerance": false,
+      "safety_fr": "Aucune viande. Les épices (clou de girofle, cannelle) rappellent les cretons.",
+      "ingredient_sources": [
+        {
+          "item": "Lentilles cuites",
+          "per_100g_source": "Lentilles, cuites",
+          "grams": 130
+        },
+        {
+          "item": "Pain de seigle",
+          "per_100g_source": "Pain de seigle (1 tranche = 32 g)",
+          "grams": 26
+        },
+        {
+          "item": "Oignon",
+          "per_100g_source": "Oignon cru",
+          "grams": 12
+        },
+        {
+          "item": "Huile d'olive",
+          "per_100g_source": "Huile d'olive",
+          "grams": 9
+        }
+      ]
+    },
+    {
+      "id": "a3981fdd-ca7b-4a4a-aeae-6e7e6a2102ff",
+      "name_fr": "Rôties au beurre d'amande et banane",
+      "name": "Almond Butter Toast with Banana",
+      "category": "breakfast",
+      "minutes": 8,
+      "servings": 1,
+      "allergens": [
+        "gluten",
+        "tree_nuts"
+      ],
+      "allergens_status": "a_verifier_par_humain",
+      "nutrition_basis": "valeurs_approximatives_reference_CNF2015_USDA",
+      "ingredients_fr": [
+        "Pain de blé entier, 80 g",
+        "Beurre d'amande, 24 g",
+        "Banane, 36 g"
+      ],
+      "ingredients": [
+        "Whole grain bread, 80 g",
+        "Almond butter, 24 g",
+        "Banana, 36 g"
+      ],
+      "steps_fr": [
+        "Fais griller les tranches de pain.",
+        "Tartine de beurre d'amande.",
+        "Ajoute la banane en rondelles."
+      ],
+      "steps": [
+        "Toast the bread.",
+        "Spread with almond butter.",
+        "Top with banana slices."
+      ],
+      "base": {
+        "calories": 380,
+        "protein_g": 16,
+        "carbs_g": 46,
+        "fat_g": 16
+      },
+      "computed": {
+        "calories": 379.4,
+        "protein_g": 15.0,
+        "carbs_g": 47.2,
+        "fat_g": 16.3
+      },
+      "delta_pct": {
+        "calories": -0.2,
+        "protein_g": -6.0,
+        "carbs_g": 2.5,
+        "fat_g": 2.2
+      },
+      "within_tolerance": true,
+      "safety_fr": "Aucune cuisson au-delà du grille-pain.",
+      "ingredient_sources": [
+        {
+          "item": "Pain de blé entier",
+          "per_100g_source": "Pain de blé entier (1 tranche = 35 g)",
+          "grams": 80
+        },
+        {
+          "item": "Beurre d'amande",
+          "per_100g_source": "Beurre d'amande",
+          "grams": 24
+        },
+        {
+          "item": "Banane",
+          "per_100g_source": "Banane crue",
+          "grams": 36
+        }
+      ]
+    },
+    {
+      "id": "df0af222-c7ad-4253-bced-df61af575798",
+      "name_fr": "Wrap du matin aux légumes",
+      "name": "Veggie Breakfast Wrap",
+      "category": "breakfast",
+      "minutes": 12,
+      "servings": 1,
+      "allergens": [
+        "gluten",
+        "eggs",
+        "dairy"
+      ],
+      "allergens_status": "a_verifier_par_humain",
+      "nutrition_basis": "valeurs_approximatives_reference_CNF2015_USDA",
+      "ingredients_fr": [
+        "Tortilla de blé, 55 g",
+        "Œufs, 80 g",
+        "Épinards, 70 g",
+        "Poivron, 120 g",
+        "Fromage cheddar, 6 g"
+      ],
+      "ingredients": [
+        "Flour tortilla, 55 g",
+        "Eggs, 80 g",
+        "Spinach, 70 g",
+        "Bell pepper, 120 g",
+        "Cheddar cheese, 6 g"
+      ],
+      "steps_fr": [
+        "Fais cuire les œufs brouillés avec les épinards et le poivron.",
+        "Réchauffe la tortilla.",
+        "Garnis d'œufs et de fromage, puis roule."
+      ],
+      "steps": [
+        "Scramble the eggs with the spinach and pepper.",
+        "Warm the tortilla.",
+        "Fill with eggs and cheese, then roll."
+      ],
+      "base": {
+        "calories": 350,
+        "protein_g": 20,
+        "carbs_g": 38,
+        "fat_g": 14
+      },
+      "computed": {
+        "calories": 362.4,
+        "protein_g": 19.1,
+        "carbs_g": 38.0,
+        "fat_g": 14.6
+      },
+      "delta_pct": {
+        "calories": 3.5,
+        "protein_g": -4.6,
+        "carbs_g": -0.0,
+        "fat_g": 4.4
+      },
+      "within_tolerance": true,
+      "safety_fr": "Cuis les œufs jusqu'à ce qu'ils soient fermes.",
+      "ingredient_sources": [
+        {
+          "item": "Tortilla de blé",
+          "per_100g_source": "Tortilla de blé (1 grande = 62 g)",
+          "grams": 55
+        },
+        {
+          "item": "Œufs",
+          "per_100g_source": "Œuf entier, cru (1 gros = 50 g)",
+          "grams": 80
+        },
+        {
+          "item": "Épinards",
+          "per_100g_source": "Épinards crus",
+          "grams": 70
+        },
+        {
+          "item": "Poivron",
+          "per_100g_source": "Poivron, cru",
+          "grams": 120
+        },
+        {
+          "item": "Fromage cheddar",
+          "per_100g_source": "Fromage cheddar",
+          "grams": 6
+        }
+      ]
+    },
+    {
+      "id": "c6e4261e-147e-4370-a46c-5fd69431dc9e",
+      "name_fr": "Bol de fromage cottage et tomate",
+      "name": "Cottage Cheese & Tomato Bowl",
+      "category": "quick-easy",
+      "minutes": 5,
+      "servings": 1,
+      "allergens": [
+        "dairy"
+      ],
+      "allergens_status": "a_verifier_par_humain",
+      "nutrition_basis": "valeurs_approximatives_reference_CNF2015_USDA",
+      "ingredients_fr": [
+        "Fromage cottage 2 %, 220 g",
+        "Tomate en dés, 70 g",
+        "Huile d'olive, 5 ml",
+        "Sel et poivre"
+      ],
+      "ingredients": [
+        "2% cottage cheese, 220 g",
+        "Diced tomato, 70 g",
+        "Olive oil, 5 ml",
+        "Salt and pepper"
+      ],
+      "steps_fr": [
+        "Verse le fromage cottage dans un bol.",
+        "Ajoute la tomate en dés.",
+        "Arrose d'huile, sel et poivre."
+      ],
+      "steps": [
+        "Spoon the cottage cheese into a bowl.",
+        "Add the diced tomato.",
+        "Drizzle with oil, salt and pepper."
+      ],
+      "base": {
+        "calories": 260,
+        "protein_g": 24,
+        "carbs_g": 12,
+        "fat_g": 10
+      },
+      "computed": {
+        "calories": 246.0,
+        "protein_g": 24.8,
+        "carbs_g": 12.2,
+        "fat_g": 10.2
+      },
+      "delta_pct": {
+        "calories": -5.4,
+        "protein_g": 3.5,
+        "carbs_g": 1.6,
+        "fat_g": 2.0
+      },
+      "within_tolerance": true,
+      "safety_fr": "Aucune cuisson. Garde au froid.",
+      "ingredient_sources": [
+        {
+          "item": "Fromage cottage 2 %",
+          "per_100g_source": "Fromage cottage 2 %",
+          "grams": 220
+        },
+        {
+          "item": "Tomate en dés",
+          "per_100g_source": "Tomate crue",
+          "grams": 70
+        },
+        {
+          "item": "Huile d'olive",
+          "per_100g_source": "Huile d'olive",
+          "grams": 5
+        }
+      ]
+    },
+    {
+      "id": "c346025a-321d-4f9c-ab37-d9b879b12a8b",
+      "name_fr": "Assiette de saumon en conserve et craquelins",
+      "name": "Canned Salmon & Crackers Plate",
+      "category": "quick-easy",
+      "minutes": 5,
+      "servings": 1,
+      "allergens": [
+        "fish",
+        "gluten",
+        "eggs"
+      ],
+      "allergens_status": "a_verifier_par_humain",
+      "nutrition_basis": "valeurs_approximatives_reference_CNF2015_USDA",
+      "ingredients_fr": [
+        "Saumon rose en conserve, 120 g",
+        "Craquelins de blé entier, 30 g",
+        "Mayonnaise, 3 g",
+        "Concombre, 85 g"
+      ],
+      "ingredients": [
+        "Canned pink salmon, 120 g",
+        "Whole grain crackers, 30 g",
+        "Mayonnaise, 3 g",
+        "Cucumber, 85 g"
+      ],
+      "steps_fr": [
+        "Égoutte le saumon et mélange-le avec la mayonnaise.",
+        "Dresse avec les craquelins et le concombre."
+      ],
+      "steps": [
+        "Drain the salmon and mix with the mayo.",
+        "Plate with the crackers and cucumber."
+      ],
+      "base": {
+        "calories": 340,
+        "protein_g": 28,
+        "carbs_g": 24,
+        "fat_g": 14
+      },
+      "computed": {
+        "calories": 339.1,
+        "protein_g": 28.5,
+        "carbs_g": 24.1,
+        "fat_g": 14.3
+      },
+      "delta_pct": {
+        "calories": -0.3,
+        "protein_g": 1.9,
+        "carbs_g": 0.4,
+        "fat_g": 2.4
+      },
+      "within_tolerance": true,
+      "safety_fr": "Aucune cuisson. Garde au froid.",
+      "ingredient_sources": [
+        {
+          "item": "Saumon rose en conserve",
+          "per_100g_source": "Saumon rose en conserve, égoutté",
+          "grams": 120
+        },
+        {
+          "item": "Craquelins de blé entier",
+          "per_100g_source": "Craquelins de blé entier",
+          "grams": 30
+        },
+        {
+          "item": "Mayonnaise",
+          "per_100g_source": "Mayonnaise ordinaire",
+          "grams": 3
+        },
+        {
+          "item": "Concombre",
+          "per_100g_source": "Concombre cru",
+          "grams": 85
+        }
+      ]
+    },
+    {
+      "id": "92233239-13b1-44b7-8b5f-b07d1d91278c",
+      "name_fr": "Bol de crevettes cocktail prêtes à l'emploi",
+      "name": "Pre-cooked Shrimp Cocktail Bowl",
+      "category": "quick-easy",
+      "minutes": 8,
+      "servings": 1,
+      "allergens": [
+        "shellfish"
+      ],
+      "allergens_status": "a_verifier_par_humain",
+      "nutrition_basis": "valeurs_approximatives_reference_CNF2015_USDA",
+      "ingredients_fr": [
+        "Crevettes cuites, 105 g",
+        "Sauce cocktail ou salsa, 200 g",
+        "Concombre, 32 g",
+        "Avocat, 37 g",
+        "Jus de citron, 5 ml"
+      ],
+      "ingredients": [
+        "Cooked shrimp, 105 g",
+        "Cocktail sauce or salsa, 200 g",
+        "Cucumber, 32 g",
+        "Avocado, 37 g",
+        "Lemon juice, 5 ml"
+      ],
+      "steps_fr": [
+        "Dépose les crevettes froides dans un bol.",
+        "Ajoute la sauce, le concombre et l'avocat.",
+        "Presse un peu de citron."
+      ],
+      "steps": [
+        "Put the cold shrimp in a bowl.",
+        "Add the sauce, cucumber and avocado.",
+        "Squeeze a little lemon."
+      ],
+      "base": {
+        "calories": 250,
+        "protein_g": 28,
+        "carbs_g": 18,
+        "fat_g": 6
+      },
+      "computed": {
+        "calories": 239.9,
+        "protein_g": 29.2,
+        "carbs_g": 18.5,
+        "fat_g": 6.2
+      },
+      "delta_pct": {
+        "calories": -4.0,
+        "protein_g": 4.2,
+        "carbs_g": 2.8,
+        "fat_g": 3.1
+      },
+      "within_tolerance": true,
+      "safety_fr": "Garde les crevettes au froid; utilise des crevettes déjà cuites.",
+      "ingredient_sources": [
+        {
+          "item": "Crevettes cuites",
+          "per_100g_source": "Crevettes cuites",
+          "grams": 105
+        },
+        {
+          "item": "Sauce cocktail ou salsa",
+          "per_100g_source": "Salsa",
+          "grams": 200
+        },
+        {
+          "item": "Concombre",
+          "per_100g_source": "Concombre cru",
+          "grams": 32
+        },
+        {
+          "item": "Avocat",
+          "per_100g_source": "Avocat cru",
+          "grams": 37
+        }
+      ]
+    },
+    {
+      "id": "40fccda3-b1a9-4a6c-89a7-a109c7c56deb",
+      "name_fr": "Coupe de yogourt grec et granola",
+      "name": "Greek Yogurt & Granola Cup",
+      "category": "quick-easy",
+      "minutes": 3,
+      "servings": 1,
+      "allergens": [
+        "dairy",
+        "gluten",
+        "tree_nuts"
+      ],
+      "allergens_status": "a_verifier_par_humain",
+      "nutrition_basis": "valeurs_approximatives_reference_CNF2015_USDA",
+      "ingredients_fr": [
+        "Yogourt grec 2 %, 180 g",
+        "Granola, 35 g",
+        "Miel, 8 g"
+      ],
+      "ingredients": [
+        "2% Greek yogurt, 180 g",
+        "Granola, 35 g",
+        "Honey, 8 g"
+      ],
+      "steps_fr": [
+        "Verse le yogourt dans une coupe.",
+        "Ajoute le granola.",
+        "Arrose de miel."
+      ],
+      "steps": [
+        "Spoon the yogurt into a cup.",
+        "Add the granola.",
+        "Drizzle with honey."
+      ],
+      "base": {
+        "calories": 300,
+        "protein_g": 20,
+        "carbs_g": 38,
+        "fat_g": 8
+      },
+      "computed": {
+        "calories": 313.2,
+        "protein_g": 19.7,
+        "carbs_g": 37.4,
+        "fat_g": 8.0
+      },
+      "delta_pct": {
+        "calories": 4.4,
+        "protein_g": -1.4,
+        "carbs_g": -1.6,
+        "fat_g": -0.4
+      },
+      "within_tolerance": true,
+      "safety_fr": "Aucune cuisson.",
+      "ingredient_sources": [
+        {
+          "item": "Yogourt grec 2 %",
+          "per_100g_source": "Yogourt grec nature 2 %",
+          "grams": 180
+        },
+        {
+          "item": "Granola",
+          "per_100g_source": "Granola (valeur moyenne)",
+          "grams": 35
+        },
+        {
+          "item": "Miel",
+          "per_100g_source": "Miel",
+          "grams": 8
+        }
+      ]
+    },
+    {
+      "id": "d5154db6-37e8-4923-882f-b00e1ce64ca2",
+      "name_fr": "Poulet rôti et salade en sachet",
+      "name": "Rotisserie Chicken & Bagged Salad",
+      "category": "quick-easy",
+      "minutes": 10,
+      "servings": 1,
+      "allergens": [
+        "dairy",
+        "gluten"
+      ],
+      "allergens_status": "a_verifier_par_humain",
+      "nutrition_basis": "valeurs_approximatives_reference_CNF2015_USDA",
+      "ingredients_fr": [
+        "Poulet rôti, 105 g",
+        "Mélange de salade, 55 g",
+        "Tomates cerises, 35 g",
+        "Croûtons de blé entier, 15 g",
+        "Huile d'olive, 10 ml",
+        "Fromage, 8 g",
+        "Vinaigre, 5 ml",
+        "Sel et poivre"
+      ],
+      "ingredients": [
+        "Rotisserie chicken, 105 g",
+        "Bagged salad, 55 g",
+        "Cherry tomatoes, 35 g",
+        "Whole grain croutons, 15 g",
+        "Olive oil, 10 ml",
+        "Cheese, 8 g",
+        "Vinegar, 5 ml",
+        "Salt and pepper"
+      ],
+      "steps_fr": [
+        "Effiloche le poulet rôti.",
+        "Dépose la salade dans un bol.",
+        "Ajoute le poulet et le fromage, arrose d'huile et de vinaigre."
+      ],
+      "steps": [
+        "Shred the rotisserie chicken.",
+        "Put the salad in a bowl.",
+        "Add the chicken and cheese, dress with oil and vinegar."
+      ],
+      "base": {
+        "calories": 380,
+        "protein_g": 36,
+        "carbs_g": 14,
+        "fat_g": 18
+      },
+      "computed": {
+        "calories": 374.2,
+        "protein_g": 36.9,
+        "carbs_g": 14.1,
+        "fat_g": 18.4
+      },
+      "delta_pct": {
+        "calories": -1.5,
+        "protein_g": 2.4,
+        "carbs_g": 0.4,
+        "fat_g": 2.2
+      },
+      "within_tolerance": true,
+      "safety_fr": "Utilise du poulet déjà cuit; réchauffe-le jusqu'à 74 °C si tu le sers chaud.",
+      "ingredient_sources": [
+        {
+          "item": "Poulet rôti",
+          "per_100g_source": "Poitrine de poulet, cuite, sans peau",
+          "grams": 105
+        },
+        {
+          "item": "Mélange de salade",
+          "per_100g_source": "Mélange de salade en sachet",
+          "grams": 55
+        },
+        {
+          "item": "Tomates cerises",
+          "per_100g_source": "Tomate crue",
+          "grams": 35
+        },
+        {
+          "item": "Croûtons de blé entier",
+          "per_100g_source": "Craquelins de blé entier",
+          "grams": 15
+        },
+        {
+          "item": "Huile d'olive",
+          "per_100g_source": "Huile d'olive",
+          "grams": 10
+        },
+        {
+          "item": "Fromage",
+          "per_100g_source": "Fromage cheddar",
+          "grams": 8
+        }
+      ]
+    },
+    {
+      "id": "c759906c-90a3-4b82-828b-fd286351a837",
+      "name_fr": "Lait fouetté protéiné et amandes",
+      "name": "Protein Shake & Almonds",
+      "category": "quick-easy",
+      "minutes": 3,
+      "servings": 1,
+      "allergens": [
+        "dairy",
+        "tree_nuts"
+      ],
+      "allergens_status": "a_verifier_par_humain",
+      "nutrition_basis": "valeurs_approximatives_reference_CNF2015_USDA",
+      "ingredients_fr": [
+        "Poudre de protéine (whey), 24 g",
+        "Lait 2 %, 265 ml",
+        "Amandes, 15 g"
+      ],
+      "ingredients": [
+        "Whey protein powder, 24 g",
+        "2% milk, 265 ml",
+        "Almonds, 15 g"
+      ],
+      "steps_fr": [
+        "Mélange la poudre de protéine avec le lait au fouet ou au shaker.",
+        "Sers avec les amandes à côté."
+      ],
+      "steps": [
+        "Mix the protein powder with the milk.",
+        "Serve with the almonds on the side."
+      ],
+      "base": {
+        "calories": 320,
+        "protein_g": 30,
+        "carbs_g": 18,
+        "fat_g": 14
+      },
+      "computed": {
+        "calories": 309.4,
+        "protein_g": 30.6,
+        "carbs_g": 18.2,
+        "fat_g": 14.2
+      },
+      "delta_pct": {
+        "calories": -3.3,
+        "protein_g": 2.0,
+        "carbs_g": 1.0,
+        "fat_g": 1.7
+      },
+      "within_tolerance": true,
+      "safety_fr": "Aucune cuisson.",
+      "ingredient_sources": [
+        {
+          "item": "Poudre de protéine (whey)",
+          "per_100g_source": "Poudre de protéine de lactosérum (whey)",
+          "grams": 24
+        },
+        {
+          "item": "Lait 2 %",
+          "per_100g_source": "Lait 2 % (par 100 ml)",
+          "grams": 265
+        },
+        {
+          "item": "Amandes",
+          "per_100g_source": "Amandes",
+          "grams": 15
+        }
+      ]
+    },
+    {
+      "id": "59c19abd-ac65-4502-b052-085b359b201f",
+      "name_fr": "Roulés de laitue à la dinde",
+      "name": "Deli Turkey Lettuce Wraps",
+      "category": "quick-easy",
+      "minutes": 8,
+      "servings": 1,
+      "allergens": [
+        "dairy"
+      ],
+      "allergens_status": "a_verifier_par_humain",
+      "nutrition_basis": "valeurs_approximatives_reference_CNF2015_USDA",
+      "ingredients_fr": [
+        "Dinde tranchée, 105 g",
+        "Grandes feuilles de laitue, 95 g",
+        "Fromage cheddar, 29 g",
+        "Moutarde, 9 g",
+        "Tomate, 40 g"
+      ],
+      "ingredients": [
+        "Sliced deli turkey, 105 g",
+        "Large lettuce leaves, 95 g",
+        "Cheddar cheese, 29 g",
+        "Mustard, 9 g",
+        "Tomato, 40 g"
+      ],
+      "steps_fr": [
+        "Étale les feuilles de laitue.",
+        "Garnis de dinde, de fromage, de tomate et de moutarde.",
+        "Roule et sers."
+      ],
+      "steps": [
+        "Lay out the lettuce leaves.",
+        "Fill with turkey, cheese, tomato and mustard.",
+        "Roll and serve."
+      ],
+      "base": {
+        "calories": 260,
+        "protein_g": 26,
+        "carbs_g": 8,
+        "fat_g": 12
+      },
+      "computed": {
+        "calories": 257.8,
+        "protein_g": 26.1,
+        "carbs_g": 7.9,
+        "fat_g": 12.2
+      },
+      "delta_pct": {
+        "calories": -0.9,
+        "protein_g": 0.4,
+        "carbs_g": -0.7,
+        "fat_g": 1.7
+      },
+      "within_tolerance": true,
+      "safety_fr": "Aucune cuisson. Garde la charcuterie au froid.",
+      "ingredient_sources": [
+        {
+          "item": "Dinde tranchée",
+          "per_100g_source": "Dinde tranchée, charcuterie",
+          "grams": 105
+        },
+        {
+          "item": "Grandes feuilles de laitue",
+          "per_100g_source": "Laitue",
+          "grams": 95
+        },
+        {
+          "item": "Fromage cheddar",
+          "per_100g_source": "Fromage cheddar",
+          "grams": 29
+        },
+        {
+          "item": "Moutarde",
+          "per_100g_source": "Moutarde préparée",
+          "grams": 9
+        },
+        {
+          "item": "Tomate",
+          "per_100g_source": "Tomate crue",
+          "grams": 40
+        }
+      ]
+    },
+    {
+      "id": "8535516c-fd9c-40b4-9b03-f6fa4356f7e9",
+      "name_fr": "Bol énergétique prise de masse",
+      "name": "Mass Building Trail Mix Bowl",
+      "category": "muscle-gain",
+      "minutes": 10,
+      "servings": 1,
+      "allergens": [
+        "dairy",
+        "gluten",
+        "tree_nuts",
+        "peanuts"
+      ],
+      "allergens_status": "a_verifier_par_humain",
+      "nutrition_basis": "valeurs_approximatives_reference_CNF2015_USDA",
+      "ingredients_fr": [
+        "Yogourt grec 2 %, 200 g",
+        "Granola, 19 g",
+        "Mélange de randonnée, 55 g",
+        "Banane, 40 g",
+        "Miel, 7 g"
+      ],
+      "ingredients": [
+        "2% Greek yogurt, 200 g",
+        "Granola, 19 g",
+        "Trail mix, 55 g",
+        "Banana, 40 g",
+        "Honey, 7 g"
+      ],
+      "steps_fr": [
+        "Verse le yogourt dans un grand bol.",
+        "Ajoute le granola, le mélange de randonnée et la banane.",
+        "Arrose de miel."
+      ],
+      "steps": [
+        "Spoon the yogurt into a large bowl.",
+        "Add the granola, trail mix and banana.",
+        "Drizzle with honey."
+      ],
+      "base": {
+        "calories": 560,
+        "protein_g": 28,
+        "carbs_g": 60,
+        "fat_g": 22
+      },
+      "computed": {
+        "calories": 552.4,
+        "protein_g": 28.1,
+        "carbs_g": 60.3,
+        "fat_g": 22.3
+      },
+      "delta_pct": {
+        "calories": -1.4,
+        "protein_g": 0.2,
+        "carbs_g": 0.6,
+        "fat_g": 1.5
+      },
+      "within_tolerance": true,
+      "safety_fr": "Aucune cuisson. Le mélange de randonnée peut contenir arachides et noix.",
+      "ingredient_sources": [
+        {
+          "item": "Yogourt grec 2 %",
+          "per_100g_source": "Yogourt grec nature 2 %",
+          "grams": 200
+        },
+        {
+          "item": "Granola",
+          "per_100g_source": "Granola (valeur moyenne)",
+          "grams": 19
+        },
+        {
+          "item": "Mélange de randonnée",
+          "per_100g_source": "Mélange de randonnée (noix et fruits séchés)",
+          "grams": 55
+        },
+        {
+          "item": "Banane",
+          "per_100g_source": "Banane crue",
+          "grams": 40
+        },
+        {
+          "item": "Miel",
+          "per_100g_source": "Miel",
+          "grams": 7
+        }
+      ]
+    },
+    {
+      "id": "3978fa66-a715-4973-98d5-896a7100fbfc",
+      "name_fr": "Riz sauté au poulet riche en protéines",
+      "name": "High-Protein Chicken Fried Rice",
+      "category": "muscle-gain",
+      "minutes": 25,
+      "servings": 1,
+      "allergens": [
+        "eggs",
+        "soy",
+        "gluten",
+        "sesame"
+      ],
+      "allergens_status": "a_verifier_par_humain",
+      "nutrition_basis": "valeurs_approximatives_reference_CNF2015_USDA",
+      "ingredients_fr": [
+        "Poulet cuit en dés, 90 g",
+        "Riz blanc cuit, 175 g",
+        "Œuf, 21 g",
+        "Pois et carottes, 115 g",
+        "Huile de sésame, 12 ml",
+        "Sauce soya, 26 ml"
+      ],
+      "ingredients": [
+        "Cooked diced chicken, 90 g",
+        "Cooked white rice, 175 g",
+        "Egg, 21 g",
+        "Peas and carrots, 115 g",
+        "Sesame oil, 12 ml",
+        "Soy sauce, 26 ml"
+      ],
+      "steps_fr": [
+        "Chauffe l'huile de sésame dans une grande poêle.",
+        "Fais sauter les pois et carottes, pousse-les de côté et cuis l'œuf brouillé.",
+        "Ajoute le riz et le poulet, réchauffe jusqu'à 74 °C pour la volaille.",
+        "Assaisonne de sauce soya."
+      ],
+      "steps": [
+        "Heat the sesame oil in a large pan.",
+        "Saute the peas and carrots, push aside and scramble the egg.",
+        "Add the rice and chicken, reheat until the poultry reaches 74 °C.",
+        "Season with soy sauce."
+      ],
+      "base": {
+        "calories": 610,
+        "protein_g": 40,
+        "carbs_g": 62,
+        "fat_g": 18
+      },
+      "computed": {
+        "calories": 596.7,
+        "protein_g": 41.0,
+        "carbs_g": 63.1,
+        "fat_g": 18.2
+      },
+      "delta_pct": {
+        "calories": -2.2,
+        "protein_g": 2.6,
+        "carbs_g": 1.8,
+        "fat_g": 1.2
+      },
+      "within_tolerance": true,
+      "safety_fr": "Réchauffe la volaille jusqu'à 74 °C à cœur. La sauce soya contient du blé (gluten).",
+      "ingredient_sources": [
+        {
+          "item": "Poulet cuit en dés",
+          "per_100g_source": "Poitrine de poulet, cuite, sans peau",
+          "grams": 90
+        },
+        {
+          "item": "Riz blanc cuit",
+          "per_100g_source": "Riz blanc, cuit",
+          "grams": 175
+        },
+        {
+          "item": "Œuf",
+          "per_100g_source": "Œuf entier, cru (1 gros = 50 g)",
+          "grams": 21
+        },
+        {
+          "item": "Pois et carottes",
+          "per_100g_source": "Pois et carottes, surgelés",
+          "grams": 115
+        },
+        {
+          "item": "Huile de sésame",
+          "per_100g_source": "Huile de sésame",
+          "grams": 12
+        },
+        {
+          "item": "Sauce soya",
+          "per_100g_source": "Sauce soya",
+          "grams": 26
+        }
+      ]
+    },
+    {
+      "id": "36e08217-f804-4b2b-bad1-dbd044b07895",
+      "name_fr": "Bol protéiné du guerrier",
+      "name": "Warrior Protein Bowl",
+      "category": "muscle-gain",
+      "minutes": 20,
+      "servings": 1,
+      "allergens": [
+        "dairy"
+      ],
+      "allergens_status": "a_verifier_par_humain",
+      "nutrition_basis": "valeurs_approximatives_reference_CNF2015_USDA",
+      "ingredients_fr": [
+        "Poulet cuit, 95 g",
+        "Riz blanc cuit, 100 g",
+        "Haricots noirs, 39 g",
+        "Maïs en grains, 50 g",
+        "Salsa, 45 g",
+        "Fromage cheddar, 35 g"
+      ],
+      "ingredients": [
+        "Cooked chicken, 95 g",
+        "Cooked white rice, 100 g",
+        "Black beans, 39 g",
+        "Corn, 50 g",
+        "Salsa, 45 g",
+        "Cheddar cheese, 35 g"
+      ],
+      "steps_fr": [
+        "Réchauffe le riz, les haricots et le maïs.",
+        "Ajoute le poulet cuit chaud (74 °C).",
+        "Garnis de salsa et de fromage."
+      ],
+      "steps": [
+        "Reheat the rice, beans and corn.",
+        "Add the hot cooked chicken (74 °C).",
+        "Top with salsa and cheese."
+      ],
+      "base": {
+        "calories": 540,
+        "protein_g": 45,
+        "carbs_g": 48,
+        "fat_g": 16
+      },
+      "computed": {
+        "calories": 522.5,
+        "protein_g": 44.9,
+        "carbs_g": 48.1,
+        "fat_g": 16.1
+      },
+      "delta_pct": {
+        "calories": -3.2,
+        "protein_g": -0.3,
+        "carbs_g": 0.2,
+        "fat_g": 0.5
+      },
+      "within_tolerance": true,
+      "safety_fr": "Réchauffe la volaille jusqu'à 74 °C à cœur.",
+      "ingredient_sources": [
+        {
+          "item": "Poulet cuit",
+          "per_100g_source": "Poitrine de poulet, cuite, sans peau",
+          "grams": 95
+        },
+        {
+          "item": "Riz blanc cuit",
+          "per_100g_source": "Riz blanc, cuit",
+          "grams": 100
+        },
+        {
+          "item": "Haricots noirs",
+          "per_100g_source": "Haricots noirs en conserve, égouttés",
+          "grams": 39
+        },
+        {
+          "item": "Maïs en grains",
+          "per_100g_source": "Maïs en grains",
+          "grams": 50
+        },
+        {
+          "item": "Salsa",
+          "per_100g_source": "Salsa",
+          "grams": 45
+        },
+        {
+          "item": "Fromage cheddar",
+          "per_100g_source": "Fromage cheddar",
+          "grams": 35
+        }
+      ]
+    }
+  ]
+}

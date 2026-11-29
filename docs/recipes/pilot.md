@@ -1,67 +1,22 @@
-# Recettes complètes - pilote de 10
+# Recettes complètes - pilote de 10 (corrigé)
 
-Étape 1 du projet recettes. Dix recettes originales et complètes (ingrédients, étapes, allergènes), avec une vérification des valeurs nutritives par rapport à ce qui est stocké dans `public.recipes`.
+Pilote corrigé (PR #110) : français québécois, allergènes jamais « aucun » par défaut, et migration avec `allergens_verified`. Fichiers pour relecture, rien en base.
 
-## Important : source des valeurs nutritives
+## Note sur les valeurs nutritives
 
-Le but était de calculer les macros avec le Fichier canadien sur les éléments nutritifs (CNF, Santé Canada). Le téléchargement du CNF a échoué depuis cet environnement : l'hôte `www.canada.ca` a été autorisé et la liaison TLS fonctionne, mais le pare-feu applicatif (Akamai) de Santé Canada coupe les requêtes venant de l'adresse de sortie du nuage (réinitialisation du flux HTTP/2). Le chemin WebFetch, lui, ne résout même pas l'hôte.
+Valeurs nutritives **approximatives**. Le fichier CNF joint à la conversation est la *mise à jour* 2015 (fichiers ADD/CHANGE/DELETE, 608 aliments ajoutés surtout des aliments pour bébés); il ne contient pas les aliments de base (poulet, thon, yogourt, œufs, etc.), donc aucun code CNF officiel n'a pu être attribué. Les macros sont calculées à partir de valeurs de référence standard par 100 g (CNF 2015 / USDA) et restent à confirmer contre le **fichier complet** du CNF. Rien n'est écrit en base. Les allergènes de chaque recette sont **à vérifier par un humain**.
 
-Les valeurs ci-dessous sont donc calculées à partir de valeurs de référence standard par 100 g (CNF 2015 / USDA pour des aliments de base). Pour ces aliments simples, ces valeurs correspondent au CNF à l'arrondi près, mais elles restent **à confirmer contre le fichier CNF officiel** avant toute écriture en base. Rien n'a été écrit en base à cette étape.
+Tolérance : calories 10 %, chaque macro 15 %. Portion : 1.
 
-Page officielle du CNF 2015 (fichiers CSV) : https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/nutrient-data/canadian-nutrient-file-2015-download-files.html
-
-## Méthode
-
-- 1 portion par recette (`servings = 1`).
-- Macros = somme, pour chaque ingrédient, de (quantité en g ou ml) x (valeur par 100 g).
-- Tolérance : calories 10 %, chaque macro 15 %. Au-delà, les quantités ont été ajustées.
-- Les 10 recettes passent la tolérance sans qu'il faille corriger les chiffres de la base.
-
-## Table des aliments de référence (par 100 g ou 100 ml)
-
-| Aliment | kcal | Prot (g) | Gluc (g) | Lip (g) |
-| --- | ---: | ---: | ---: | ---: |
-| Fromage cottage 2 % | 86 | 11 | 4.3 | 2.3 |
-| Ananas en conserve dans le jus, égoutté | 60 | 0.5 | 15.7 | 0.1 |
-| Miel | 304 | 0.3 | 82 | 0 |
-| Yogourt grec nature 2 % | 73 | 9 | 3.9 | 1.9 |
-| Bleuets crus | 57 | 0.7 | 14.5 | 0.3 |
-| Granola (valeur moyenne) | 450 | 10 | 68 | 13 |
-| Flocons d'avoine, secs | 389 | 16.9 | 66.3 | 6.9 |
-| Lait 2 % (par 100 ml) | 50 | 3.3 | 4.8 | 2 |
-| Beurre d'arachide naturel | 588 | 25 | 20 | 50 |
-| Banane crue | 89 | 1.1 | 22.8 | 0.3 |
-| Pain de blé entier (1 tranche = 35 g) | 250 | 12 | 43 | 3.5 |
-| Avocat cru | 160 | 2 | 8.5 | 14.7 |
-| Oeuf entier, cru (1 gros = 50 g) | 143 | 12.6 | 0.7 | 9.5 |
-| Poivron, cru | 31 | 1 | 6 | 0.3 |
-| Thon pâle en conserve dans l'eau, égoutté | 116 | 25.5 | 0 | 0.8 |
-| Mayonnaise ordinaire | 680 | 1 | 1 | 75 |
-| Craquelins de blé entier | 420 | 9 | 70 | 12 |
-| Céleri et oignon, cru (mélange) | 25 | 0.9 | 5 | 0.1 |
-| Dinde tranchée, charcuterie | 109 | 17 | 2 | 2 |
-| Fromage cheddar | 403 | 23 | 3.4 | 33 |
-| Laitue | 14 | 0.9 | 2.9 | 0.2 |
-| Moutarde préparée | 66 | 4 | 6 | 3 |
-| Riz blanc, cuit | 130 | 2.7 | 28 | 0.3 |
-| Huile d'olive | 884 | 0 | 0 | 100 |
-| Légumes mélangés, surgelés | 65 | 2.6 | 13 | 0.4 |
-| Sauce soya | 60 | 8 | 5 | 0 |
-| Lait écrémé (par 100 ml) | 34 | 3.4 | 5 | 0.2 |
-| Poudre de protéine de lactosérum (whey) | 375 | 78 | 9 | 6 |
-| Poitrine de poulet, cuite, sans peau | 165 | 31 | 0 | 3.6 |
-| Sauce BBQ | 172 | 0.8 | 41 | 0.6 |
-
-Source : valeurs de référence standard (CNF 2015 / USDA), à confirmer contre le CNF.
-
-## Bol de cottage cheese et ananas
+## Bol de fromage cottage et ananas
 
 _Cottage Cheese & Pineapple Bowl_  
 
 - Catégorie : Petit-déjeuner
 - Temps : 5 minutes
 - Portions : 1
-- Allergènes : produits laitiers
+- Valeurs : approximatives (non vérifiées par le CNF)
+- Allergènes (à vérifier par un humain) : produits laitiers
 
 Ingrédients (1 portion) :
 - Fromage cottage 2 %, 245 g (environ 1 tasse)
@@ -74,9 +29,7 @@ Ingrédients (1 portion) :
 2. Ajoute l'ananas égoutté par-dessus.
 3. Arrose d'un filet de miel et sers froid.
 
-Sécurité : Aucune cuisson. Garde le fromage cottage au froid et consomme-le avant la date indiquée.
-
-Valeurs nutritives (base vs calculée) :
+Sécurité : Aucune cuisson. Garde le fromage cottage au froid.
 
 | Mesure | Base | Calculée | Écart |
 | --- | ---: | ---: | ---: |
@@ -87,14 +40,15 @@ Valeurs nutritives (base vs calculée) :
 
 Statut : dans la tolérance.
 
-## Parfait de yaourt grec aux fruits rouges
+## Parfait de yogourt grec aux fruits rouges
 
 _Greek Yogurt Parfait with Berries_  
 
 - Catégorie : Petit-déjeuner
 - Temps : 8 minutes
 - Portions : 1
-- Allergènes : produits laitiers, gluten, noix
+- Valeurs : approximatives (non vérifiées par le CNF)
+- Allergènes (à vérifier par un humain) : produits laitiers, gluten, noix
 
 Ingrédients (1 portion) :
 - Yogourt grec nature 2 %, 200 g
@@ -110,8 +64,6 @@ Ingrédients (1 portion) :
 
 Sécurité : Aucune cuisson. Vérifie les allergènes du granola (souvent gluten et noix).
 
-Valeurs nutritives (base vs calculée) :
-
 | Mesure | Base | Calculée | Écart |
 | --- | ---: | ---: | ---: |
 | Calories (kcal) | 320 | 316.4 | -1.1 % |
@@ -121,14 +73,15 @@ Valeurs nutritives (base vs calculée) :
 
 Statut : dans la tolérance.
 
-## Flocons d'avoine beurre de cacahuète et banane
+## Flocons d'avoine, beurre d'arachide et banane
 
 _Peanut Butter Banana Oatmeal_  
 
 - Catégorie : Petit-déjeuner
 - Temps : 10 minutes
 - Portions : 1
-- Allergènes : arachides, produits laitiers
+- Valeurs : approximatives (non vérifiées par le CNF)
+- Allergènes (à vérifier par un humain) : arachides, produits laitiers
 
 Ingrédients (1 portion) :
 - Flocons d'avoine secs, 40 g (environ 1/2 tasse)
@@ -144,8 +97,6 @@ Ingrédients (1 portion) :
 
 Sécurité : Les flocons d'avoine peuvent contenir des traces de gluten selon la marque.
 
-Valeurs nutritives (base vs calculée) :
-
 | Mesure | Base | Calculée | Écart |
 | --- | ---: | ---: | ---: |
 | Calories (kcal) | 400 | 396.1 | -1.0 % |
@@ -155,19 +106,20 @@ Valeurs nutritives (base vs calculée) :
 
 Statut : dans la tolérance.
 
-## Toast complet à l'avocat et oeuf
+## Rôties complètes à l'avocat et à l'œuf
 
 _Whole Grain Avocado Toast with Egg_  
 
 - Catégorie : Petit-déjeuner
 - Temps : 12 minutes
 - Portions : 1
-- Allergènes : gluten, oeufs
+- Valeurs : approximatives (non vérifiées par le CNF)
+- Allergènes (à vérifier par un humain) : gluten, œufs
 
 Ingrédients (1 portion) :
 - Pain de blé entier, 70 g (2 tranches)
 - Avocat, 55 g (environ 1/3 d'avocat)
-- Oeufs, 100 g (2 gros oeufs)
+- Œufs, 100 g (2 gros œufs)
 - Tomates cerises, 40 g
 - Jus de citron, 5 ml
 - Sel et poivre
@@ -175,19 +127,17 @@ Ingrédients (1 portion) :
 Étapes :
 1. Fais griller les tranches de pain.
 2. Écrase l'avocat avec le jus de citron, le sel et le poivre.
-3. Fais cuire les oeufs à la poêle, au goût.
-4. Étale l'avocat sur les toasts, ajoute les oeufs et les tomates.
+3. Fais cuire les œufs à la poêle, au goût.
+4. Étale l'avocat sur les rôties, ajoute les œufs et les tomates.
 
-Sécurité : Cuis les oeufs jusqu'à ce que le blanc soit ferme (jaune coulant à éviter pour les personnes à risque).
-
-Valeurs nutritives (base vs calculée) :
+Sécurité : Cuis les œufs jusqu'à ce que le blanc soit ferme (jaune coulant à éviter pour les personnes à risque).
 
 | Mesure | Base | Calculée | Écart |
 | --- | ---: | ---: | ---: |
-| Calories (kcal) | 400 | 418.4 | +4.6 % |
-| Protéines (g) | 20 | 22.5 | +12.5 % |
-| Glucides (g) | 38 | 37.9 | -0.3 % |
-| Lipides (g) | 20 | 20.2 | +0.8 % |
+| Calories (kcal) | 400 | 413.2 | +3.3 % |
+| Protéines (g) | 20 | 22.5 | +12.3 % |
+| Glucides (g) | 38 | 37 | -2.5 % |
+| Lipides (g) | 20 | 20.1 | +0.6 % |
 
 Statut : dans la tolérance.
 
@@ -198,7 +148,8 @@ _5-Minute Tuna Salad_
 - Catégorie : Rapide et facile
 - Temps : 5 minutes
 - Portions : 1
-- Allergènes : poisson, oeufs, gluten
+- Valeurs : approximatives (non vérifiées par le CNF)
+- Allergènes (à vérifier par un humain) : poisson, œufs, gluten
 
 Ingrédients (1 portion) :
 - Thon pâle en conserve dans l'eau, égoutté, 120 g (1 boîte)
@@ -215,8 +166,6 @@ Ingrédients (1 portion) :
 
 Sécurité : Aucune cuisson. Sers tout de suite ou garde au froid.
 
-Valeurs nutritives (base vs calculée) :
-
 | Mesure | Base | Calculée | Écart |
 | --- | ---: | ---: | ---: |
 | Calories (kcal) | 320 | 332.1 | +3.8 % |
@@ -226,14 +175,15 @@ Valeurs nutritives (base vs calculée) :
 
 Statut : dans la tolérance.
 
-## Roulés dinde et fromage
+## Roulés de dinde et fromage
 
 _Turkey & Cheese Roll-ups_  
 
 - Catégorie : Rapide et facile
 - Temps : 5 minutes
 - Portions : 1
-- Allergènes : produits laitiers
+- Valeurs : approximatives (non vérifiées par le CNF)
+- Allergènes (à vérifier par un humain) : produits laitiers
 
 Ingrédients (1 portion) :
 - Dinde tranchée, 120 g (environ 4 tranches)
@@ -248,8 +198,6 @@ Ingrédients (1 portion) :
 
 Sécurité : Aucune cuisson. Garde la charcuterie au froid.
 
-Valeurs nutritives (base vs calculée) :
-
 | Mesure | Base | Calculée | Écart |
 | --- | ---: | ---: | ---: |
 | Calories (kcal) | 280 | 297.4 | +6.2 % |
@@ -259,31 +207,30 @@ Valeurs nutritives (base vs calculée) :
 
 Statut : dans la tolérance.
 
-## Oeufs brouillés au micro-ondes en mug
+## Œufs brouillés au micro-ondes en tasse
 
 _Microwave Egg Mug Scramble_  
 
 - Catégorie : Rapide et facile
 - Temps : 5 minutes
 - Portions : 1
-- Allergènes : oeufs, produits laitiers
+- Valeurs : approximatives (non vérifiées par le CNF)
+- Allergènes (à vérifier par un humain) : œufs, produits laitiers
 
 Ingrédients (1 portion) :
-- Oeufs, 140 g (3 gros oeufs)
+- Œufs, 140 g (3 gros œufs)
 - Lait 2 %, 40 ml
 - Fromage cheddar râpé, 15 g
 - Poivron en dés, 40 g
 - Sel et poivre
 
 Étapes :
-1. Casse les oeufs dans un grand mug et bats-les avec le lait.
+1. Casse les œufs dans une grande tasse et bats-les avec le lait.
 2. Ajoute le poivron, le sel et le poivre.
 3. Cuis au micro-ondes 1 minute, brasse, puis 30 à 60 secondes de plus.
 4. Ajoute le fromage et laisse fondre 15 secondes.
 
-Sécurité : Cuis jusqu'à ce que les oeufs soient fermes, sans partie liquide.
-
-Valeurs nutritives (base vs calculée) :
+Sécurité : Cuis jusqu'à ce que les œufs soient fermes, sans partie liquide.
 
 | Mesure | Base | Calculée | Écart |
 | --- | ---: | ---: | ---: |
@@ -301,7 +248,8 @@ _Tuna & Rice Power Bowl_
 - Catégorie : Prise de masse
 - Temps : 20 minutes
 - Portions : 1
-- Allergènes : poisson, soya, gluten
+- Valeurs : approximatives (non vérifiées par le CNF)
+- Allergènes (à vérifier par un humain) : poisson, soya, gluten
 
 Ingrédients (1 portion) :
 - Thon pâle en conserve dans l'eau, égoutté, 150 g
@@ -318,8 +266,6 @@ Ingrédients (1 portion) :
 
 Sécurité : La sauce soya ordinaire contient du blé (gluten); choisis du tamari pour une version sans gluten.
 
-Valeurs nutritives (base vs calculée) :
-
 | Mesure | Base | Calculée | Écart |
 | --- | ---: | ---: | ---: |
 | Calories (kcal) | 580 | 567.4 | -2.2 % |
@@ -329,14 +275,15 @@ Valeurs nutritives (base vs calculée) :
 
 Statut : dans la tolérance.
 
-## Avoine prise de masse banane et beurre de cacahuète
+## Avoine prise de masse, banane et beurre d'arachide
 
 _Mass Gainer Oats with Banana & Peanut Butter_  
 
 - Catégorie : Prise de masse
 - Temps : 10 minutes
 - Portions : 1
-- Allergènes : arachides, produits laitiers
+- Valeurs : approximatives (non vérifiées par le CNF)
+- Allergènes (à vérifier par un humain) : arachides, produits laitiers
 
 Ingrédients (1 portion) :
 - Flocons d'avoine secs, 70 g
@@ -352,8 +299,6 @@ Ingrédients (1 portion) :
 4. Ajoute le beurre d'arachide et la banane tranchée.
 
 Sécurité : Ajoute la poudre de protéine hors du feu pour une texture lisse.
-
-Valeurs nutritives (base vs calculée) :
 
 | Mesure | Base | Calculée | Écart |
 | --- | ---: | ---: | ---: |
@@ -371,63 +316,31 @@ _BBQ Chicken & Rice Power Plate_
 - Catégorie : Prise de masse
 - Temps : 30 minutes
 - Portions : 1
-- Allergènes : aucun allergène prioritaire inhérent
+- Valeurs : approximatives (non vérifiées par le CNF)
+- Allergènes (à vérifier par un humain) : soya, gluten
 
 Ingrédients (1 portion) :
 - Poitrine de poulet cuite, 150 g (environ 200 g crue)
 - Riz blanc cuit, 130 g
-- Sauce BBQ, 40 g (environ 2 c. à soupe)
+- Sauce BBQ sans soya ni gluten, 45 g (environ 2 c. à soupe)
 - Légumes mélangés, 120 g
 - Huile d'olive, 9 ml
 
 Étapes :
-1. Chauffe le four à 200 C. Enrobe le poulet d'un peu d'huile.
-2. Cuis le poulet environ 20 minutes, jusqu'à 74 C à coeur.
+1. Chauffe le four à 200 °C. Enrobe le poulet d'un peu d'huile.
+2. Cuis le poulet environ 20 minutes, jusqu'à 74 °C à cœur.
 3. Badigeonne de sauce BBQ et remets 2 minutes au four.
 4. Fais sauter les légumes dans le reste de l'huile.
 5. Sers le poulet sur le riz avec les légumes.
 
-Sécurité : Cuis la volaille jusqu'à 74 C à coeur (thermomètre). La sauce BBQ peut contenir soya ou gluten selon la marque.
-
-Valeurs nutritives (base vs calculée) :
+Sécurité : Cuis la volaille jusqu'à 74 °C à cœur (thermomètre). Choisis une sauce BBQ sans soya ni gluten; sinon, note le soya et le gluten comme allergènes possibles.
 
 | Mesure | Base | Calculée | Écart |
 | --- | ---: | ---: | ---: |
-| Calories (kcal) | 650 | 642.9 | -1.1 % |
-| Protéines (g) | 48 | 53.4 | +11.4 % |
-| Glucides (g) | 62 | 68.4 | +10.3 % |
-| Lipides (g) | 16 | 15.5 | -3.1 % |
+| Calories (kcal) | 650 | 646.1 | -0.6 % |
+| Protéines (g) | 48 | 53.6 | +11.6 % |
+| Glucides (g) | 62 | 69.1 | +11.5 % |
+| Lipides (g) | 16 | 15.5 | -3.2 % |
 
 Statut : dans la tolérance.
-
-## Schéma et migration proposée (non appliquée)
-
-`public.recipes` a bien `ingredients`, `ingredients_fr`, `steps`, `steps_fr`, `image_url` (vides pour l'instant) et les macros. Il manque deux choses pour ces recettes :
-
-- une colonne **allergènes**, pour afficher l'avertissement du bloc G;
-- une colonne **portions**, car les macros sont données par portion.
-
-Migration additive proposée (à relire, NON appliquée) :
-
-```sql
--- 0050_recipes_allergens_servings.sql (additive, non appliquée)
-alter table public.recipes
-  add column if not exists allergens text[] not null default '{}',
-  add column if not exists servings smallint not null default 1;
-
--- Garde-fou : valeurs d'allergenes limitees aux 9 prioritaires (Sante Canada).
-alter table public.recipes
-  add constraint recipes_allergens_valid check (
-    allergens <@ array['gluten','peanuts','tree_nuts','fish','shellfish',
-                       'dairy','eggs','soy','sesame']::text[]
-  );
-alter table public.recipes
-  add constraint recipes_servings_positive check (servings >= 1);
-```
-
-Comment l'avertissement allergènes du bloc G utilise ces données :
-
-- Sur la page d'une recette, si `allergens` n'est pas vide, afficher un encadré (même patron que l'avertissement médical) : "Contient : " suivi des allergènes traduits, avec une ligne "Peut contenir des traces selon la marque des ingrédients."
-- Les macros affichées sont multipliées par le nombre de portions voulu (`servings` sert de base de référence, 1 ici).
-- `allergens text[]` se lit directement côté serveur; aucune jointure. Le `check` empêche une valeur hors liste. Rien n'autorise l'utilisateur à modifier ces colonnes (les privilèges d'écriture de 0040 restent la référence).
 
