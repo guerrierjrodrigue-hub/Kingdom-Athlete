@@ -1,0 +1,809 @@
+{
+  "note": "Valeurs nutritives calculées à partir de valeurs de référence standard par 100 g (CNF 2015 / USDA). Le fichier CNF n'a pas pu être téléchargé depuis cet environnement (voir pilot.md). À confirmer contre le Fichier canadien sur les éléments nutritifs.",
+  "tolerance": {
+    "calories_pct": 10,
+    "macro_pct": 15
+  },
+  "recipes": [
+    {
+      "id": "291527ab-9938-43e3-8df4-b9b54e5852d2",
+      "name_fr": "Bol de cottage cheese et ananas",
+      "name": "Cottage Cheese & Pineapple Bowl",
+      "category": "breakfast",
+      "minutes": 5,
+      "servings": 1,
+      "allergens": [
+        "dairy"
+      ],
+      "ingredients_fr": [
+        "Fromage cottage 2 %, 245 g (environ 1 tasse)",
+        "Ananas en conserve dans le jus, égoutté, 100 g",
+        "Miel, 6 g (1 c. à thé)",
+        "Cannelle moulue, 1 pincée"
+      ],
+      "ingredients": [
+        "2% cottage cheese, 245 g (about 1 cup)",
+        "Canned pineapple in juice, drained, 100 g",
+        "Honey, 6 g (1 tsp)",
+        "Ground cinnamon, 1 pinch"
+      ],
+      "steps_fr": [
+        "Verse le fromage cottage dans un bol et saupoudre la cannelle.",
+        "Ajoute l'ananas égoutté par-dessus.",
+        "Arrose d'un filet de miel et sers froid."
+      ],
+      "steps": [
+        "Spoon the cottage cheese into a bowl and sprinkle the cinnamon.",
+        "Add the drained pineapple on top.",
+        "Drizzle with honey and serve cold."
+      ],
+      "base": {
+        "calories": 300,
+        "protein_g": 26,
+        "carbs_g": 30,
+        "fat_g": 6
+      },
+      "computed": {
+        "calories": 288.9,
+        "protein_g": 27.5,
+        "carbs_g": 31.2,
+        "fat_g": 5.7
+      },
+      "delta_pct": {
+        "calories": -3.7,
+        "protein_g": 5.6,
+        "carbs_g": 3.9,
+        "fat_g": -4.4
+      },
+      "within_tolerance": true,
+      "safety_fr": "Aucune cuisson. Garde le fromage cottage au froid et consomme-le avant la date indiquée.",
+      "ingredient_sources": [
+        {
+          "item": "Fromage cottage 2 %, 245 g (environ 1 tasse)",
+          "per_100g_source": "Fromage cottage 2 %",
+          "grams": 245
+        },
+        {
+          "item": "Ananas en conserve dans le jus, égoutté, 100 g",
+          "per_100g_source": "Ananas en conserve dans le jus, égoutté",
+          "grams": 100
+        },
+        {
+          "item": "Miel, 6 g (1 c. à thé)",
+          "per_100g_source": "Miel",
+          "grams": 6
+        }
+      ]
+    },
+    {
+      "id": "5a535167-5b96-44b8-ab3e-059debbdd217",
+      "name_fr": "Parfait de yaourt grec aux fruits rouges",
+      "name": "Greek Yogurt Parfait with Berries",
+      "category": "breakfast",
+      "minutes": 8,
+      "servings": 1,
+      "allergens": [
+        "dairy",
+        "gluten",
+        "tree_nuts"
+      ],
+      "ingredients_fr": [
+        "Yogourt grec nature 2 %, 200 g",
+        "Bleuets, 75 g",
+        "Granola, 25 g (environ 3 c. à soupe)",
+        "Miel, 5 g (1 c. à thé)"
+      ],
+      "ingredients": [
+        "2% plain Greek yogurt, 200 g",
+        "Blueberries, 75 g",
+        "Granola, 25 g (about 3 tbsp)",
+        "Honey, 5 g (1 tsp)"
+      ],
+      "steps_fr": [
+        "Dépose la moitié du yogourt au fond d'un verre.",
+        "Ajoute la moitié des bleuets, puis le reste du yogourt.",
+        "Termine avec les bleuets restants et le granola.",
+        "Arrose de miel juste avant de manger."
+      ],
+      "steps": [
+        "Spoon half the yogurt into the bottom of a glass.",
+        "Add half the blueberries, then the rest of the yogurt.",
+        "Top with the remaining blueberries and the granola.",
+        "Drizzle with honey right before eating."
+      ],
+      "base": {
+        "calories": 320,
+        "protein_g": 22,
+        "carbs_g": 40,
+        "fat_g": 8
+      },
+      "computed": {
+        "calories": 316.4,
+        "protein_g": 21.0,
+        "carbs_g": 39.8,
+        "fat_g": 7.3
+      },
+      "delta_pct": {
+        "calories": -1.1,
+        "protein_g": -4.4,
+        "carbs_g": -0.6,
+        "fat_g": -9.1
+      },
+      "within_tolerance": true,
+      "safety_fr": "Aucune cuisson. Vérifie les allergènes du granola (souvent gluten et noix).",
+      "ingredient_sources": [
+        {
+          "item": "Yogourt grec nature 2 %, 200 g",
+          "per_100g_source": "Yogourt grec nature 2 %",
+          "grams": 200
+        },
+        {
+          "item": "Bleuets, 75 g",
+          "per_100g_source": "Bleuets crus",
+          "grams": 75
+        },
+        {
+          "item": "Granola, 25 g (environ 3 c. à soupe)",
+          "per_100g_source": "Granola (valeur moyenne)",
+          "grams": 25
+        },
+        {
+          "item": "Miel, 5 g (1 c. à thé)",
+          "per_100g_source": "Miel",
+          "grams": 5
+        }
+      ]
+    },
+    {
+      "id": "c6f017cb-8a18-4f2e-a93f-95e31eee3ea6",
+      "name_fr": "Flocons d'avoine beurre de cacahuète et banane",
+      "name": "Peanut Butter Banana Oatmeal",
+      "category": "breakfast",
+      "minutes": 10,
+      "servings": 1,
+      "allergens": [
+        "peanuts",
+        "dairy"
+      ],
+      "ingredients_fr": [
+        "Flocons d'avoine secs, 40 g (environ 1/2 tasse)",
+        "Lait 2 %, 180 ml",
+        "Beurre d'arachide, 15 g (1 c. à soupe)",
+        "Banane, 70 g (1/2 banane)"
+      ],
+      "ingredients": [
+        "Dry rolled oats, 40 g (about 1/2 cup)",
+        "2% milk, 180 ml",
+        "Peanut butter, 15 g (1 tbsp)",
+        "Banana, 70 g (1/2 banana)"
+      ],
+      "steps_fr": [
+        "Dans une casserole, mélange les flocons et le lait.",
+        "Chauffe à feu moyen 4 à 5 minutes en brassant, jusqu'à ce que ce soit crémeux.",
+        "Retire du feu, incorpore le beurre d'arachide.",
+        "Ajoute la banane tranchée sur le dessus et sers."
+      ],
+      "steps": [
+        "In a small pot, mix the oats and milk.",
+        "Heat over medium 4 to 5 minutes, stirring, until creamy.",
+        "Off the heat, stir in the peanut butter.",
+        "Top with the sliced banana and serve."
+      ],
+      "base": {
+        "calories": 400,
+        "protein_g": 18,
+        "carbs_g": 55,
+        "fat_g": 14
+      },
+      "computed": {
+        "calories": 396.1,
+        "protein_g": 17.2,
+        "carbs_g": 54.1,
+        "fat_g": 14.1
+      },
+      "delta_pct": {
+        "calories": -1.0,
+        "protein_g": -4.3,
+        "carbs_g": -1.6,
+        "fat_g": 0.5
+      },
+      "within_tolerance": true,
+      "safety_fr": "Les flocons d'avoine peuvent contenir des traces de gluten selon la marque.",
+      "ingredient_sources": [
+        {
+          "item": "Flocons d'avoine secs, 40 g (environ 1/2 tasse)",
+          "per_100g_source": "Flocons d'avoine, secs",
+          "grams": 40
+        },
+        {
+          "item": "Lait 2 %, 180 ml",
+          "per_100g_source": "Lait 2 % (par 100 ml)",
+          "grams": 180
+        },
+        {
+          "item": "Beurre d'arachide, 15 g (1 c. à soupe)",
+          "per_100g_source": "Beurre d'arachide naturel",
+          "grams": 15
+        },
+        {
+          "item": "Banane, 70 g (1/2 banane)",
+          "per_100g_source": "Banane crue",
+          "grams": 70
+        }
+      ]
+    },
+    {
+      "id": "7a76ce08-81b5-4736-83c8-2c6630171c14",
+      "name_fr": "Toast complet à l'avocat et oeuf",
+      "name": "Whole Grain Avocado Toast with Egg",
+      "category": "breakfast",
+      "minutes": 12,
+      "servings": 1,
+      "allergens": [
+        "gluten",
+        "eggs"
+      ],
+      "ingredients_fr": [
+        "Pain de blé entier, 70 g (2 tranches)",
+        "Avocat, 55 g (environ 1/3 d'avocat)",
+        "Oeufs, 100 g (2 gros oeufs)",
+        "Tomates cerises, 40 g",
+        "Jus de citron, 5 ml",
+        "Sel et poivre"
+      ],
+      "ingredients": [
+        "Whole grain bread, 70 g (2 slices)",
+        "Avocado, 55 g (about 1/3 avocado)",
+        "Eggs, 100 g (2 large eggs)",
+        "Cherry tomatoes, 40 g",
+        "Lemon juice, 5 ml",
+        "Salt and pepper"
+      ],
+      "steps_fr": [
+        "Fais griller les tranches de pain.",
+        "Écrase l'avocat avec le jus de citron, le sel et le poivre.",
+        "Fais cuire les oeufs à la poêle, au goût.",
+        "Étale l'avocat sur les toasts, ajoute les oeufs et les tomates."
+      ],
+      "steps": [
+        "Toast the bread slices.",
+        "Mash the avocado with the lemon juice, salt and pepper.",
+        "Cook the eggs in a pan, to your liking.",
+        "Spread the avocado on the toast, add the eggs and tomatoes."
+      ],
+      "base": {
+        "calories": 400,
+        "protein_g": 20,
+        "carbs_g": 38,
+        "fat_g": 20
+      },
+      "computed": {
+        "calories": 418.4,
+        "protein_g": 22.5,
+        "carbs_g": 37.9,
+        "fat_g": 20.2
+      },
+      "delta_pct": {
+        "calories": 4.6,
+        "protein_g": 12.5,
+        "carbs_g": -0.3,
+        "fat_g": 0.8
+      },
+      "within_tolerance": true,
+      "safety_fr": "Cuis les oeufs jusqu'à ce que le blanc soit ferme (jaune coulant à éviter pour les personnes à risque).",
+      "ingredient_sources": [
+        {
+          "item": "Pain de blé entier, 70 g (2 tranches)",
+          "per_100g_source": "Pain de blé entier (1 tranche = 35 g)",
+          "grams": 70
+        },
+        {
+          "item": "Avocat, 55 g (environ 1/3 d'avocat)",
+          "per_100g_source": "Avocat cru",
+          "grams": 55
+        },
+        {
+          "item": "Oeufs, 100 g (2 gros oeufs)",
+          "per_100g_source": "Oeuf entier, cru (1 gros = 50 g)",
+          "grams": 100
+        },
+        {
+          "item": "Tomates cerises, 40 g",
+          "per_100g_source": "Poivron, cru",
+          "grams": 40
+        }
+      ]
+    },
+    {
+      "id": "22ed9e80-714f-4867-86cb-79280c7e3034",
+      "name_fr": "Salade de thon en 5 minutes",
+      "name": "5-Minute Tuna Salad",
+      "category": "quick-easy",
+      "minutes": 5,
+      "servings": 1,
+      "allergens": [
+        "fish",
+        "eggs",
+        "gluten"
+      ],
+      "ingredients_fr": [
+        "Thon pâle en conserve dans l'eau, égoutté, 120 g (1 boîte)",
+        "Mayonnaise, 18 g (environ 1 c. à soupe)",
+        "Craquelins de blé entier, 15 g (environ 4)",
+        "Céleri et oignon hachés, 30 g",
+        "Jus de citron, 5 ml",
+        "Poivre"
+      ],
+      "ingredients": [
+        "Light canned tuna in water, drained, 120 g (1 can)",
+        "Mayonnaise, 18 g (about 1 tbsp)",
+        "Whole grain crackers, 15 g (about 4)",
+        "Chopped celery and onion, 30 g",
+        "Lemon juice, 5 ml",
+        "Pepper"
+      ],
+      "steps_fr": [
+        "Égoutte bien le thon et mets-le dans un bol.",
+        "Ajoute la mayonnaise, le céleri, l'oignon, le jus de citron et le poivre.",
+        "Mélange et sers avec les craquelins."
+      ],
+      "steps": [
+        "Drain the tuna well and put it in a bowl.",
+        "Add the mayonnaise, celery, onion, lemon juice and pepper.",
+        "Mix and serve with the crackers."
+      ],
+      "base": {
+        "calories": 320,
+        "protein_g": 30,
+        "carbs_g": 12,
+        "fat_g": 16
+      },
+      "computed": {
+        "calories": 332.1,
+        "protein_g": 32.4,
+        "carbs_g": 12.2,
+        "fat_g": 16.3
+      },
+      "delta_pct": {
+        "calories": 3.8,
+        "protein_g": 8.0,
+        "carbs_g": 1.5,
+        "fat_g": 1.8
+      },
+      "within_tolerance": true,
+      "safety_fr": "Aucune cuisson. Sers tout de suite ou garde au froid.",
+      "ingredient_sources": [
+        {
+          "item": "Thon pâle en conserve dans l'eau, égoutté, 120 g (1 boîte)",
+          "per_100g_source": "Thon pâle en conserve dans l'eau, égoutté",
+          "grams": 120
+        },
+        {
+          "item": "Mayonnaise, 18 g (environ 1 c. à soupe)",
+          "per_100g_source": "Mayonnaise ordinaire",
+          "grams": 18
+        },
+        {
+          "item": "Craquelins de blé entier, 15 g (environ 4)",
+          "per_100g_source": "Craquelins de blé entier",
+          "grams": 15
+        },
+        {
+          "item": "Céleri et oignon hachés, 30 g",
+          "per_100g_source": "Céleri et oignon, cru (mélange)",
+          "grams": 30
+        }
+      ]
+    },
+    {
+      "id": "fbbf3e03-6bf1-4c38-bb39-e2c7dbe33664",
+      "name_fr": "Roulés dinde et fromage",
+      "name": "Turkey & Cheese Roll-ups",
+      "category": "quick-easy",
+      "minutes": 5,
+      "servings": 1,
+      "allergens": [
+        "dairy"
+      ],
+      "ingredients_fr": [
+        "Dinde tranchée, 120 g (environ 4 tranches)",
+        "Fromage cheddar, 40 g",
+        "Feuilles de laitue, 15 g",
+        "Moutarde, 5 g (1 c. à thé)"
+      ],
+      "ingredients": [
+        "Sliced deli turkey, 120 g (about 4 slices)",
+        "Cheddar cheese, 40 g",
+        "Lettuce leaves, 15 g",
+        "Mustard, 5 g (1 tsp)"
+      ],
+      "steps_fr": [
+        "Dépose une tranche de dinde à plat.",
+        "Ajoute un bâton de fromage, un peu de laitue et un trait de moutarde.",
+        "Roule serré et répète avec le reste."
+      ],
+      "steps": [
+        "Lay a turkey slice flat.",
+        "Add a stick of cheese, a little lettuce and a touch of mustard.",
+        "Roll tightly and repeat with the rest."
+      ],
+      "base": {
+        "calories": 280,
+        "protein_g": 28,
+        "carbs_g": 4,
+        "fat_g": 16
+      },
+      "computed": {
+        "calories": 297.4,
+        "protein_g": 29.9,
+        "carbs_g": 4.5,
+        "fat_g": 15.8
+      },
+      "delta_pct": {
+        "calories": 6.2,
+        "protein_g": 6.9,
+        "carbs_g": 12.4,
+        "fat_g": -1.4
+      },
+      "within_tolerance": true,
+      "safety_fr": "Aucune cuisson. Garde la charcuterie au froid.",
+      "ingredient_sources": [
+        {
+          "item": "Dinde tranchée, 120 g (environ 4 tranches)",
+          "per_100g_source": "Dinde tranchée, charcuterie",
+          "grams": 120
+        },
+        {
+          "item": "Fromage cheddar, 40 g",
+          "per_100g_source": "Fromage cheddar",
+          "grams": 40
+        },
+        {
+          "item": "Feuilles de laitue, 15 g",
+          "per_100g_source": "Laitue",
+          "grams": 15
+        },
+        {
+          "item": "Moutarde, 5 g (1 c. à thé)",
+          "per_100g_source": "Moutarde préparée",
+          "grams": 5
+        }
+      ]
+    },
+    {
+      "id": "02dd225e-ca09-4cff-9c21-925b03b02881",
+      "name_fr": "Oeufs brouillés au micro-ondes en mug",
+      "name": "Microwave Egg Mug Scramble",
+      "category": "quick-easy",
+      "minutes": 5,
+      "servings": 1,
+      "allergens": [
+        "eggs",
+        "dairy"
+      ],
+      "ingredients_fr": [
+        "Oeufs, 140 g (3 gros oeufs)",
+        "Lait 2 %, 40 ml",
+        "Fromage cheddar râpé, 15 g",
+        "Poivron en dés, 40 g",
+        "Sel et poivre"
+      ],
+      "ingredients": [
+        "Eggs, 140 g (3 large eggs)",
+        "2% milk, 40 ml",
+        "Shredded cheddar, 15 g",
+        "Diced bell pepper, 40 g",
+        "Salt and pepper"
+      ],
+      "steps_fr": [
+        "Casse les oeufs dans un grand mug et bats-les avec le lait.",
+        "Ajoute le poivron, le sel et le poivre.",
+        "Cuis au micro-ondes 1 minute, brasse, puis 30 à 60 secondes de plus.",
+        "Ajoute le fromage et laisse fondre 15 secondes."
+      ],
+      "steps": [
+        "Crack the eggs into a large mug and beat with the milk.",
+        "Add the bell pepper, salt and pepper.",
+        "Microwave 1 minute, stir, then 30 to 60 seconds more.",
+        "Add the cheese and let it melt for 15 seconds."
+      ],
+      "base": {
+        "calories": 280,
+        "protein_g": 22,
+        "carbs_g": 6,
+        "fat_g": 18
+      },
+      "computed": {
+        "calories": 293.0,
+        "protein_g": 22.8,
+        "carbs_g": 5.8,
+        "fat_g": 19.2
+      },
+      "delta_pct": {
+        "calories": 4.7,
+        "protein_g": 3.7,
+        "carbs_g": -3.2,
+        "fat_g": 6.5
+      },
+      "within_tolerance": true,
+      "safety_fr": "Cuis jusqu'à ce que les oeufs soient fermes, sans partie liquide.",
+      "ingredient_sources": [
+        {
+          "item": "Oeufs, 140 g (3 gros oeufs)",
+          "per_100g_source": "Oeuf entier, cru (1 gros = 50 g)",
+          "grams": 140
+        },
+        {
+          "item": "Lait 2 %, 40 ml",
+          "per_100g_source": "Lait 2 % (par 100 ml)",
+          "grams": 40
+        },
+        {
+          "item": "Fromage cheddar râpé, 15 g",
+          "per_100g_source": "Fromage cheddar",
+          "grams": 15
+        },
+        {
+          "item": "Poivron en dés, 40 g",
+          "per_100g_source": "Poivron, cru",
+          "grams": 40
+        }
+      ]
+    },
+    {
+      "id": "0968edc7-b34b-48f2-be6c-9c917d97bdce",
+      "name_fr": "Bol énergie thon et riz",
+      "name": "Tuna & Rice Power Bowl",
+      "category": "muscle-gain",
+      "minutes": 20,
+      "servings": 1,
+      "allergens": [
+        "fish",
+        "soy",
+        "gluten"
+      ],
+      "ingredients_fr": [
+        "Thon pâle en conserve dans l'eau, égoutté, 150 g",
+        "Riz blanc cuit, 180 g (environ 1 tasse)",
+        "Huile d'olive, 10 ml (environ 2 c. à thé)",
+        "Légumes mélangés, 100 g",
+        "Sauce soya, 10 ml"
+      ],
+      "ingredients": [
+        "Light canned tuna in water, drained, 150 g",
+        "Cooked white rice, 180 g (about 1 cup)",
+        "Olive oil, 10 ml (about 2 tsp)",
+        "Mixed vegetables, 100 g",
+        "Soy sauce, 10 ml"
+      ],
+      "steps_fr": [
+        "Réchauffe le riz et les légumes.",
+        "Ajoute le thon égoutté par-dessus.",
+        "Arrose d'huile d'olive et de sauce soya.",
+        "Mélange et sers chaud."
+      ],
+      "steps": [
+        "Reheat the rice and vegetables.",
+        "Add the drained tuna on top.",
+        "Drizzle with olive oil and soy sauce.",
+        "Mix and serve warm."
+      ],
+      "base": {
+        "calories": 580,
+        "protein_g": 44,
+        "carbs_g": 60,
+        "fat_g": 12
+      },
+      "computed": {
+        "calories": 567.4,
+        "protein_g": 46.5,
+        "carbs_g": 63.9,
+        "fat_g": 12.1
+      },
+      "delta_pct": {
+        "calories": -2.2,
+        "protein_g": 5.7,
+        "carbs_g": 6.5,
+        "fat_g": 1.2
+      },
+      "within_tolerance": true,
+      "safety_fr": "La sauce soya ordinaire contient du blé (gluten); choisis du tamari pour une version sans gluten.",
+      "ingredient_sources": [
+        {
+          "item": "Thon pâle en conserve dans l'eau, égoutté, 150 g",
+          "per_100g_source": "Thon pâle en conserve dans l'eau, égoutté",
+          "grams": 150
+        },
+        {
+          "item": "Riz blanc cuit, 180 g (environ 1 tasse)",
+          "per_100g_source": "Riz blanc, cuit",
+          "grams": 180
+        },
+        {
+          "item": "Huile d'olive, 10 ml (environ 2 c. à thé)",
+          "per_100g_source": "Huile d'olive",
+          "grams": 10
+        },
+        {
+          "item": "Légumes mélangés, 100 g",
+          "per_100g_source": "Légumes mélangés, surgelés",
+          "grams": 100
+        },
+        {
+          "item": "Sauce soya, 10 ml",
+          "per_100g_source": "Sauce soya",
+          "grams": 10
+        }
+      ]
+    },
+    {
+      "id": "c5ab5df9-bdc1-4a14-85ad-e952966a2050",
+      "name_fr": "Avoine prise de masse banane et beurre de cacahuète",
+      "name": "Mass Gainer Oats with Banana & Peanut Butter",
+      "category": "muscle-gain",
+      "minutes": 10,
+      "servings": 1,
+      "allergens": [
+        "peanuts",
+        "dairy"
+      ],
+      "ingredients_fr": [
+        "Flocons d'avoine secs, 70 g",
+        "Lait écrémé, 200 ml",
+        "Beurre d'arachide, 20 g (environ 1 c. à soupe)",
+        "Banane, 90 g (1 petite banane)",
+        "Poudre de protéine (whey), 12 g (environ 1/2 mesure)"
+      ],
+      "ingredients": [
+        "Dry rolled oats, 70 g",
+        "Skim milk, 200 ml",
+        "Peanut butter, 20 g (about 1 tbsp)",
+        "Banana, 90 g (1 small banana)",
+        "Whey protein powder, 12 g (about 1/2 scoop)"
+      ],
+      "steps_fr": [
+        "Mélange les flocons et le lait dans une casserole.",
+        "Chauffe à feu moyen 5 minutes en brassant.",
+        "Retire du feu, laisse tiédir 1 minute, puis incorpore la poudre de protéine.",
+        "Ajoute le beurre d'arachide et la banane tranchée."
+      ],
+      "steps": [
+        "Mix the oats and milk in a pot.",
+        "Heat over medium 5 minutes, stirring.",
+        "Off the heat, let cool 1 minute, then stir in the protein powder.",
+        "Add the peanut butter and sliced banana."
+      ],
+      "base": {
+        "calories": 600,
+        "protein_g": 32,
+        "carbs_g": 75,
+        "fat_g": 18
+      },
+      "computed": {
+        "calories": 583.0,
+        "protein_g": 34.0,
+        "carbs_g": 82.0,
+        "fat_g": 16.2
+      },
+      "delta_pct": {
+        "calories": -2.8,
+        "protein_g": 6.2,
+        "carbs_g": 9.3,
+        "fat_g": -9.9
+      },
+      "within_tolerance": true,
+      "safety_fr": "Ajoute la poudre de protéine hors du feu pour une texture lisse.",
+      "ingredient_sources": [
+        {
+          "item": "Flocons d'avoine secs, 70 g",
+          "per_100g_source": "Flocons d'avoine, secs",
+          "grams": 70
+        },
+        {
+          "item": "Lait écrémé, 200 ml",
+          "per_100g_source": "Lait écrémé (par 100 ml)",
+          "grams": 200
+        },
+        {
+          "item": "Beurre d'arachide, 20 g (environ 1 c. à soupe)",
+          "per_100g_source": "Beurre d'arachide naturel",
+          "grams": 20
+        },
+        {
+          "item": "Banane, 90 g (1 petite banane)",
+          "per_100g_source": "Banane crue",
+          "grams": 90
+        },
+        {
+          "item": "Poudre de protéine (whey), 12 g (environ 1/2 mesure)",
+          "per_100g_source": "Poudre de protéine de lactosérum (whey)",
+          "grams": 12
+        }
+      ]
+    },
+    {
+      "id": "593aa7ad-64ca-4b29-b40c-012683dd9d7e",
+      "name_fr": "Assiette énergie poulet BBQ et riz",
+      "name": "BBQ Chicken & Rice Power Plate",
+      "category": "muscle-gain",
+      "minutes": 30,
+      "servings": 1,
+      "allergens": [],
+      "ingredients_fr": [
+        "Poitrine de poulet cuite, 150 g (environ 200 g crue)",
+        "Riz blanc cuit, 130 g",
+        "Sauce BBQ, 40 g (environ 2 c. à soupe)",
+        "Légumes mélangés, 120 g",
+        "Huile d'olive, 9 ml"
+      ],
+      "ingredients": [
+        "Cooked chicken breast, 150 g (about 200 g raw)",
+        "Cooked white rice, 130 g",
+        "BBQ sauce, 40 g (about 2 tbsp)",
+        "Mixed vegetables, 120 g",
+        "Olive oil, 9 ml"
+      ],
+      "steps_fr": [
+        "Chauffe le four à 200 C. Enrobe le poulet d'un peu d'huile.",
+        "Cuis le poulet environ 20 minutes, jusqu'à 74 C à coeur.",
+        "Badigeonne de sauce BBQ et remets 2 minutes au four.",
+        "Fais sauter les légumes dans le reste de l'huile.",
+        "Sers le poulet sur le riz avec les légumes."
+      ],
+      "steps": [
+        "Heat the oven to 200 C. Coat the chicken with a little oil.",
+        "Cook the chicken about 20 minutes, until 74 C in the center.",
+        "Brush with BBQ sauce and return to the oven for 2 minutes.",
+        "Saute the vegetables in the rest of the oil.",
+        "Serve the chicken over the rice with the vegetables."
+      ],
+      "base": {
+        "calories": 650,
+        "protein_g": 48,
+        "carbs_g": 62,
+        "fat_g": 16
+      },
+      "computed": {
+        "calories": 642.9,
+        "protein_g": 53.4,
+        "carbs_g": 68.4,
+        "fat_g": 15.5
+      },
+      "delta_pct": {
+        "calories": -1.1,
+        "protein_g": 11.4,
+        "carbs_g": 10.3,
+        "fat_g": -3.1
+      },
+      "within_tolerance": true,
+      "safety_fr": "Cuis la volaille jusqu'à 74 C à coeur (thermomètre). La sauce BBQ peut contenir soya ou gluten selon la marque.",
+      "ingredient_sources": [
+        {
+          "item": "Poitrine de poulet cuite, 150 g (environ 200 g crue)",
+          "per_100g_source": "Poitrine de poulet, cuite, sans peau",
+          "grams": 150
+        },
+        {
+          "item": "Riz blanc cuit, 130 g",
+          "per_100g_source": "Riz blanc, cuit",
+          "grams": 130
+        },
+        {
+          "item": "Sauce BBQ, 40 g (environ 2 c. à soupe)",
+          "per_100g_source": "Sauce BBQ",
+          "grams": 40
+        },
+        {
+          "item": "Légumes mélangés, 120 g",
+          "per_100g_source": "Légumes mélangés, surgelés",
+          "grams": 120
+        },
+        {
+          "item": "Huile d'olive, 9 ml",
+          "per_100g_source": "Huile d'olive",
+          "grams": 9
+        }
+      ]
+    }
+  ]
+}
