@@ -103,6 +103,19 @@ export function getNavGroups(purposeItems: NavItem[], mode?: ActivityMode | null
   ];
 }
 
+/**
+ * Flat list of every destination the mobile "More" menu exposes: the dashboard,
+ * each pillar group's items (adapting to the activity mode), then the standalone
+ * items. Built from getNavGroups so the menu can never drift from the sidebar.
+ */
+export function getMobileMenuItems(
+  purposeItems: NavItem[],
+  mode?: ActivityMode | null,
+): NavItem[] {
+  const groups = getNavGroups(purposeItems, mode);
+  return [dashboardNavItem, ...groups.flatMap((g) => g.items), ...getStandaloneNavItems()];
+}
+
 /** Cross-cutting items rendered below the pillar groups (not pillar-specific). */
 export function getStandaloneNavItems(): NavItem[] {
   return [

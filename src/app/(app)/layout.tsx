@@ -22,7 +22,7 @@ export default async function AppLayout({
       <div className="flex min-w-0 flex-1 flex-col pb-20 lg:pb-0">
         {children}
       </div>
-      <MobileNav dict={dict} mode={mode} />
+      <MobileNav dict={dict} mode={mode} isAdmin={user.isAdmin} />
       <XpToaster />
     </div>
   );
