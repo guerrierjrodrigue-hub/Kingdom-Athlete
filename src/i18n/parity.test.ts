@@ -45,6 +45,7 @@ const IDENTICAL_ALLOWED = new Set<string>([
   // Q3 additions — same word/loanword in FR
   "stats.calories",
   "nutrition.title",
+  "dashboard.nutrition.title",
   "nutrition.calories",
   "nutrition.macros",
   "meta.nutrition",

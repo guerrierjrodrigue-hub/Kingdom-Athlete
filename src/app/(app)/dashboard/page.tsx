@@ -15,6 +15,7 @@ import { RecommendationsCard } from "@/components/dashboard/recommendations-card
 import { QuoteOfDayCard } from "@/components/dashboard/quote-of-day-card";
 import { DashboardGrid } from "@/components/dashboard/dashboard-grid";
 import { ChooseModeCard } from "@/components/dashboard/choose-mode-card";
+import { NutritionCard } from "@/components/dashboard/nutrition-card";
 import { getUserPreferences } from "@/lib/queries/preferences";
 import { getCurrentUser } from "@/lib/queries/profile";
 import { getLocale } from "@/lib/locale";
@@ -59,6 +60,9 @@ export default async function DashboardPage() {
             <ChooseModeCard dict={dict} />
           </div>
         )}
+        <div className="mt-6">
+          <NutritionCard dict={dict} />
+        </div>
         <div className="mt-6">
           <DashboardGrid widgets={widgets} initialLayout={dashboardLayout} dict={dict} />
         </div>

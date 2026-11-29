@@ -1,7 +1,11 @@
 import { describe, it, expect } from "vitest";
-import { getNavGroups, getMobileNavItems } from "@/lib/nav";
+import { getNavGroups, getMobileNavItems, getMobileMenuItems } from "@/lib/nav";
 import { getPurposeNavItems, getSpiritualNavItem } from "@/lib/personalization";
 import type { ActivityMode } from "@/lib/activity";
+
+function menuHrefs(mode: ActivityMode | null): string[] {
+  return getMobileMenuItems(getPurposeNavItems(), mode).map((i) => i.href);
+}
 
 function bodyHrefs(mode: ActivityMode | null): string[] {
   const groups = getNavGroups(getPurposeNavItems(), mode);
@@ -49,5 +53,43 @@ describe("nav visibility by activity mode", () => {
     expect(run).not.toContain("/fitness");
     const strength = getMobileNavItems(getSpiritualNavItem(), "strength").map((i) => i.href);
     expect(strength).toContain("/fitness");
+  });
+});
+
+describe("mobile 'More' menu reaches every section", () => {
+  // The sidebar is hidden on mobile, so this menu is the only full index. It
+  // must expose every pillar item and standalone destination, whatever the mode.
+  const UNIVERSAL = [
+    "/dashboard",
+    "/nutrition",
+    "/focus",
+    "/journal",
+    "/habits",
+    "/spiritual",
+    "/spiritual/bible",
+    "/community",
+    "/challenges",
+    "/feedback",
+    "/profile",
+  ];
+
+  for (const mode of ["strength", "running", "both", null] as const) {
+    it(`mode ${mode ?? "unset"} exposes every universal section`, () => {
+      const hrefs = menuHrefs(mode);
+      expect(hrefs).toEqual(expect.arrayContaining(UNIVERSAL));
+      // No duplicate entries in the flattened menu.
+      expect(new Set(hrefs).size).toBe(hrefs.length);
+    });
+  }
+
+  it("includes the body routes that match the activity mode", () => {
+    expect(menuHrefs("strength")).toContain("/fitness");
+    expect(menuHrefs("strength")).not.toContain("/course");
+    expect(menuHrefs("running")).toContain("/course");
+    expect(menuHrefs("running")).not.toContain("/fitness");
+    for (const mode of ["both", null] as const) {
+      expect(menuHrefs(mode)).toContain("/fitness");
+      expect(menuHrefs(mode)).toContain("/course");
+    }
   });
 });
