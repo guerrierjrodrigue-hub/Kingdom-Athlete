@@ -1,0 +1,533 @@
+{
+  "note": "Valeurs proposées (approximatives) à valider avant écriture en base.",
+  "updates": [
+    {
+      "id": "7a76ce08-81b5-4736-83c8-2c6630171c14",
+      "name_fr": "Rôties complètes à l'avocat et à l'œuf",
+      "old": {
+        "calories": 400,
+        "protein_g": 20,
+        "carbs_g": 38,
+        "fat_g": 20
+      },
+      "new": {
+        "calories": 440,
+        "protein_g": 23,
+        "carbs_g": 39,
+        "fat_g": 22
+      }
+    },
+    {
+      "id": "22ed9e80-714f-4867-86cb-79280c7e3034",
+      "name_fr": "Salade de thon en 5 minutes",
+      "old": {
+        "calories": 320,
+        "protein_g": 30,
+        "carbs_g": 12,
+        "fat_g": 16
+      },
+      "new": {
+        "calories": 330,
+        "protein_g": 33,
+        "carbs_g": 16,
+        "fat_g": 14
+      }
+    },
+    {
+      "id": "fbbf3e03-6bf1-4c38-bb39-e2c7dbe33664",
+      "name_fr": "Roulés de dinde et fromage",
+      "old": {
+        "calories": 280,
+        "protein_g": 28,
+        "carbs_g": 4,
+        "fat_g": 16
+      },
+      "new": {
+        "calories": 300,
+        "protein_g": 30,
+        "carbs_g": 5,
+        "fat_g": 16
+      }
+    },
+    {
+      "id": "02dd225e-ca09-4cff-9c21-925b03b02881",
+      "name_fr": "Œufs brouillés au micro-ondes en tasse",
+      "old": {
+        "calories": 280,
+        "protein_g": 22,
+        "carbs_g": 6,
+        "fat_g": 18
+      },
+      "new": {
+        "calories": 320,
+        "protein_g": 25,
+        "carbs_g": 6,
+        "fat_g": 22
+      }
+    },
+    {
+      "id": "c5ab5df9-bdc1-4a14-85ad-e952966a2050",
+      "name_fr": "Avoine prise de masse, banane et beurre d'arachide",
+      "old": {
+        "calories": 600,
+        "protein_g": 32,
+        "carbs_g": 75,
+        "fat_g": 18
+      },
+      "new": {
+        "calories": 595,
+        "protein_g": 36,
+        "carbs_g": 88,
+        "fat_g": 14
+      }
+    },
+    {
+      "id": "593aa7ad-64ca-4b29-b40c-012683dd9d7e",
+      "name_fr": "Assiette énergie poulet BBQ et riz",
+      "old": {
+        "calories": 650,
+        "protein_g": 48,
+        "carbs_g": 62,
+        "fat_g": 16
+      },
+      "new": {
+        "calories": 720,
+        "protein_g": 55,
+        "carbs_g": 83,
+        "fat_g": 17
+      }
+    },
+    {
+      "id": "f1bbf86d-e821-4bfb-b51e-2de5ee770368",
+      "name_fr": "Avoine protéinée (préparée la veille)",
+      "old": {
+        "calories": 380,
+        "protein_g": 32,
+        "carbs_g": 45,
+        "fat_g": 8
+      },
+      "new": {
+        "calories": 435,
+        "protein_g": 41,
+        "carbs_g": 53,
+        "fat_g": 9
+      }
+    },
+    {
+      "id": "0d0dc05b-7422-4316-bc8d-19b8eeb9cb40",
+      "name_fr": "Bagel au saumon fumé",
+      "old": {
+        "calories": 420,
+        "protein_g": 26,
+        "carbs_g": 44,
+        "fat_g": 16
+      },
+      "new": {
+        "calories": 360,
+        "protein_g": 22,
+        "carbs_g": 48,
+        "fat_g": 9
+      }
+    },
+    {
+      "id": "fbde3e79-a3e2-4a34-beaa-85b4d2ee0f4f",
+      "name_fr": "Bol de quinoa du matin aux fruits",
+      "old": {
+        "calories": 360,
+        "protein_g": 14,
+        "carbs_g": 58,
+        "fat_g": 8
+      },
+      "new": {
+        "calories": 415,
+        "protein_g": 13,
+        "carbs_g": 78,
+        "fat_g": 6
+      }
+    },
+    {
+      "id": "321a2401-9435-4db9-966c-f2b65236567e",
+      "name_fr": "Bol smoothie protéiné",
+      "old": {
+        "calories": 350,
+        "protein_g": 28,
+        "carbs_g": 40,
+        "fat_g": 8
+      },
+      "new": {
+        "calories": 435,
+        "protein_g": 41,
+        "carbs_g": 53,
+        "fat_g": 8
+      }
+    },
+    {
+      "id": "308b0cab-f318-4458-adea-5ad88643214a",
+      "name_fr": "Burrito du matin aux haricots noirs",
+      "old": {
+        "calories": 440,
+        "protein_g": 26,
+        "carbs_g": 42,
+        "fat_g": 18
+      },
+      "new": {
+        "calories": 535,
+        "protein_g": 30,
+        "carbs_g": 48,
+        "fat_g": 24
+      }
+    },
+    {
+      "id": "3c5ef9f8-ff34-4403-b749-caab31853c80",
+      "name_fr": "Flocons d'avoine coupés aux pommes et cannelle",
+      "old": {
+        "calories": 340,
+        "protein_g": 12,
+        "carbs_g": 58,
+        "fat_g": 8
+      },
+      "new": {
+        "calories": 420,
+        "protein_g": 17,
+        "carbs_g": 72,
+        "fat_g": 9
+      }
+    },
+    {
+      "id": "f8118238-44af-40ad-a00e-fabfe6035d6a",
+      "name_fr": "Gruau à l'érable et aux noix",
+      "old": {
+        "calories": 360,
+        "protein_g": 14,
+        "carbs_g": 52,
+        "fat_g": 12
+      },
+      "new": {
+        "calories": 470,
+        "protein_g": 19,
+        "carbs_g": 61,
+        "fat_g": 18
+      }
+    },
+    {
+      "id": "809f96ec-ef32-47cd-84a0-3282f99e5766",
+      "name_fr": "Muffins aux œufs, épinards et feta",
+      "old": {
+        "calories": 320,
+        "protein_g": 24,
+        "carbs_g": 8,
+        "fat_g": 20
+      },
+      "new": {
+        "calories": 350,
+        "protein_g": 26,
+        "carbs_g": 7,
+        "fat_g": 23
+      }
+    },
+    {
+      "id": "dfec37a3-7119-45b9-9d66-a3501e0f3bd6",
+      "name_fr": "Muffins protéinés aux bleuets",
+      "old": {
+        "calories": 300,
+        "protein_g": 18,
+        "carbs_g": 36,
+        "fat_g": 10
+      },
+      "new": {
+        "calories": 370,
+        "protein_g": 29,
+        "carbs_g": 49,
+        "fat_g": 8
+      }
+    },
+    {
+      "id": "732888b8-4a96-4e2e-b45e-638f84e2cbff",
+      "name_fr": "Œuf et avoine du lever",
+      "old": {
+        "calories": 420,
+        "protein_g": 28,
+        "carbs_g": 44,
+        "fat_g": 14
+      },
+      "new": {
+        "calories": 470,
+        "protein_g": 30,
+        "carbs_g": 37,
+        "fat_g": 22
+      }
+    },
+    {
+      "id": "b6047534-e06a-4aae-ab78-58f3924111f5",
+      "name_fr": "Omelette aux légumes et fromage",
+      "old": {
+        "calories": 380,
+        "protein_g": 28,
+        "carbs_g": 10,
+        "fat_g": 24
+      },
+      "new": {
+        "calories": 390,
+        "protein_g": 27,
+        "carbs_g": 5,
+        "fat_g": 28
+      }
+    },
+    {
+      "id": "a9ddcb57-ecd4-493a-85ab-14bb41f57f7b",
+      "name_fr": "Crêpes protéinées à la banane",
+      "old": {
+        "calories": 420,
+        "protein_g": 26,
+        "carbs_g": 48,
+        "fat_g": 12
+      },
+      "new": {
+        "calories": 485,
+        "protein_g": 42,
+        "carbs_g": 62,
+        "fat_g": 11
+      }
+    },
+    {
+      "id": "2bd44287-d48a-4112-b3d4-20b2160468ae",
+      "name_fr": "Poêlée de saucisse de dinde et patate douce",
+      "old": {
+        "calories": 400,
+        "protein_g": 28,
+        "carbs_g": 34,
+        "fat_g": 18
+      },
+      "new": {
+        "calories": 415,
+        "protein_g": 23,
+        "carbs_g": 38,
+        "fat_g": 20
+      }
+    },
+    {
+      "id": "57fdc638-7ad4-45d4-8890-8a44a56591f1",
+      "name_fr": "Sandwich du matin jambon et œuf",
+      "old": {
+        "calories": 420,
+        "protein_g": 28,
+        "carbs_g": 36,
+        "fat_g": 18
+      },
+      "new": {
+        "calories": 410,
+        "protein_g": 30,
+        "carbs_g": 28,
+        "fat_g": 19
+      }
+    },
+    {
+      "id": "dc1390dd-f3c1-4f13-ae5a-455c0fa44861",
+      "name_fr": "Shakshuka (œufs à la sauce tomate)",
+      "old": {
+        "calories": 360,
+        "protein_g": 22,
+        "carbs_g": 24,
+        "fat_g": 20
+      },
+      "new": {
+        "calories": 485,
+        "protein_g": 26,
+        "carbs_g": 16,
+        "fat_g": 35
+      }
+    },
+    {
+      "id": "c8aa094e-2d33-42f1-b939-8f86045bdbdb",
+      "name_fr": "Tacos du matin à l'avocat",
+      "old": {
+        "calories": 400,
+        "protein_g": 24,
+        "carbs_g": 36,
+        "fat_g": 18
+      },
+      "new": {
+        "calories": 470,
+        "protein_g": 25,
+        "carbs_g": 38,
+        "fat_g": 25
+      }
+    },
+    {
+      "id": "a3981fdd-ca7b-4a4a-aeae-6e7e6a2102ff",
+      "name_fr": "Rôties au beurre d'amande et banane",
+      "old": {
+        "calories": 380,
+        "protein_g": 16,
+        "carbs_g": 46,
+        "fat_g": 16
+      },
+      "new": {
+        "calories": 425,
+        "protein_g": 16,
+        "carbs_g": 50,
+        "fat_g": 21
+      }
+    },
+    {
+      "id": "df0af222-c7ad-4253-bced-df61af575798",
+      "name_fr": "Wrap du matin aux légumes",
+      "old": {
+        "calories": 350,
+        "protein_g": 20,
+        "carbs_g": 38,
+        "fat_g": 14
+      },
+      "new": {
+        "calories": 435,
+        "protein_g": 23,
+        "carbs_g": 36,
+        "fat_g": 21
+      }
+    },
+    {
+      "id": "c6e4261e-147e-4370-a46c-5fd69431dc9e",
+      "name_fr": "Bol de fromage cottage et tomate",
+      "old": {
+        "calories": 260,
+        "protein_g": 24,
+        "carbs_g": 12,
+        "fat_g": 10
+      },
+      "new": {
+        "calories": 260,
+        "protein_g": 26,
+        "carbs_g": 14,
+        "fat_g": 10
+      }
+    },
+    {
+      "id": "c346025a-321d-4f9c-ab37-d9b879b12a8b",
+      "name_fr": "Assiette de saumon en conserve et craquelins",
+      "old": {
+        "calories": 340,
+        "protein_g": 28,
+        "carbs_g": 24,
+        "fat_g": 14
+      },
+      "new": {
+        "calories": 415,
+        "protein_g": 29,
+        "carbs_g": 24,
+        "fat_g": 23
+      }
+    },
+    {
+      "id": "92233239-13b1-44b7-8b5f-b07d1d91278c",
+      "name_fr": "Bol de crevettes cocktail prêtes à l'emploi",
+      "old": {
+        "calories": 250,
+        "protein_g": 28,
+        "carbs_g": 18,
+        "fat_g": 6
+      },
+      "new": {
+        "calories": 265,
+        "protein_g": 31,
+        "carbs_g": 24,
+        "fat_g": 6
+      }
+    },
+    {
+      "id": "d5154db6-37e8-4923-882f-b00e1ce64ca2",
+      "name_fr": "Poulet rôti et salade en sachet",
+      "old": {
+        "calories": 380,
+        "protein_g": 36,
+        "carbs_g": 14,
+        "fat_g": 18
+      },
+      "new": {
+        "calories": 430,
+        "protein_g": 43,
+        "carbs_g": 6,
+        "fat_g": 25
+      }
+    },
+    {
+      "id": "c759906c-90a3-4b82-828b-fd286351a837",
+      "name_fr": "Lait fouetté protéiné et amandes",
+      "old": {
+        "calories": 320,
+        "protein_g": 30,
+        "carbs_g": 18,
+        "fat_g": 14
+      },
+      "new": {
+        "calories": 340,
+        "protein_g": 35,
+        "carbs_g": 19,
+        "fat_g": 16
+      }
+    },
+    {
+      "id": "59c19abd-ac65-4502-b052-085b359b201f",
+      "name_fr": "Roulés de laitue à la dinde",
+      "old": {
+        "calories": 260,
+        "protein_g": 26,
+        "carbs_g": 8,
+        "fat_g": 12
+      },
+      "new": {
+        "calories": 235,
+        "protein_g": 26,
+        "carbs_g": 7,
+        "fat_g": 10
+      }
+    },
+    {
+      "id": "8535516c-fd9c-40b4-9b03-f6fa4356f7e9",
+      "name_fr": "Bol énergétique prise de masse",
+      "old": {
+        "calories": 560,
+        "protein_g": 28,
+        "carbs_g": 60,
+        "fat_g": 22
+      },
+      "new": {
+        "calories": 565,
+        "protein_g": 27,
+        "carbs_g": 75,
+        "fat_g": 18
+      }
+    },
+    {
+      "id": "3978fa66-a715-4973-98d5-896a7100fbfc",
+      "name_fr": "Riz sauté au poulet riche en protéines",
+      "old": {
+        "calories": 610,
+        "protein_g": 40,
+        "carbs_g": 62,
+        "fat_g": 18
+      },
+      "new": {
+        "calories": 710,
+        "protein_g": 53,
+        "carbs_g": 66,
+        "fat_g": 24
+      }
+    },
+    {
+      "id": "36e08217-f804-4b2b-bad1-dbd044b07895",
+      "name_fr": "Bol protéiné du guerrier",
+      "old": {
+        "calories": 540,
+        "protein_g": 45,
+        "carbs_g": 48,
+        "fat_g": 16
+      },
+      "new": {
+        "calories": 645,
+        "protein_g": 60,
+        "carbs_g": 70,
+        "fat_g": 13
+      }
+    }
+  ]
+}
