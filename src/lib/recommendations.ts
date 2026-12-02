@@ -1,3 +1,4 @@
+import { FEATURES } from "@/lib/features";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { PRIMARY_GOAL_OPTIONS } from "@/lib/personalization";
 import { buildWeekPlan } from "@/lib/week-plan";
@@ -77,7 +78,7 @@ export function getRecommendations(
     });
   }
 
-  recs.push({
+  if (FEATURES.challenges) recs.push({
     id: "community",
     label: dict["recommendations.joinChallenge"],
     description: dict["recommendations.communityDescription"],

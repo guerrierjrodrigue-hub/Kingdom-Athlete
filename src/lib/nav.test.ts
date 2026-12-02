@@ -40,10 +40,10 @@ describe("nav visibility by activity mode", () => {
     expect(hrefs).toContain("/course");
   });
 
-  it("every mode keeps the shared pillars (mind, habits, purpose, community)", () => {
+  it("every mode keeps the shared pillars (mind, habits, purpose)", () => {
     for (const mode of ["strength", "running", "both", null] as const) {
       const ids = getNavGroups(getPurposeNavItems(), mode).map((g) => g.id);
-      expect(ids).toEqual(expect.arrayContaining(["mind", "habits", "purpose", "community"]));
+      expect(ids).toEqual(expect.arrayContaining(["mind", "habits", "purpose"]));
     }
   });
 
@@ -67,8 +67,6 @@ describe("mobile 'More' menu reaches every section", () => {
     "/habits",
     "/spiritual",
     "/spiritual/bible",
-    "/community",
-    "/challenges",
     "/feedback",
     "/profile",
   ];
@@ -99,5 +97,15 @@ describe("mobile bottom bar is simple and clearly named", () => {
     const items = getMobileNavItems(getSpiritualNavItem(), null);
     expect(items.map((i) => i.href)).toEqual(["/dashboard", "/fitness", "/nutrition", "/spiritual"]);
     expect(items.map((i) => i.labelKey)).toEqual(["nav.home", "nav.train", "nav.eat", "nav.faith"]);
+  });
+});
+
+describe("beta feature switches hide unfinished sections", () => {
+  it("Community and Challenges are not in the menu while hidden", () => {
+    const hrefs = menuHrefs(null);
+    expect(hrefs).not.toContain("/community");
+    expect(hrefs).not.toContain("/challenges");
+    const ids = getNavGroups(getPurposeNavItems(), null).map((g) => g.id);
+    expect(ids).not.toContain("community");
   });
 });

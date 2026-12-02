@@ -3,7 +3,8 @@ import { test, expect } from "./fixtures";
 // Demo mode behaves like a signed-in user on mock data, so the join -> leave
 // flow exercises the full UI path (the server actions are no-ops in demo, but
 // the optimistic state + confirmation step are what we verify here).
-test.describe("Join then leave a challenge", () => {
+// Challenges are hidden for the closed beta (src/lib/features.ts) — the route 404s.
+test.describe.skip("Join then leave a challenge", () => {
   test("joining shows a Leave button; leaving (with confirmation) reverts to Join", async ({
     page,
   }) => {
