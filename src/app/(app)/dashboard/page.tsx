@@ -17,7 +17,6 @@ import { DashboardGrid } from "@/components/dashboard/dashboard-grid";
 import { ChooseModeCard } from "@/components/dashboard/choose-mode-card";
 import { NutritionCard } from "@/components/dashboard/nutrition-card";
 import { GettingStartedCard } from "@/components/dashboard/getting-started-card";
-import { CollapsibleDashboard } from "@/components/dashboard/collapsible-dashboard";
 import { getGettingStartedStatus } from "@/lib/queries/getting-started";
 import { isGettingStartedComplete } from "@/lib/getting-started";
 import { getUserPreferences } from "@/lib/queries/preferences";
@@ -38,8 +37,8 @@ export default async function DashboardPage() {
   const [{ dashboardLayout }, dict, user, gettingStarted] = await timed("dashboard", () =>
     Promise.all([getUserPreferences(), getDictionary(locale), getCurrentUser(), getGettingStartedStatus()]),
   );
-  // Brand-new users (real accounts only) get the checklist first and the full
-  // grid folded away; once the three basics are done, everything shows as before.
+  // Brand-new users (real accounts only) see the checklist until the three basics
+  // are done. The grid itself is lean for everyone (see dashboard-defaults).
   const isNewUser = gettingStarted !== null && !isGettingStartedComplete(gettingStarted);
   const workoutHref = user.primaryActivity === "running" ? "/course" : "/fitness";
 
@@ -77,16 +76,7 @@ export default async function DashboardPage() {
           <NutritionCard dict={dict} />
         </div>
         <div className="mt-6">
-          {isNewUser ? (
-            <CollapsibleDashboard
-              showLabel={dict["gettingStarted.showAll"]}
-              hideLabel={dict["gettingStarted.showLess"]}
-            >
-              <DashboardGrid widgets={widgets} initialLayout={dashboardLayout} dict={dict} />
-            </CollapsibleDashboard>
-          ) : (
-            <DashboardGrid widgets={widgets} initialLayout={dashboardLayout} dict={dict} />
-          )}
+          <DashboardGrid widgets={widgets} initialLayout={dashboardLayout} dict={dict} />
         </div>
       </main>
     </>

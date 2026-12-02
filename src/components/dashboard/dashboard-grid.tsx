@@ -6,11 +6,9 @@ import { Button } from "@/components/ui/button";
 import { saveDashboardLayout } from "@/app/(app)/dashboard/actions";
 import { cn } from "@/lib/utils";
 import type { Dictionary } from "@/i18n/dictionaries/en";
+import { reconcileLayout, type WidgetEntry } from "@/lib/dashboard-defaults";
 
-export interface WidgetEntry {
-  id: string;
-  hidden: boolean;
-}
+export type { WidgetEntry };
 
 interface Widget {
   id: string;
@@ -19,16 +17,6 @@ interface Widget {
 }
 
 const STORAGE_KEY = "ka:dashboard-layout";
-
-/** Merge a saved layout with the current widget set — drops stale ids, appends new ones. */
-function reconcile(saved: WidgetEntry[], widgets: Widget[]): WidgetEntry[] {
-  const known = new Set(widgets.map((w) => w.id));
-  const merged = saved.filter((entry) => known.has(entry.id));
-  for (const w of widgets) {
-    if (!merged.some((entry) => entry.id === w.id)) merged.push({ id: w.id, hidden: false });
-  }
-  return merged;
-}
 
 export function DashboardGrid({
   widgets,
@@ -39,7 +27,7 @@ export function DashboardGrid({
   initialLayout: WidgetEntry[];
   dict: Dictionary;
 }) {
-  const [layout, setLayout] = useState<WidgetEntry[]>(() => reconcile(initialLayout, widgets));
+  const [layout, setLayout] = useState<WidgetEntry[]>(() => reconcileLayout(initialLayout, widgets.map((w) => w.id)));
   const [customizing, setCustomizing] = useState(false);
 
   // Prefer a locally-saved layout (works even in demo mode with no backend).
@@ -48,7 +36,7 @@ export function DashboardGrid({
     if (!saved) return;
     const t = setTimeout(() => {
       try {
-        setLayout(reconcile(JSON.parse(saved), widgets));
+        setLayout(reconcileLayout(JSON.parse(saved), widgets.map((w) => w.id)));
       } catch {
         // ignore malformed local storage
       }
@@ -147,6 +135,10 @@ export function DashboardGrid({
             ) : null;
           })}
       </div>
+
+      {layout.some((entry) => entry.hidden) && !customizing && (
+        <p className="mt-2 text-center text-sm text-muted">{dict["dashboard.moreHint"]}</p>
+      )}
     </div>
   );
 }

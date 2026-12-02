@@ -9,19 +9,7 @@ export interface UserPreferences {
  * else stays one tap away via the dashboard's "Customize" toggle.
  */
 const DEFAULT_PREFERENCES: UserPreferences = {
-  dashboardLayout: [
-    { id: "progress", hidden: false },
-    { id: "workout", hidden: false },
-    { id: "habits", hidden: false },
-    { id: "stats", hidden: false },
-    { id: "devotional", hidden: false },
-    { id: "quote-of-day", hidden: false },
-    { id: "daily-quests", hidden: true },
-    { id: "transformation-score", hidden: true },
-    { id: "challenge", hidden: true },
-    { id: "recommendations", hidden: true },
-    { id: "badges", hidden: true },
-  ],
+  dashboardLayout: [],
 };
 
 /** The signed-in user's saved dashboard layout (default when unconfigured). */
