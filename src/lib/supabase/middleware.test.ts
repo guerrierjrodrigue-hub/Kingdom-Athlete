@@ -133,4 +133,59 @@ describe("updateSession", () => {
     expect(state.getUserCalls).toBe(1);
     expect(isLoginRedirect(res)).toBe(true); // anonymous -> guarded
   });
+
+  // A returning user with a valid session must land in the app, not on the
+  // landing / login / signup pages (which look "logged out").
+  const redirectsTo = (res: Response) =>
+    res.status === 307 ? new URL(res.headers.get("location")!).pathname : null;
+
+  describe("signed-in user on an auth-entry page", () => {
+    beforeEach(() => {
+      state.getUser = async () => ({ data: { user: { id: "u1" } } });
+    });
+
+    it.each(["/", "/login", "/signup"])(
+      "redirects %s to /dashboard",
+      async (path) => {
+        const res = await updateSession(req(path));
+        expect(redirectsTo(res)).toBe("/dashboard");
+      },
+    );
+
+    it("honours ?redirect= on /login", async () => {
+      const res = await updateSession(req("/login?redirect=%2Fnutrition"));
+      expect(redirectsTo(res)).toBe("/nutrition");
+    });
+
+    it("ignores an unsafe ?redirect= and falls back to /dashboard", async () => {
+      const res = await updateSession(req("/login?redirect=https%3A%2F%2Fevil.test"));
+      expect(redirectsTo(res)).toBe("/dashboard");
+    });
+
+    it("never loops back to an auth-entry page via ?redirect=", async () => {
+      const res = await updateSession(req("/login?redirect=%2Fsignup"));
+      expect(redirectsTo(res)).toBe("/dashboard");
+    });
+
+    it("carries refreshed cookies onto the redirect", async () => {
+      state.cookiesOnRefresh = [
+        { name: "sb-refresh-token", value: "rotated", options: { path: "/" } },
+      ];
+      const res = await updateSession(req("/"));
+      expect(redirectsTo(res)).toBe("/dashboard");
+      expect(res.cookies.get("sb-refresh-token")?.value).toBe("rotated");
+    });
+
+    it("leaves other public pages alone", async () => {
+      for (const path of ["/pricing", "/privacy", "/terms", "/help", "/blog"]) {
+        const res = await updateSession(req(path));
+        expect(redirectsTo(res)).toBeNull();
+      }
+    });
+  });
+
+  it("does not redirect an anonymous visitor away from the landing page", async () => {
+    const res = await updateSession(req("/"));
+    expect(redirectsTo(res)).toBeNull();
+  });
 });

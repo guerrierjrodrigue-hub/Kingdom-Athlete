@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import type { Database } from "@/types/database";
 import { SUPABASE_URL, SUPABASE_ANON_KEY, isSupabaseConfigured } from "./config";
+import { safeRedirectPath } from "@/lib/utils";
 
 /** Protected route prefixes that require an authenticated session. */
 export const PROTECTED = [
@@ -20,6 +21,29 @@ export const PROTECTED = [
   "/onboarding",
   "/admin",
 ];
+
+/**
+ * Entry pages that an already-signed-in user should never sit on — the landing
+ * page and the login / signup screens. Reopening the site (a valid session
+ * cookie still in the browser) lands here and looks "logged out", so we send
+ * them straight into the app instead.
+ */
+const AUTH_ENTRY = new Set(["/", "/login", "/signup"]);
+
+/**
+ * Where to send a signed-in user who hits an auth-entry page. `/login` honours
+ * its existing `?redirect=` (the guard sets it when bouncing an anonymous user
+ * off a protected page); everything else goes to the app home. The destination
+ * is never itself an auth-entry page, which would loop.
+ */
+function authedDestination(request: NextRequest, path: string): string {
+  let dest = "/dashboard";
+  if (path === "/login") {
+    dest = safeRedirectPath(request.nextUrl.searchParams.get("redirect"));
+  }
+  if (AUTH_ENTRY.has(dest.split("?")[0])) dest = "/dashboard";
+  return dest;
+}
 
 /** A well-formed `https://…` Supabase URL is required; anything else is ignored. */
 function hasValidConfig(): boolean {
@@ -124,6 +148,17 @@ export async function updateSession(request: NextRequest) {
     } = await supabase.auth.getUser();
 
     if (needsAuth && !user) return redirectToLogin(request, path);
+
+    // Already signed in and sitting on the landing / login / signup page:
+    // send them into the app so a returning user never looks logged out.
+    // Carry over any cookies the refresh above wrote, so the rotated session
+    // is not dropped on the redirect.
+    if (user && AUTH_ENTRY.has(path)) {
+      const dest = new URL(authedDestination(request, path), request.nextUrl.origin);
+      const redirectRes = NextResponse.redirect(dest);
+      response.cookies.getAll().forEach((c) => redirectRes.cookies.set(c));
+      return redirectRes;
+    }
 
     return response;
   } catch {
