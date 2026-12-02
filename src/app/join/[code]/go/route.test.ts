@@ -47,11 +47,11 @@ describe("GET /join/[code]/go", () => {
 });
 
 describe("POST /join/[code]/go", () => {
-  it("performs the join and redirects to /challenges", async () => {
+  it("performs the join and redirects to /dashboard", async () => {
     const req = new NextRequest("https://app.test/join/ABC/go", { method: "POST" });
     const res = await POST(req, params("ABC"));
     expect(joinChallenge).toHaveBeenCalledTimes(1);
-    expect(res.headers.get("location")).toBe("https://app.test/challenges");
+    expect(res.headers.get("location")).toBe("https://app.test/dashboard");
   });
 
   it("drops an invalid ref (credits no referrer)", async () => {
