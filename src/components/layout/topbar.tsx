@@ -3,6 +3,7 @@ import { Flame } from "lucide-react";
 import { Avatar } from "@/components/ui/avatar";
 import { Logo } from "@/components/brand/logo";
 import { NotificationsBell } from "@/components/layout/notifications-bell";
+import { LanguageToggle } from "@/components/layout/language-toggle";
 import { getCurrentUser } from "@/lib/queries/profile";
 import { getNotifications } from "@/lib/queries/notifications";
 import { getLocale } from "@/lib/locale";
@@ -31,6 +32,7 @@ export async function Topbar({ title }: { title?: string }) {
       </div>
 
       <div className="flex items-center gap-2 sm:gap-3">
+        <LanguageToggle currentLocale={locale} ariaLabel={dict["topbar.languageAria"]} />
         <span
           className="inline-flex items-center gap-1.5 rounded-full border border-ember/25 bg-ember/10 px-3 py-1.5 text-sm font-semibold text-ember"
           aria-label={dict["topbar.streakAria"]}

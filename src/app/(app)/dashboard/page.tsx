@@ -16,6 +16,10 @@ import { QuoteOfDayCard } from "@/components/dashboard/quote-of-day-card";
 import { DashboardGrid } from "@/components/dashboard/dashboard-grid";
 import { ChooseModeCard } from "@/components/dashboard/choose-mode-card";
 import { NutritionCard } from "@/components/dashboard/nutrition-card";
+import { GettingStartedCard } from "@/components/dashboard/getting-started-card";
+import { CollapsibleDashboard } from "@/components/dashboard/collapsible-dashboard";
+import { getGettingStartedStatus } from "@/lib/queries/getting-started";
+import { isGettingStartedComplete } from "@/lib/getting-started";
 import { getUserPreferences } from "@/lib/queries/preferences";
 import { getCurrentUser } from "@/lib/queries/profile";
 import { getLocale } from "@/lib/locale";
@@ -31,9 +35,13 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function DashboardPage() {
   const locale = await getLocale();
-  const [{ dashboardLayout }, dict, user] = await timed("dashboard", () =>
-    Promise.all([getUserPreferences(), getDictionary(locale), getCurrentUser()]),
+  const [{ dashboardLayout }, dict, user, gettingStarted] = await timed("dashboard", () =>
+    Promise.all([getUserPreferences(), getDictionary(locale), getCurrentUser(), getGettingStartedStatus()]),
   );
+  // Brand-new users (real accounts only) get the checklist first and the full
+  // grid folded away; once the three basics are done, everything shows as before.
+  const isNewUser = gettingStarted !== null && !isGettingStartedComplete(gettingStarted);
+  const workoutHref = user.primaryActivity === "running" ? "/course" : "/fitness";
 
   const widgets = [
     { id: "progress", label: dict["dashboard.progress"], node: <ProgressCard /> },
@@ -60,11 +68,25 @@ export default async function DashboardPage() {
             <ChooseModeCard dict={dict} />
           </div>
         )}
+        {isNewUser && gettingStarted && (
+          <div className="mt-6">
+            <GettingStartedCard status={gettingStarted} workoutHref={workoutHref} dict={dict} />
+          </div>
+        )}
         <div className="mt-6">
           <NutritionCard dict={dict} />
         </div>
         <div className="mt-6">
-          <DashboardGrid widgets={widgets} initialLayout={dashboardLayout} dict={dict} />
+          {isNewUser ? (
+            <CollapsibleDashboard
+              showLabel={dict["gettingStarted.showAll"]}
+              hideLabel={dict["gettingStarted.showLess"]}
+            >
+              <DashboardGrid widgets={widgets} initialLayout={dashboardLayout} dict={dict} />
+            </CollapsibleDashboard>
+          ) : (
+            <DashboardGrid widgets={widgets} initialLayout={dashboardLayout} dict={dict} />
+          )}
         </div>
       </main>
     </>
