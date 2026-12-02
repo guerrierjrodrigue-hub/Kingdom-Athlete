@@ -7,6 +7,7 @@ import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { AddToJournalButton } from "@/components/nutrition/add-to-journal-button";
 import { getRecipe } from "@/lib/queries/nutrition";
+import { allergenNotice } from "@/lib/allergens";
 import { getLocale } from "@/lib/locale";
 import { getDictionary } from "@/i18n/get-dictionary";
 
@@ -36,6 +37,13 @@ export default async function RecipeDetailPage({
     { label: dict["nutrition.carbs"], icon: Wheat, value: `${recipe.carbsG} g`, color: "text-accent" },
     { label: dict["nutrition.fat"], icon: Droplet, value: `${recipe.fatG} g`, color: "text-ember" },
   ];
+
+  const servings = recipe.servings ?? 1;
+  const allergens = allergenNotice(
+    recipe.allergensVerified ?? false,
+    recipe.allergens ?? [],
+    dict,
+  );
 
   return (
     <>
@@ -92,6 +100,26 @@ export default async function RecipeDetailPage({
               ))}
             </div>
 
+            <p className="mt-3 text-xs text-muted">
+              {dict["nutrition.approxValues"]}
+              {servings > 1 ? ` · ${servings} ${dict["nutrition.servingsPlural"]}` : ""}
+            </p>
+
+            {/* Allergens: "not verified / may contain" until a human confirms the
+                list — never implies the dish is allergen-free. */}
+            <div
+              data-testid="allergen-notice"
+              className="mt-4 rounded-xl border border-border bg-surface-2/50 p-3"
+            >
+              {allergens.title && (
+                <p className="text-sm font-semibold text-ember">{allergens.title}</p>
+              )}
+              <p className={allergens.title ? "mt-0.5 text-sm text-muted" : "text-sm text-muted"}>
+                {allergens.line}
+              </p>
+              <p className="mt-2 text-xs text-faint">{dict["nutrition.allergenNote"]}</p>
+            </div>
+
             <div className="mt-5">
               <AddToJournalButton
                 name={recipe.name}
@@ -143,7 +171,6 @@ export default async function RecipeDetailPage({
           <Card className="mt-5 flex flex-col items-center gap-2 py-8 text-center">
             <UtensilsCrossed className="size-6 text-faint" />
             <p className="max-w-sm text-sm text-muted">{dict["nutrition.recipesEstimateNote"]}</p>
-            <p className="max-w-sm text-sm text-muted">{dict["nutrition.allergenNote"]}</p>
           </Card>
         )}
       </main>

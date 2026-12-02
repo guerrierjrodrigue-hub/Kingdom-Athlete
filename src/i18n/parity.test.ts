@@ -64,6 +64,8 @@ const IDENTICAL_ALLOWED = new Set<string>([
   "course.new.minutes",
   "course.new.distanceKm",
   "course.tools.distanceKm",
+  // "gluten" is the same word in French (other allergen labels differ).
+  "nutrition.allergen.gluten",
 ]);
 
 describe("i18n en/fr parity", () => {

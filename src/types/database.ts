@@ -264,6 +264,12 @@ export interface RecipeRow {
   steps: string[] | null;
   steps_fr: string[] | null;
   image_url: string | null;
+  /** Allergen codes present in the dish (gluten, peanuts, tree_nuts, fish, shellfish, dairy, eggs, soy, sesame). */
+  allergens: string[];
+  /** Number of servings the macros below are stated per. */
+  servings: number;
+  /** True only once a human has confirmed the allergen list; false by default. */
+  allergens_verified: boolean;
 }
 
 export interface PrayerRequestRow {
