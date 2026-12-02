@@ -82,6 +82,9 @@ function mapRow(row: RecipeRow, locale: LocaleCode): Recipe {
     minutes: row.minutes,
     tags: localizeTags(row.tags, locale),
     category: row.category,
+    allergens: row.allergens ?? [],
+    servings: row.servings ?? 1,
+    allergensVerified: row.allergens_verified ?? false,
   };
   return withDetails(base, locale, row);
 }

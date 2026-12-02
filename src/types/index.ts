@@ -280,6 +280,12 @@ export interface Recipe {
   steps?: string[];
   /** True once a recipe has hand-written ingredients + steps (not just macros). */
   hasFullRecipe?: boolean;
+  /** Allergen codes present in the dish (empty array when none recorded). */
+  allergens?: string[];
+  /** Servings the macros are stated per (defaults to 1). */
+  servings?: number;
+  /** True only once a human has confirmed the allergen list. */
+  allergensVerified?: boolean;
 }
 
 export interface ReadingPlan {
