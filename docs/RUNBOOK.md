@@ -131,6 +131,43 @@ To rebuild a real Supabase project, restore the `public` schema this way, then
 recover Auth and Storage through Supabase's own backup/PITR (the `pg_dump` does
 not include them).
 
+## Monitoring & error alerts (Sentry)
+
+- Sentry is wired via `instrumentation.ts` (server/edge) and
+  `instrumentation-client.ts` (browser). Both no-op unless a DSN is set, so a
+  missing DSN never breaks the app — it just means no events are sent.
+- **Required Vercel env var** to actually receive errors:
+  `NEXT_PUBLIC_SENTRY_DSN` (read by both client and server; the server also
+  accepts `SENTRY_DSN` as a fallback). Set it in Vercel → Project → Settings →
+  Environment Variables for Production; redeploy to pick it up. Never commit the
+  value — `.env.example` lists names only.
+- **Optional, build-time only** (source-map upload for readable stack traces):
+  `SENTRY_ORG`, `SENTRY_PROJECT`, `SENTRY_AUTH_TOKEN`. Without them the build
+  proceeds unchanged and errors are still captured — just with minified frames.
+
+### Testing the Sentry alert
+
+An **admin-only** diagnostic route raises a deliberate error so you can confirm
+production errors reach Sentry. It is invisible to everyone else:
+
+- `GET /api/admin/sentry-test` returns **404** to anonymous users, non-admins,
+  and in demo mode (no Supabase). It is never a user-facing endpoint.
+- For a signed-in admin (`profiles.is_admin = true`) it captures an exception
+  (`source: admin-sentry-test`), flushes, then throws — exercising the full
+  path, including `instrumentation.ts`'s `onRequestError`.
+
+Procedure:
+1. Confirm `NEXT_PUBLIC_SENTRY_DSN` is set in Vercel Production and the latest
+   `main` is deployed.
+2. Sign in as an admin account, then visit `https://<prod-domain>/api/admin/sentry-test`
+   (a 500 response is expected — that IS the test).
+3. Within a minute, the error appears in Sentry → Issues, titled "Sentry test
+   error — deliberate…". If an alert rule is configured, confirm the alert fires
+   (email/Slack). Resolve the issue afterwards so it does not linger.
+4. If nothing arrives: re-check the DSN in Vercel, that the deploy picked it up,
+   and that no ad-blocker is clipping the browser tunnel (the server route does
+   not depend on the browser, so prefer this route for a clean server-side test).
+
 ## Routine checks
 
 - CI green on `main`. Sentry has no new unresolved issues.
