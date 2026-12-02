@@ -11,7 +11,7 @@ test.describe("Mobile menu reaches Nutrition", () => {
     await page.goto("/dashboard");
     await page.waitForLoadState("load");
 
-    // Nutrition is not in the 5-item bottom bar; open the full-screen menu.
+    // Open the full-screen menu (it lists every section, including Nutrition).
     await page.getByTestId("mobile-more-button").click();
 
     const menu = page.getByRole("dialog");

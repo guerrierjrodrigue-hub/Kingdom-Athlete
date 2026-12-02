@@ -125,21 +125,21 @@ export function getStandaloneNavItems(): NavItem[] {
 }
 
 /**
- * Curated 5-item bottom bar for mobile — one shortcut per pillar. The Purpose
- * slot always points at Spiritual (which contains the Bible), so every user can
- * reach it from the bottom bar.
+ * Bottom bar for mobile: four plainly named tabs plus the "Menu" button (which
+ * opens the full index). Home / Train / Eat / Faith — each says what it is for.
+ * Habits, Journal, Focus, Community, etc. stay one tap away in the menu.
  */
 export function getMobileNavItems(purposeItem: NavItem, mode?: ActivityMode | null): NavItem[] {
-  // The Body shortcut points at the mode's home: Course for pure runners,
+  // The Train tab points at the mode's home: Course for pure runners,
   // Fitness otherwise (strength, both, or unset).
-  const bodyShortcut: NavItem = mode === "running"
-    ? { href: "/course", label: "Body", labelKey: "nav.body", icon: Footprints }
-    : { href: "/fitness", label: "Body", labelKey: "nav.body", icon: Dumbbell };
+  const trainTab: NavItem = mode === "running"
+    ? { href: "/course", label: "Train", labelKey: "nav.train", icon: Footprints }
+    : { href: "/fitness", label: "Train", labelKey: "nav.train", icon: Dumbbell };
   return [
-    dashboardNavItem,
-    bodyShortcut,
-    { href: "/habits", label: "Habits", labelKey: "nav.habits", icon: Repeat },
-    purposeItem,
-    { href: "/community", label: "Community", labelKey: "nav.community", icon: Users },
+    { ...dashboardNavItem, label: "Home", labelKey: "nav.home" },
+    trainTab,
+    { href: "/nutrition", label: "Eat", labelKey: "nav.eat", icon: Apple },
+    // Always Spiritual (which contains the Bible), so every user can reach it.
+    { ...purposeItem, label: "Faith", labelKey: "nav.faith" },
   ];
 }
