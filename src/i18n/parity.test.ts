@@ -9,6 +9,7 @@ import fr from "./dictionaries/fr";
  */
 const IDENTICAL_ALLOWED = new Set<string>([
   // Nav / proper nouns & loanwords
+  "nav.more", // "Menu" is the same word in French and English
   "nav.fitness",
   "nav.nutrition",
   "nav.journal",

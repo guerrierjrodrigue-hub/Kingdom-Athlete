@@ -93,3 +93,11 @@ describe("mobile 'More' menu reaches every section", () => {
     }
   });
 });
+
+describe("mobile bottom bar is simple and clearly named", () => {
+  it("has four tabs: Home, Train, Eat, Faith (plus the Menu button)", () => {
+    const items = getMobileNavItems(getSpiritualNavItem(), null);
+    expect(items.map((i) => i.href)).toEqual(["/dashboard", "/fitness", "/nutrition", "/spiritual"]);
+    expect(items.map((i) => i.labelKey)).toEqual(["nav.home", "nav.train", "nav.eat", "nav.faith"]);
+  });
+});
