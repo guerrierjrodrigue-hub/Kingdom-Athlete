@@ -40,6 +40,30 @@ function redirectToLogin(request: NextRequest, path: string) {
 }
 
 /**
+ * Whether this is a speculative `next/link` prefetch, not a navigation the user
+ * actually made. Next.js sends `Next-Router-Prefetch` for App Router prefetches;
+ * browsers also advertise prefetch via `Sec-Purpose`/`purpose: prefetch`.
+ *
+ * We must NOT refresh the Supabase session on these. Refresh tokens are
+ * single-use and rotate, so calling `auth.getUser()` here rotates the token
+ * server-side — but the browser does not reliably commit `Set-Cookie` from a
+ * background/prefetch response (notably iOS standalone PWAs). The browser is
+ * then stranded on the pre-rotation token, which dies after Supabase's refresh
+ * reuse window (~10s), and the next real navigation is bounced to /login. A
+ * dynamic protected page is not rendered during prefetch anyway, so skipping
+ * the refresh here costs nothing and the real navigation still rotates and
+ * persists the cookie normally.
+ */
+function isPrefetch(request: NextRequest): boolean {
+  const h = request.headers;
+  return (
+    h.get("next-router-prefetch") === "1" ||
+    h.get("purpose") === "prefetch" ||
+    (h.get("sec-purpose") ?? "").includes("prefetch")
+  );
+}
+
+/**
  * Refresh the Supabase session cookie on each request and guard protected
  * routes.
  *
@@ -59,6 +83,12 @@ function redirectToLogin(request: NextRequest, path: string) {
  */
 export async function updateSession(request: NextRequest) {
   if (!hasValidConfig()) return NextResponse.next();
+
+  // Speculative prefetches must not rotate the single-use refresh token (see
+  // isPrefetch). Pass them straight through: the real navigation refreshes and
+  // guards. Guarding here would also force a login redirect onto a request the
+  // user never made.
+  if (isPrefetch(request)) return NextResponse.next({ request });
 
   const path = request.nextUrl.pathname;
   const needsAuth = PROTECTED.some(

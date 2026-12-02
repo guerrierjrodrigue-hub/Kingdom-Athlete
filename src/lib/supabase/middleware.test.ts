@@ -1,9 +1,15 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { NextRequest } from "next/server";
 
+type CookieToSet = { name: string; value: string; options?: Record<string, unknown> };
+
 const state = vi.hoisted(() => ({
   configured: true,
   getUser: (async () => ({ data: { user: null } })) as () => Promise<unknown>,
+  // When non-empty, a getUser() call first writes these through the cookie
+  // adapter — simulating @supabase/ssr rotating the session on refresh.
+  cookiesOnRefresh: [] as CookieToSet[],
+  getUserCalls: 0,
 }));
 
 vi.mock("./config", () => ({
@@ -12,13 +18,30 @@ vi.mock("./config", () => ({
   isSupabaseConfigured: () => state.configured,
 }));
 
+// Mock that honours the cookie adapter: getUser() replays `cookiesOnRefresh`
+// through setAll, exactly as the real client does when it rotates the token.
 vi.mock("@supabase/ssr", () => ({
-  createServerClient: () => ({ auth: { getUser: () => state.getUser() } }),
+  createServerClient: (
+    _url: string,
+    _key: string,
+    opts: { cookies: { setAll(c: CookieToSet[]): void } },
+  ) => ({
+    auth: {
+      getUser: () => {
+        state.getUserCalls += 1;
+        if (state.cookiesOnRefresh.length > 0) {
+          opts.cookies.setAll(state.cookiesOnRefresh);
+        }
+        return state.getUser();
+      },
+    },
+  }),
 }));
 
 import { updateSession } from "./middleware";
 
-const req = (path: string) => new NextRequest(`https://app.test${path}`);
+const req = (path: string, headers?: Record<string, string>) =>
+  new NextRequest(`https://app.test${path}`, headers ? { headers } : undefined);
 const isLoginRedirect = (res: Response) =>
   res.status === 307 &&
   new URL(res.headers.get("location")!).pathname === "/login";
@@ -27,6 +50,8 @@ describe("updateSession", () => {
   beforeEach(() => {
     state.configured = true;
     state.getUser = async () => ({ data: { user: null } });
+    state.cookiesOnRefresh = [];
+    state.getUserCalls = 0;
   });
 
   it("fails open when Supabase is not configured (demo mode)", async () => {
@@ -63,5 +88,49 @@ describe("updateSession", () => {
     state.getUser = async () => ({ data: { user: { id: "u1" } } });
     const res = await updateSession(req("/profile"));
     expect(isLoginRedirect(res)).toBe(false);
+  });
+
+  // The crux of the "random logout" bug: when the session is refreshed, the
+  // rotated auth cookies MUST be written back onto the response, or the browser
+  // keeps a stale (soon-dead) refresh token and gets bounced to /login later.
+  it("writes rotated auth cookies onto the response when the session refreshes", async () => {
+    state.getUser = async () => ({ data: { user: { id: "u1" } } });
+    state.cookiesOnRefresh = [
+      { name: "sb-access-token", value: "new-access", options: { path: "/" } },
+      { name: "sb-refresh-token", value: "new-refresh", options: { path: "/" } },
+    ];
+
+    const res = await updateSession(req("/dashboard"));
+
+    expect(isLoginRedirect(res)).toBe(false);
+    expect(res.cookies.get("sb-access-token")?.value).toBe("new-access");
+    expect(res.cookies.get("sb-refresh-token")?.value).toBe("new-refresh");
+    // And the browser actually receives them.
+    const setCookie = res.headers.get("set-cookie") ?? "";
+    expect(setCookie).toContain("sb-refresh-token=new-refresh");
+  });
+
+  // Speculative prefetches must not rotate the single-use refresh token, and
+  // must not force a login redirect onto a request the user never made.
+  const prefetchHeaders: Record<string, string>[] = [
+    { "next-router-prefetch": "1" },
+    { "sec-purpose": "prefetch" },
+    { purpose: "prefetch" },
+  ];
+  for (const header of prefetchHeaders) {
+    it(`skips refresh + guard for prefetch requests (${JSON.stringify(header)})`, async () => {
+      // Even though the user is anonymous on a protected route, a prefetch is
+      // passed straight through — and getUser() (which rotates the token) is
+      // never called.
+      const res = await updateSession(req("/dashboard", header));
+      expect(isLoginRedirect(res)).toBe(false);
+      expect(state.getUserCalls).toBe(0);
+    });
+  }
+
+  it("still refreshes + guards a real (non-prefetch) navigation", async () => {
+    const res = await updateSession(req("/dashboard"));
+    expect(state.getUserCalls).toBe(1);
+    expect(isLoginRedirect(res)).toBe(true); // anonymous -> guarded
   });
 });
