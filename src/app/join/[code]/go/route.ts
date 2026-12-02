@@ -27,7 +27,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ code
  * - anonymous (Supabase configured, no session) → /login, preserving the invite
  * - cohort not found                             → back to the landing with an error
  * - join fails                                   → back to the landing with an error
- * - success / already a member / demo            → /challenges
+ * - success / already a member / demo            → /dashboard
  */
 export async function POST(req: NextRequest, { params }: { params: Promise<{ code: string }> }) {
   const { code } = await params;
@@ -56,5 +56,5 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ cod
   }
 
   // Joined (or already a member — upsert is idempotent), or demo: go to the app.
-  return to("/challenges");
+  return to("/dashboard");
 }

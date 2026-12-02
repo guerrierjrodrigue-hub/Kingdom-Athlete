@@ -1,6 +1,7 @@
 import type { LucideIcon } from "lucide-react";
 import type { DictionaryKey } from "@/i18n/dictionaries/en";
 import { showsRunning, showsStrength, type ActivityMode } from "@/lib/activity";
+import { FEATURES } from "@/lib/features";
 import {
   LayoutDashboard,
   Dumbbell,
@@ -90,16 +91,24 @@ export function getNavGroups(purposeItems: NavItem[], mode?: ActivityMode | null
       icon: Compass,
       items: purposeItems,
     },
-    {
-      id: "community",
-      label: "Community",
-      labelKey: "nav.community",
-      icon: Users,
-      items: [
-        { href: "/community", label: "Community", labelKey: "nav.community", icon: Users },
-        { href: "/challenges", label: "Challenges", labelKey: "nav.challenges", icon: Trophy },
-      ],
-    },
+    ...(FEATURES.community || FEATURES.challenges
+      ? [
+          {
+            id: "community",
+            label: "Community",
+            labelKey: "nav.community" as const,
+            icon: Users,
+            items: [
+              ...(FEATURES.community
+                ? [{ href: "/community", label: "Community", labelKey: "nav.community" as const, icon: Users }]
+                : []),
+              ...(FEATURES.challenges
+                ? [{ href: "/challenges", label: "Challenges", labelKey: "nav.challenges" as const, icon: Trophy }]
+                : []),
+            ],
+          },
+        ]
+      : []),
   ];
 }
 

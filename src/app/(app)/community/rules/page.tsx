@@ -1,3 +1,5 @@
+import { notFound } from "next/navigation";
+import { FEATURES } from "@/lib/features";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronLeft, Shield } from "lucide-react";
@@ -12,6 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function CommunityRulesPage() {
+  if (!FEATURES.community) notFound();
   const dict = await getDictionary(await getLocale());
 
   const rules = [

@@ -76,9 +76,9 @@ describe("getRecommendations", () => {
     expect(recs.some((r) => r.id === "focus")).toBe(false);
   });
 
-  it("always includes a community suggestion, capped at 3 total", () => {
+  it("hides the challenge suggestion in the closed beta, capped at 3 total", () => {
     const recs = getRecommendations({ primaryGoals: [], identities: [] }, programs, habitsMostlyUndone, en);
-    expect(recs.some((r) => r.id === "community")).toBe(true);
+    expect(recs.some((r) => r.id === "community")).toBe(false);
     expect(recs.length).toBeLessThanOrEqual(3);
   });
 

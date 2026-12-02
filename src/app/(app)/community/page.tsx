@@ -1,3 +1,5 @@
+import { notFound } from "next/navigation";
+import { FEATURES } from "@/lib/features";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Shield } from "lucide-react";
@@ -19,6 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function CommunityPage() {
+  if (!FEATURES.community) notFound();
   const locale = await getLocale();
   const [posts, groups, dict] = await timed("community", () =>
     Promise.all([getCommunityPosts(), getGroups(locale), getDictionary(locale)]),

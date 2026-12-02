@@ -16,14 +16,14 @@ test.describe("Cohort invite (/join/<code>)", () => {
     ).toHaveCount(0);
   });
 
-  test("confirming the invite joins and lands on /challenges (idempotent)", async ({ page }) => {
+  test("confirming the invite joins and lands on /dashboard (idempotent)", async ({ page }) => {
     await page.goto("/join/cohort21");
     await page.locator(confirmButton).click();
-    await expect(page).toHaveURL(/\/challenges\b/);
+    await expect(page).toHaveURL(/\/dashboard\b/);
 
     // Re-open and confirm again — the join is idempotent, still lands cleanly.
     await page.goto("/join/cohort21?ref=11111111-1111-4111-8111-111111111111");
     await page.locator(confirmButton).click();
-    await expect(page).toHaveURL(/\/challenges\b/);
+    await expect(page).toHaveURL(/\/dashboard\b/);
   });
 });

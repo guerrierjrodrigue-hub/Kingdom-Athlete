@@ -1,3 +1,5 @@
+import { notFound } from "next/navigation";
+import { FEATURES } from "@/lib/features";
 import type { Metadata } from "next";
 import { Trophy, Medal } from "lucide-react";
 import { Topbar } from "@/components/layout/topbar";
@@ -20,6 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ChallengesPage() {
+  if (!FEATURES.challenges) notFound();
   const locale = await getLocale();
   const [challenges, leaderboard, user, referrals, dict] = await timed("challenges", () =>
     Promise.all([

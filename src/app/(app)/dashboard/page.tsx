@@ -16,6 +16,7 @@ import { QuoteOfDayCard } from "@/components/dashboard/quote-of-day-card";
 import { DashboardGrid } from "@/components/dashboard/dashboard-grid";
 import { ChooseModeCard } from "@/components/dashboard/choose-mode-card";
 import { NutritionCard } from "@/components/dashboard/nutrition-card";
+import { FEATURES } from "@/lib/features";
 import { GettingStartedCard } from "@/components/dashboard/getting-started-card";
 import { getGettingStartedStatus } from "@/lib/queries/getting-started";
 import { isGettingStartedComplete } from "@/lib/getting-started";
@@ -50,11 +51,11 @@ export default async function DashboardPage() {
     { id: "stats", label: dict["dashboard.todaysActivity"], node: <StatsCard /> },
     { id: "devotional", label: dict["dashboard.devotional"], node: <DevotionalCard /> },
     { id: "quote-of-day", label: dict["dashboard.quoteOfDay"], node: <QuoteOfDayCard /> },
-    { id: "daily-quests", label: dict["dashboard.dailyQuests"], node: <DailyQuestsCard /> },
-    { id: "transformation-score", label: dict["dashboard.transformationScore"], node: <TransformationScoreCard /> },
-    { id: "challenge", label: dict["dashboard.activeChallenge"], node: <ChallengeCard /> },
+    ...(FEATURES.gamification ? [{ id: "daily-quests", label: dict["dashboard.dailyQuests"], node: <DailyQuestsCard /> }] : []),
+    ...(FEATURES.gamification ? [{ id: "transformation-score", label: dict["dashboard.transformationScore"], node: <TransformationScoreCard /> }] : []),
+    ...(FEATURES.challenges ? [{ id: "challenge", label: dict["dashboard.activeChallenge"], node: <ChallengeCard /> }] : []),
     { id: "recommendations", label: dict["dashboard.recommended"], node: <RecommendationsCard /> },
-    { id: "badges", label: dict["dashboard.achievements"], node: <BadgesCard /> },
+    ...(FEATURES.gamification ? [{ id: "badges", label: dict["dashboard.achievements"], node: <BadgesCard /> }] : []),
   ];
 
   return (

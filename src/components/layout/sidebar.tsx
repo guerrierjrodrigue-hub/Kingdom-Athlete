@@ -1,5 +1,6 @@
 "use client";
 
+import { FEATURES } from "@/lib/features";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "@/components/brand/logo";
@@ -94,7 +95,7 @@ export function Sidebar({
         </div>
       </nav>
 
-      {!freeMode && (
+      {FEATURES.premiumPrompts && !freeMode && (
         <div className="mt-4 rounded-2xl border border-accent/20 bg-gradient-to-b from-accent/10 to-transparent p-4">
           <div className="mb-1 flex items-center gap-2 text-accent-bright">
             <Sparkles className="size-4" />

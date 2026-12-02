@@ -32,7 +32,6 @@ export const footerColumns: {
       { labelKey: "mkt.footer.blog", href: "/blog" },
       { labelKey: "mkt.footer.devotionals", href: "/spiritual" },
       { labelKey: "mkt.footer.help", href: "/help" },
-      { labelKey: "mkt.footer.community", href: "/community" },
     ],
   },
   {
