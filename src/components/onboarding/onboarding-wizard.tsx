@@ -7,7 +7,6 @@ import { Logo } from "@/components/brand/logo";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import {
-  IDENTITY_OPTIONS,
   PRIMARY_GOAL_OPTIONS,
   LEVEL_OPTIONS,
   EQUIPMENT_OPTIONS,
@@ -18,10 +17,10 @@ import { LOCALES, type LocaleCode } from "@/i18n/locales";
 import { cn } from "@/lib/utils";
 import { track, EVENTS } from "@/lib/analytics";
 import type { Dictionary } from "@/i18n/dictionaries/en";
-import type { IdentityId, RunGoalKind, RunLevel } from "@/types";
+import type { RunGoalKind, RunLevel } from "@/types";
 
 type ActivityMode = "strength" | "running" | "both";
-type StepId = "mode" | "run" | "goals" | "training" | "spiritual" | "summary";
+type StepId = "mode" | "run" | "goals" | "summary";
 
 const DAY_OPTIONS = [2, 3, 4, 5, 6];
 const RUN_LEVELS: RunLevel[] = ["new", "5k", "10k"];
@@ -57,16 +56,13 @@ export function OnboardingWizard({
   // Mode is the very first choice and has no default, so the user must pick.
   const [mode, setMode] = useState<ActivityMode | null>(null);
   const [goals, setGoals] = useState<string[]>(initialGoals ?? []);
-  const [identities, setIdentities] = useState<string[]>(initialIdentities ?? []);
+  // Identities are no longer asked during onboarding (kept if already known).
+  const identities = initialIdentities ?? [];
   const [level, setLevel] = useState<"beginner" | "intermediate" | "advanced">("beginner");
   const [equipment, setEquipment] = useState<"none" | "home" | "gym">("home");
   const [trainingDays, setTrainingDays] = useState(3);
   const [runLevel, setRunLevel] = useState<RunLevel | null>(null);
   const [runGoal, setRunGoal] = useState<RunGoalKind | null>(null);
-  const [favoriteVerse, setFavoriteVerse] = useState("");
-  const [reminderTime, setReminderTime] = useState("07:00");
-  const [heightCm, setHeightCm] = useState("");
-  const [weightKg, setWeightKg] = useState("");
   const [birthDate, setBirthDate] = useState("");
   const [ageError, setAgeError] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -76,11 +72,12 @@ export function OnboardingWizard({
   const showRunning = mode === "running" || mode === "both";
 
   // The step order is built from the chosen mode: mode first, then the
-  // mode-specific questions, then the common spiritual step and the summary.
+  // mode-specific questions (strength goals + training profile share one
+  // screen), then the summary that launches the first session.
   const steps: StepId[] = ["mode"];
   if (showRunning) steps.push("run");
-  if (showStrength) steps.push("goals", "training");
-  steps.push("spiritual", "summary");
+  if (showStrength) steps.push("goals");
+  steps.push("summary");
   const total = steps.length;
   const current = steps[Math.min(step, total - 1)];
 
@@ -101,10 +98,6 @@ export function OnboardingWizard({
     setGoals((prev) => (prev.includes(id) ? prev.filter((g) => g !== id) : [...prev, id]));
   }
 
-  function toggleIdentity(id: IdentityId) {
-    setIdentities((prev) => (prev.includes(id) ? prev.filter((i) => i !== id) : [...prev, id]));
-  }
-
   function finish() {
     setSaving(true);
     setAgeError(false);
@@ -112,24 +105,21 @@ export function OnboardingWizard({
       const result = await saveOnboarding({
         goals: showStrength ? goals : [],
         identities,
-        favoriteVerse: favoriteVerse || undefined,
-        reminderTime,
         primaryActivity: mode ?? undefined,
         ...(showStrength ? { level, equipment, trainingDays } : {}),
         ...(showRunning && runLevel ? { runLevel } : {}),
         ...(showRunning && runGoal ? { runGoalKind: runGoal } : {}),
-        heightCm: heightCm ? Number(heightCm) : null,
-        weightKg: weightKg ? Number(weightKg) : null,
         birthDate: birthDate || null,
       });
       if (result && !result.ok && result.error === "age") {
         setAgeError(true);
         setSaving(false);
-        setStep(steps.indexOf("spiritual"));
+        setStep(steps.indexOf("summary"));
         return;
       }
       track(EVENTS.onboardingCompleted, { primaryActivity: mode ?? "unset" });
-      router.push("/dashboard");
+      // Land on the training section so the first action is one tap away.
+      router.push(mode === "running" ? "/course" : "/fitness");
     });
   }
 
@@ -140,9 +130,7 @@ export function OnboardingWizard({
         ? Boolean(runLevel && runGoal)
         : current === "goals"
           ? goals.length > 0
-          : current === "spiritual"
-            ? identities.length > 0
-            : true;
+          : true;
 
   const choice = (active: boolean) =>
     cn(
@@ -299,9 +287,9 @@ export function OnboardingWizard({
           </>
         )}
 
-        {current === "training" && (
-          <>
-            <h1 className="text-center font-serif text-2xl font-semibold">{dict["onboarding.trainingTitle"]}</h1>
+        {current === "goals" && (
+          <div className="mt-8 border-t border-border pt-6">
+            <h2 className="text-center font-serif text-xl font-semibold">{dict["onboarding.trainingTitle"]}</h2>
             <p className="mt-2 text-center text-sm text-muted">{dict["onboarding.trainingSubtitle"]}</p>
             <div className="mt-6 space-y-4 text-sm">
               <div>
@@ -340,104 +328,7 @@ export function OnboardingWizard({
                 </select>
               </div>
             </div>
-          </>
-        )}
-
-        {current === "spiritual" && (
-          <>
-            <h1 className="text-center font-serif text-2xl font-semibold">{dict["onboarding.spiritualTitle"]}</h1>
-            <p className="mt-2 text-center text-sm text-muted">{dict["onboarding.spiritualSubtitle"]}</p>
-            <div className="mt-6 space-y-4 text-sm">
-              <div>
-                <p className="mb-1.5 text-xs font-semibold text-muted">{dict["onboarding.identityTitle"]}</p>
-                <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                  {IDENTITY_OPTIONS.map((option) => {
-                    const selected = identities.includes(option.id);
-                    return (
-                      <button
-                        key={option.id}
-                        type="button"
-                        onClick={() => toggleIdentity(option.id)}
-                        aria-pressed={selected}
-                        className={cn(
-                          "flex flex-col items-center gap-1 rounded-xl border px-3 py-3 text-center text-sm font-medium transition",
-                          selected
-                            ? "border-green-bright/50 bg-green/10 text-foreground"
-                            : "border-border bg-surface-2 text-muted hover:border-green-bright/30",
-                        )}
-                      >
-                        {selected && <Check className="size-4 text-green-bright" />}
-                        {dict[option.labelKey]}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-              <div>
-                <label className="mb-1.5 block text-xs font-semibold text-muted" htmlFor="ob-verse">
-                  {dict["onboarding.favoriteVerseLabel"]}
-                </label>
-                <input
-                  id="ob-verse"
-                  type="text"
-                  value={favoriteVerse}
-                  onChange={(e) => setFavoriteVerse(e.target.value)}
-                  placeholder={dict["onboarding.favoriteVersePlaceholder"]}
-                  className="h-10 w-full rounded-lg border border-border bg-surface-2 px-3 text-sm outline-none focus:border-accent/40"
-                />
-              </div>
-              <div className="flex items-center justify-between gap-3">
-                <label className="text-xs font-semibold text-muted" htmlFor="ob-reminder">
-                  {dict["onboarding.reminderLabel"]}
-                </label>
-                <input
-                  id="ob-reminder"
-                  type="time"
-                  value={reminderTime}
-                  onChange={(e) => setReminderTime(e.target.value)}
-                  className="h-10 rounded-lg border border-border bg-surface-2 px-3 text-sm outline-none focus:border-accent/40"
-                />
-              </div>
-
-              <details className="rounded-xl border border-border bg-surface-2 p-3">
-                <summary className="cursor-pointer text-xs font-semibold text-muted">
-                  {dict["onboarding.optionalMetrics"]}
-                </summary>
-                <p className="mt-2 text-xs text-faint">{dict["onboarding.whyWeAsk"]}</p>
-                <div className="mt-3 grid grid-cols-2 gap-2">
-                  <input
-                    type="number"
-                    inputMode="numeric"
-                    value={heightCm}
-                    onChange={(e) => setHeightCm(e.target.value)}
-                    placeholder={dict["onboarding.heightCm"]}
-                    aria-label={dict["onboarding.heightCm"]}
-                    className="h-10 rounded-lg border border-border bg-surface px-3 text-sm outline-none focus:border-accent/40"
-                  />
-                  <input
-                    type="number"
-                    inputMode="numeric"
-                    value={weightKg}
-                    onChange={(e) => setWeightKg(e.target.value)}
-                    placeholder={dict["onboarding.weightKg"]}
-                    aria-label={dict["onboarding.weightKg"]}
-                    className="h-10 rounded-lg border border-border bg-surface px-3 text-sm outline-none focus:border-accent/40"
-                  />
-                  <label className="col-span-2 flex items-center justify-between gap-2 text-xs text-muted">
-                    {dict["onboarding.birthDate"]}
-                    <input
-                      type="date"
-                      value={birthDate}
-                      onChange={(e) => setBirthDate(e.target.value)}
-                      aria-label={dict["onboarding.birthDate"]}
-                      className="h-10 rounded-lg border border-border bg-surface px-3 text-sm outline-none focus:border-accent/40"
-                    />
-                  </label>
-                </div>
-                {ageError && <p className="mt-2 text-xs text-danger">{dict["onboarding.ageError"]}</p>}
-              </details>
-            </div>
-          </>
+          </div>
         )}
 
         {current === "summary" && (
@@ -468,19 +359,17 @@ export function OnboardingWizard({
                   </p>
                 </div>
               )}
-              {identities.length > 0 && (
-                <div className="rounded-xl border border-border bg-surface-2 px-4 py-3">
-                  <p className="text-xs text-faint">{dict["onboarding.identitiesLabel"]}</p>
-                  <p className="font-medium">
-                    {identities
-                      .map((id) => {
-                        const option = IDENTITY_OPTIONS.find((o) => o.id === id);
-                        return option ? dict[option.labelKey] : id;
-                      })
-                      .join(", ")}
-                  </p>
-                </div>
-              )}
+              <label className="flex items-center justify-between gap-2 rounded-xl border border-border bg-surface-2 px-4 py-3 text-xs text-muted">
+                {dict["onboarding.birthDate"]}
+                <input
+                  type="date"
+                  value={birthDate}
+                  onChange={(e) => setBirthDate(e.target.value)}
+                  aria-label={dict["onboarding.birthDate"]}
+                  className="h-10 rounded-lg border border-border bg-surface px-3 text-sm outline-none focus:border-accent/40"
+                />
+              </label>
+              {ageError && <p className="text-xs text-danger">{dict["onboarding.ageError"]}</p>}
               <p className="text-center text-sm text-muted">{dict["onboarding.planReady"]}</p>
             </div>
           </>
@@ -496,7 +385,7 @@ export function OnboardingWizard({
             </Button>
           ) : (
             <Button onClick={finish} disabled={saving}>
-              {dict["onboarding.enterApp"]}
+              {dict["onboarding.startFirstSession"]}
             </Button>
           )}
         </div>

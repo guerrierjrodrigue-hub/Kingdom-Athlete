@@ -29,15 +29,15 @@ test.describe("Onboarding — mode choice first, then branches", () => {
     await expect(page.getByText("Where are you today?")).toHaveCount(0);
   });
 
-  test("the common spiritual step is reachable for a runner", async ({ page }) => {
+  test("the summary step is reachable for a runner", async ({ page }) => {
     await page.goto("/onboarding");
     await page.getByRole("button", { name: "I run" }).click();
-    // Answer the two running questions, then Continue to the spiritual step.
+    // Answer the two running questions, then Continue to the summary.
     await page.getByRole("button", { name: "I have never run" }).click();
     await page.getByRole("button", { name: "Run 5 km" }).click();
     await page.getByRole("button", { name: "Continue" }).click();
-    await expect(page.getByRole("heading", { name: "Your spiritual rhythm" })).toBeVisible();
-    await expect(page.getByLabel(/Favorite verse/i)).toBeVisible();
+    await expect(page.getByRole("heading", { name: "You're all set" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Choose my first session" })).toBeVisible();
   });
 });
 

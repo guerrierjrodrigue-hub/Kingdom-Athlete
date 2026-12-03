@@ -625,6 +625,7 @@ const fr: Dictionary = {
   "onboarding.identitiesLabel": "Identités",
   "onboarding.back": "Retour",
   "onboarding.enterApp": "Entrer dans Kingdom Athlete",
+  "onboarding.startFirstSession": "Choisir ma première séance",
   "onboarding.trainingTitle": "Ton profil d'entraînement",
   "onboarding.trainingSubtitle": "Cela façonne ton plan. Tu peux le modifier à tout moment.",
   "onboarding.levelLabel": "Niveau d'expérience",

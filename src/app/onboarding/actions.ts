@@ -8,9 +8,9 @@ import { goalKindDistanceM } from "@/lib/running";
 
 const onboardingSchema = z.object({
   // A pure runner answers the run questions instead of strength goals, so goals
-  // may legitimately be empty; identities (the spiritual step) stay required.
+  // may legitimately be empty; identities are optional (no longer asked in the short onboarding).
   goals: z.array(z.string().min(1)).max(20),
-  identities: z.array(z.string().min(1)).min(1, "errors.identityRequired").max(20),
+  identities: z.array(z.string().min(1)).max(20),
   level: z.enum(["beginner", "intermediate", "advanced"]).optional(),
   primaryActivity: z.enum(["strength", "running", "both"]).optional(),
   equipment: z.enum(["none", "home", "gym"]).optional(),
