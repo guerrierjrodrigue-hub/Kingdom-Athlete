@@ -637,6 +637,7 @@ const en = {
   "onboarding.identitiesLabel": "Identities",
   "onboarding.back": "Back",
   "onboarding.enterApp": "Enter Kingdom Athlete",
+  "onboarding.startFirstSession": "Choose my first session",
   "onboarding.trainingTitle": "Your training profile",
   "onboarding.trainingSubtitle": "This shapes your plan. You can change it anytime.",
   "onboarding.levelLabel": "Experience level",
